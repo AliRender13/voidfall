@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Star Shooter</title>
+<title>STAR SHOOTER — The Shattered Belt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -391,6 +391,92 @@
   .stat-num{font-family:"Orbitron",sans-serif;font-size:30px;font-weight:800;line-height:1.1}
   footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:15px;font-weight:500}
   footer a{font-weight:700}
+
+
+  /* ---------- v4.0+ cinematic 3D intro / path tree / quests / pilot systems ---------- */
+  .crawl-viewport{display:none}
+  .cine-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;background:#010208;overflow:hidden}
+  #cineCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .cine-title{position:absolute;left:0;right:0;top:16%;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.1s ease;padding:0 14px}
+  .cine-title.show{opacity:1}
+  .cine-title .ct-ep{font-family:"Rajdhani",sans-serif;font-weight:600;letter-spacing:.34em;color:#8fd8ff;font-size:clamp(12px,2vw,16px);text-transform:uppercase}
+  .cine-title .ct-main{font-family:"Orbitron",sans-serif;font-weight:900;font-size:clamp(30px,6.4vw,58px);letter-spacing:.1em;color:#fff;text-shadow:0 0 34px rgba(63,227,255,.8),0 0 80px rgba(63,227,255,.35);text-transform:uppercase;line-height:1.08;margin-top:6px}
+  .cine-title .ct-sub{font-family:"Orbitron",sans-serif;font-weight:700;font-size:clamp(14px,2.6vw,22px);letter-spacing:.42em;color:var(--amber);text-transform:uppercase;margin-top:8px;text-shadow:0 0 18px rgba(255,210,63,.6)}
+  .cine-cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;pointer-events:none;color:#cfeaff;font-weight:600;font-size:clamp(14px,2.2vw,18px);letter-spacing:.04em;padding:0 18px;text-shadow:0 2px 10px #000;min-height:24px}
+  .dest-tree-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px 4px;margin-bottom:12px;overflow:hidden}
+  .dest-tree-wrap svg{width:100%;height:auto;display:block}
+  .dt-node{cursor:pointer}
+  .dt-node.locked{cursor:not-allowed;opacity:.45}
+  .dt-node circle.core{stroke-width:2}
+  .dt-node text{font-family:"Orbitron",sans-serif;fill:var(--ink)}
+  .dest-info{background:var(--panel);border:1px solid rgba(255,210,63,.4);border-radius:14px;padding:16px;margin-bottom:14px}
+  .quest-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .quest-card.done{border-color:rgba(81,255,168,.55)}
+  .quest-card .q-tag{font-family:"Orbitron",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  .rar-common{color:#a9b4cf}.rar-rare{color:#3fe3ff}.rar-epic{color:#c44dff}.rar-legendary{color:#ffd23f}
+  .equip-slot{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .attr-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .attr-row:last-child{border-bottom:0}
+  .attr-row .a-name{flex:1;font-weight:700}
+  .attr-row .a-val{font-family:"Orbitron",sans-serif;font-weight:800;min-width:34px;text-align:center}
+  .mini-btn{cursor:pointer;min-height:40px;min-width:44px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:"Orbitron",sans-serif;font-size:13px;font-weight:800}
+  .mini-btn:disabled{opacity:.4;cursor:not-allowed}
+  .repbar{height:9px;border-radius:99px;background:rgba(127,127,160,.2);overflow:hidden;margin-top:6px}
+  .repbar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+
+  /* ---------- v4.0 PFC fleet command bar ---------- */
+  .fleet-bar{position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom, 0px));z-index:6;max-width:min(540px,74vw);background:rgba(3,10,22,.88);border:1px solid rgba(255,210,63,.5);border-radius:14px;padding:9px 10px;backdrop-filter:blur(4px)}
+  .fleet-bar[hidden]{display:none}
+  .fleet-bar .fb-head{font-family:"Orbitron",sans-serif;font-size:10.5px;letter-spacing:.18em;color:#ffd23f;text-transform:uppercase;margin-bottom:6px}
+  .fleet-bar .fb-sel{font-size:13.5px;font-weight:700;color:#bfe9ff;margin-bottom:6px}
+  .fb-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .fb-row:last-child{margin-bottom:0}
+  .fleet-chip,.fcmd-btn{cursor:pointer;min-height:44px;padding:8px 11px;border-radius:10px;border:1px solid rgba(120,200,255,.4);background:rgba(6,14,30,.8);color:#eaf6ff;font-family:"Orbitron",sans-serif;font-size:11.5px;letter-spacing:.04em}
+  .fleet-chip span{color:#8fd8ff;font-size:10.5px}
+  .fleet-chip.sel{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+  .fcmd-btn.on{border-color:var(--amber);color:#ffe9a3;background:rgba(60,42,2,.85)}
+  .fcmd-btn:disabled{opacity:.42;cursor:not-allowed}
+  .stage.fleet-on .radio-toast{bottom:calc(212px + env(safe-area-inset-bottom, 0px))}
+  @media (max-width:640px){ .fleet-bar{max-width:calc(100vw - 130px)} .fleet-chip,.fcmd-btn{font-size:10.5px;padding:7px 8px} }
+  /* ---------- v4.0 SRPG: briefing / debrief / radio / star map ---------- */
+  .radio-toast{position:absolute;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom, 0px));z-index:7;display:none;gap:10px;align-items:flex-start;background:rgba(3,10,22,.88);border:1px solid rgba(63,227,255,.5);border-radius:12px;padding:10px 12px;color:#eaf6ff;backdrop-filter:blur(4px)}
+  .radio-toast.show{display:flex}
+  .radio-toast .avatar,.dlg-line .avatar{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Orbitron",sans-serif;font-weight:900;font-size:13px;border:2px solid rgba(255,255,255,.35);background:#12325e;color:#fff}
+  .radio-toast .avatar.kael,.dlg-line .avatar.kael{background:#8a5a00}.radio-toast .avatar.tam,.dlg-line .avatar.tam{background:#5e4a1a}.radio-toast .avatar.ilya,.dlg-line .avatar.ilya{background:#274b63}.radio-toast .avatar.nyx,.dlg-line .avatar.nyx{background:#3a1160;color:#e08cff}.radio-toast .avatar.juna,.dlg-line .avatar.juna{background:#0e4a5e}.radio-toast .avatar.rook,.dlg-line .avatar.rook{background:#22262e;color:#ffd23f}
+  .radio-toast .avatar.voss{background:#5e1a24}.radio-toast .avatar.mira{background:#0e5e4a}.radio-toast .avatar.void{background:#1a0b2e;color:#ff8291;border-color:#ff4d5e}.radio-toast .avatar.pilot{background:#7a5a00}
+  .radio-toast .r-name{font-family:"Orbitron",sans-serif;font-size:11px;letter-spacing:.18em;color:#8fd8ff;text-transform:uppercase}
+  .radio-toast .r-text{font-size:16px;font-weight:600;line-height:1.35}
+  .brief-overlay{position:absolute;inset:0;z-index:10;display:none;background:rgba(2,3,10,.86);align-items:center;justify-content:center;padding:16px;overflow:auto}
+  .brief-overlay.show{display:flex}
+  .brief-card{max-width:560px;width:100%;background:rgba(6,12,26,.96);border:1px solid rgba(63,227,255,.5);border-radius:16px;padding:22px 20px;box-shadow:0 0 44px rgba(63,227,255,.18);max-height:100%;overflow:auto}
+  .brief-card h2{color:#8fd8ff;font-size:clamp(19px,3vw,26px)}
+  .brief-obj{background:rgba(63,227,255,.08);border:1px solid rgba(63,227,255,.3);border-radius:10px;padding:10px 12px;font-weight:600;margin:10px 0}
+  .dlg-line{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+  .dlg-line .avatar.voss{background:#5e1a24}.dlg-line .avatar.mira{background:#0e5e4a}.dlg-line .avatar.void{background:#1a0b2e;color:#ff8291;border-color:#ff4d5e}.dlg-line .avatar.pilot{background:#7a5a00}
+  .dlg-line .d-name{font-family:"Orbitron",sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fd8ff}
+  .dlg-line .d-text{font-size:17px;font-weight:600;line-height:1.4;color:#eef2ff}
+  .choice-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .choice-btn{flex:1;min-width:200px;cursor:pointer;min-height:52px;padding:12px;border-radius:12px;border:1px solid rgba(255,210,63,.6);background:rgba(24,17,2,.7);color:#ffe9a3;font-family:"Rajdhani",sans-serif;font-size:16px;font-weight:700;text-align:left}
+  .choice-btn.sel{box-shadow:0 0 0 2px var(--amber);background:rgba(60,42,2,.9)}
+  .xpbar{height:8px;border-radius:99px;background:rgba(127,127,160,.25);overflow:hidden;margin-top:6px}
+  .xpbar i{display:block;height:100%;background:linear-gradient(90deg,#c44dff,#3fe3ff);border-radius:99px;transition:width .3s}
+  .obj-bar{position:absolute;top:76px;left:50%;transform:translateX(-50%);z-index:5;max-width:92%;background:rgba(3,8,20,.66);border:1px solid rgba(255,210,63,.45);border-radius:99px;padding:5px 16px;color:#ffe9a3;font-family:"Orbitron",sans-serif;font-size:12px;letter-spacing:.08em;text-align:center;pointer-events:none}
+  .obj-bar[hidden]{display:none}
+  @media (max-width:640px){ .obj-bar{top:118px;font-size:11px} }
+  .act-head{font-family:"Orbitron",sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 8px;color:var(--ink)}
+  .act-head span{color:var(--faint);font-size:12px}
+  .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:860px){ .mission-grid{grid-template-columns:1fr} }
+  .mcard{cursor:pointer;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font-family:"Rajdhani",sans-serif;width:100%}
+  .mcard .m-num{font-family:"Orbitron",sans-serif;font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+  .mcard .m-title{font-family:"Orbitron",sans-serif;font-size:15px;font-weight:700;margin:3px 0}
+  .mcard .m-obj{font-size:14.5px;color:var(--muted);font-weight:600;line-height:1.35}
+  .mcard .m-meta{font-size:13px;font-weight:700;margin-top:6px;color:var(--amber)}
+  .mcard.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+  .mcard.done{border-color:rgba(81,255,168,.55)}
+  .mcard.locked{opacity:.42;cursor:not-allowed}
+  .mcard.boss{border-color:rgba(255,77,94,.55)}
+  .rank-big{font-family:"Orbitron",sans-serif;font-size:52px;font-weight:900;line-height:1;color:var(--amber);text-shadow:0 0 24px rgba(255,210,63,.5)}
   @media (prefers-reduced-motion: reduce){
     .crawl{animation-duration:80s}
     html{scroll-behavior:auto}
@@ -416,16 +502,20 @@
           <div class="shield-pip" id="hudShield"></div>
         </div>
         <div class="box">
-          <div class="lbl">Level · Wave</div>
+          <div class="lbl">Mission · Wave</div>
           <div class="val" id="hudWave">1 · 1</div>
         </div>
         <div class="box">
-          <div class="lbl">Coins</div>
+          <div class="lbl">Credits ◉</div>
           <div class="val amber" id="hudCoins">0</div>
         </div>
         <div class="box">
           <div class="lbl">Combo</div>
           <div class="val" id="hudCombo">×1.0</div>
+        </div>
+        <div class="box">
+          <div class="lbl">Pilot Lv · XP</div>
+          <div class="val" id="hudPilot" style="color:#d9b8ff">Lv 1</div>
         </div>
         <div class="box">
           <div class="lbl">Nova Bombs</div>
@@ -439,26 +529,71 @@
         <div class="wb-s" id="wbS">Clear the lane</div>
       </div>
 
+      <div class="obj-bar" id="objBar" hidden>Objective</div>
+      <div class="fleet-bar" id="fleetBar" hidden>
+        <div class="fb-head">⚑ Fleet Command — PFC</div>
+        <div class="fb-row" id="fleetChips"></div>
+        <div class="fb-sel" id="fleetSelName">No unit selected</div>
+        <div class="fb-row">
+          <button class="fcmd-btn" type="button" data-stance="attack">⚔ Attack</button>
+          <button class="fcmd-btn" type="button" data-stance="defend">🛡 Defend</button>
+          <button class="fcmd-btn" type="button" data-stance="hold">⏸ Hold</button>
+          <button class="fcmd-btn" type="button" data-stance="follow">➤ Follow Me</button>
+        </div>
+        <div class="fb-row">
+          <button class="fcmd-btn" type="button" data-arm="move">⌖ Move — tap map</button>
+          <button class="fcmd-btn" type="button" data-arm="focus">🎯 Focus — tap enemy</button>
+          <button class="fcmd-btn" type="button" id="abBarrage">💥 Barrage</button>
+          <button class="fcmd-btn" type="button" id="abShield">🛡 Shield Wall</button>
+          <button class="fcmd-btn" type="button" id="abRepair">🔧 Repair</button>
+        </div>
+      </div>
+      <div class="radio-toast" id="radioToast" role="status"><div class="avatar voss" id="radioAvatar">V</div><div><div class="r-name" id="radioName">Commander Voss</div><div class="r-text" id="radioText"></div></div></div>
       <button class="nova-btn" id="novaBtn" type="button" hidden aria-label="Detonate Nova Bomb">★ NOVA ×<span id="novaBtnCount">0</span></button>
+
+      <!-- v4.0 Mission Briefing -->
+      <div class="brief-overlay" id="briefOverlay" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+        <div class="brief-card">
+          <div class="r-name" style="font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.2em;color:#8fd8ff" id="briefAct">ACT I — FIRST CONTACT</div>
+          <h2 id="briefTitle" style="margin-top:4px">Mission 1 — First Light</h2>
+          <div class="brief-obj" id="briefObj">Objective: Destroy the fleet</div>
+          <div id="briefDlg"></div>
+          <div id="briefChoiceWrap"></div>
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn" id="briefNextBtn" type="button">Next ▶</button>
+            <button class="btn" id="briefLaunchBtn" type="button" hidden>▶ Launch Mission</button>
+            <button class="btn ghost" id="briefBackBtn" type="button">Star Map</button>
+          </div>
+        </div>
+      </div>
 
       <!-- Cinematic crawl intro -->
       <div class="intro" id="intro">
-        <div class="pretitle">A long time ago, in a starlane far, far away…</div>
+        <div class="pretitle">The Aegis Belt is falling, star by star…</div>
+        <div class="cine-stage" id="cineStage">
+          <canvas id="cineCanvas" aria-label="3D cinematic intro: flight through a starfield toward the colony fleet"></canvas>
+          <div class="cine-title" id="cineTitle">
+            <div class="ct-ep">ArcHorizon Defence Wing presents</div>
+            <div class="ct-main">Star Shooter</div>
+            <div class="ct-sub">The Shattered Belt</div>
+          </div>
+          <div class="cine-cap" id="cineCap">Deep in the Aegis Belt, the stars are going out…</div>
+        </div>
         <div class="crawl-viewport">
           <div class="crawl" id="crawl">
-            <div class="ep">Episode I</div>
+            <div class="ep">The Shattered Belt</div>
             <div class="ttl">Star Shooter</div>
-            <p>The galaxy's trade lanes have gone dark. The VOID ARMADA — a fleet of rogue war-drones — has seized the Kepler Starlane and choked off every supply run to the outer colonies.</p>
-            <p>Outnumbered and outgunned, the colonies have one hope left: a single starfighter, the <b>ARC-1</b>, built by the engineers of ArcHorizon and flown by the last pilot of the Starlane Patrol.</p>
-            <p>Your mission is simple to say and brutal to fly. Punch through the armada wave after wave. Hold the lane. Bring the light back.</p>
-            <p>The dreadnought VOIDHEART is coming. Be ready when it does…</p>
+            <p>The colony fleet of the AEGIS BELT is being eaten star by star. The VOID SWARM — a machine-hive that thinks as one — is consuming suns, stations and whole worlds, and nothing the colonies send against it comes back.</p>
+            <p>The Swarm answers to one cold intelligence: VOIDHEART. And it is building a final weapon — the STAR EATER, a ship that consumes stars.</p>
+            <p>You are the pilot of the ARC-1, last prototype interceptor of the ArcHorizon defence wing. Commander Voss believes you can hold the Belt. Mira, your engineer, believes the ship can. The Belt has no one else.</p>
+            <p>Eighteen missions. Three acts. One pilot. Hold the Belt… or watch the stars go out.</p>
           </div>
         </div>
         <div class="launch-panel">
-          <div class="tag">Star Shooter · v3.1 · Scaling Waves · Elites · Upgrades · Endless · ArcHorizon</div>
+          <div class="tag">STAR SHOOTER — The Shattered Belt · v4.0 SRPG · 18 Story Missions · Pilot Levels · ArcHorizon</div>
           <div class="btn-row">
-            <button class="btn" id="launchBtn" type="button">▶ Launch Mission</button>
-            <button class="btn ghost" id="skipBtn" type="button">Skip Intro</button>
+            <button class="btn" id="launchBtn" type="button">▶ Mission Briefing</button>
+            <button class="btn ghost" id="skipBtn" type="button">Skip Cinematic ⏭</button>
           </div>
         </div>
       </div>
@@ -466,16 +601,16 @@
       <!-- Game over -->
       <div class="gameover" id="gameover">
         <div class="go-card">
-          <h2>Ship Down</h2>
-          <p class="muted" style="color:#c3cbdf">The lane goes dark… this time. The Armada keeps score too.</p>
+          <h2>Mission Failed</h2>
+          <p class="muted" style="color:#c3cbdf">The ARC-1 is down — but the Belt still needs its pilot. Refit, re-read the briefing, and fly it again.</p>
           <div class="go-stats">
             <div class="st"><b id="goScore">0</b><span>Score</span></div>
-            <div class="st"><b id="goWave">1</b><span>Level</span></div>
+            <div class="st"><b id="goWave">1</b><span>Mission</span></div>
             <div class="st"><b id="goKills">0</b><span>Kills</span></div>
-            <div class="st"><b id="goCoins">0</b><span>Coins earned</span></div>
+            <div class="st"><b id="goCoins">0</b><span>Credits earned</span></div>
           </div>
           <div class="btn-row">
-            <button class="btn" id="retryBtn" type="button">Fly Again</button>
+            <button class="btn" id="retryBtn" type="button">Retry Mission</button>
             <button class="btn ghost" id="replayIntroBtn" type="button">Replay Intro</button>
           </div>
         </div>
@@ -484,16 +619,16 @@
       <!-- Level complete -->
       <div class="lvlclear" id="lvlclear">
         <div class="lc-card">
-          <h2>Level Clear!</h2>
-          <p class="muted" style="color:#c3cbdf" id="lcSub">The lane holds. Every coin you earned was paid into your hangar wallet live, on each kill as you flew.</p>
+          <h2>Mission Complete</h2>
+          <div class="rank-big" id="lcRank">A</div><p class="small" style="letter-spacing:.2em;color:#8fd8ff;font-family:Orbitron,sans-serif">MISSION RANK</p><p class="muted" style="color:#c3cbdf" id="lcSub">Debrief.</p><p class="muted" style="color:#ffe9a3;font-weight:600" id="lcStory"></p>
           <div class="go-stats">
             <div class="st"><b id="lcScore">0</b><span>Score</span></div>
-            <div class="st"><b id="lcCoins">0</b><span>Coins earned</span></div>
-            <div class="st"><b id="lcNext">2</b><span>Next level</span></div>
+            <div class="st"><b id="lcCoins">0</b><span>Credits earned</span></div><div class="st"><b id="lcXP">0</b><span>XP earned</span></div>
+            <div class="st"><b id="lcNext">2</b><span>Next mission</span></div>
           </div>
           <div class="btn-row">
-            <button class="btn" id="nextLvlBtn" type="button">Next Level ▶</button>
-            <button class="btn ghost" id="hangarBtn" type="button">Hangar — Shop &amp; Skills</button>
+            <button class="btn" id="nextLvlBtn" type="button">Next Mission ▶</button>
+            <button class="btn ghost" id="hangarBtn" type="button">Star Map &amp; Hangar</button>
           </div>
         </div>
       </div>
@@ -505,7 +640,7 @@
           <p class="pause-sub">Holding position — the lane is frozen right where you left it.</p>
           <button class="btn" id="resumeBtn" type="button">▶ Resume</button>
           <div class="btn-row pause-alt">
-            <button class="btn ghost" id="pauseRestartBtn" type="button">Restart Level</button>
+            <button class="btn ghost" id="pauseRestartBtn" type="button">Restart Mission</button>
           </div>
           <div class="pause-settings">
             <label for="volSlider">🔊 Sound volume <span id="volVal">50%</span></label>
@@ -534,41 +669,69 @@
 
   <!-- ================= COMMAND DECK (v2.0) ================= -->
   <section class="block" id="hangar" aria-labelledby="deckH">
-    <div class="sec-head"><h2 id="deckH">Command Deck — Hangar</h2><div class="rule"></div><div class="date">Campaign · Shop · Skills</div></div>
+    <div class="sec-head"><h2 id="deckH">Star Map &amp; Hangar</h2><div class="rule"></div><div class="date">Story Campaign · Shop · Pilot Skills</div></div>
     <div class="wallet-bar">
-      <div class="wallet-pill"><span>Hangar wallet</span><b>◉ <span id="walletCoins">0</span></b> coins</div>
-      <div class="wallet-pill"><span>Ship equipped</span><b id="walletShip" style="font-size:15px;color:var(--ink)">ARC-1 Starfighter</b></div>
-      <div class="wallet-pill"><span>Campaign progress</span><b id="walletProg" style="font-size:15px;color:var(--ink)">Level 1 / 100</b></div>
-      <button class="chip-btn" id="deckPlayBtn" type="button">▶ Play selected level</button>
+      <div class="wallet-pill"><span>Credits (salvage wallet)</span><b>◉ <span id="walletCoins">0</span></b></div><div class="wallet-pill"><span>Pilot</span><b id="walletPilot" style="font-size:15px;color:#d9b8ff">Lv 1 · 0 XP · 0 SP</b><div class="xpbar"><i id="walletXpBar" style="width:0%"></i></div></div>
+      <div class="wallet-pill"><span>Salvage ⚙ (crafting)</span><b id="walletSalvage" style="color:#bfe9ff">0</b></div><div class="wallet-pill"><span>Research points</span><b id="walletRP" style="color:#3fe3c8">0 RP</b></div><div class="wallet-pill"><span>Ship equipped</span><b id="walletShip" style="font-size:15px;color:var(--ink)">ARC-1 Starfighter</b></div>
+      <div class="wallet-pill"><span>Story progress</span><b id="walletProg" style="font-size:15px;color:var(--ink)">Mission 1 / 18</b></div>
+      <button class="chip-btn" id="deckPlayBtn" type="button">▶ Briefing — selected mission</button>
     </div>
-    <p class="small muted">Coins are earned in flight — every kill pays out, bosses pay big. Spend them in the ship shop and the skill tree. Progress, ships and skills are kept for this play session.</p>
+    <p class="small muted">You are the ARC-1 pilot. Finish story missions to earn <b>credits ◉</b> (salvage from every kill, paid live) and <b>pilot XP</b>. Levelling up (Lv 1–20) grants <b>skill points (SP)</b> for the pilot skill tree; credits buy ships, upgrades and weapon mods in the hangar. Completed missions stay replayable for credits and XP. The <b>🧭 Quests &amp; Pilot</b> tab holds your quest log, pilot attributes, class specialization, wingman, factions, loot, crafting and research. Progress is kept for this play session — the full 18-mission story is built to be finished in one sitting.</p>
     <div class="deck-tabs" role="tablist">
-      <button class="deck-tab on" type="button" data-tab="levels">🗺 100 Levels</button>
+      <button class="deck-tab on" type="button" data-tab="levels">🗺 Star Map — 18 Missions</button>
       <button class="deck-tab" type="button" data-tab="shop">🛒 Ship Shop &amp; Upgrades</button>
-      <button class="deck-tab" type="button" data-tab="skills">🌟 Skill Tree</button>
-      <button class="deck-tab" type="button" data-tab="missions">📜 Missions</button>
+      <button class="deck-tab" type="button" data-tab="skills">🌟 Pilot Skill Tree</button>
+      <button class="deck-tab" type="button" data-tab="missions">📜 Side Contracts</button>
+      <button class="deck-tab" type="button" data-tab="pilot">🧭 Quests &amp; Pilot</button>
     </div>
 
     <div class="deck-panel on" id="panel-levels">
       <div class="sector-row" id="sectorRow"></div>
-      <div class="lvl-grid" id="levelGrid"></div>
-      <p class="small muted" style="margin-top:10px">Red frames = boss levels (every 10th level ends in a sector boss). Clear a level to unlock the next. Tap any unlocked level to replay it and farm coins. <b>Every wave is harder than the last</b> — more enemies, tougher hulls, faster shots — and every level runs more waves than the one before, so keep upgrading your ships.</p>
+      <div class="dest-tree-wrap"><div id="destTree"></div></div>
+      <div class="dest-info" id="destInfo"></div>
+      <div id="levelGrid"></div>
+      <p class="small muted" style="margin-top:10px">Tap a mission to select it, then open its <b>briefing</b> — dialogue, objective, and sometimes a choice that changes the reward or adds a bonus objective. Red frames = boss duels. ✓ = completed (replayable any time). Locked missions open as the story advances. <b>Every mission is harder than the last</b> — keep upgrading your ship and spending skill points.</p>
       <button class="btn endless-btn" id="endlessBtn" type="button">♾ Endless Mode — Locked</button>
-      <p class="small muted" style="margin-top:8px" id="endlessNote">Endless Mode unlocks when you clear Level 100. Infinite scaling waves, one life, chase your best score. <span id="endlessBest"></span></p>
+      <p class="small muted" style="margin-top:8px" id="endlessNote">Endless Mode is a side mode — it unlocks when you defeat VOIDHEART (Mission 6, end of Act I). Infinite scaling waves, one life, chase your best score. <span id="endlessBest"></span></p>
     </div>
 
     <div class="deck-panel" id="panel-missions">
       <div class="skill-grid" id="missionGrid"></div>
-      <p class="small muted" style="margin-top:10px">Contracts pay bonus coins the moment you complete them, then a fresh contract rotates in. Progress counts across the whole play session — campaign and Endless kills both count.</p>
+      <p class="small muted" style="margin-top:10px">Side contracts pay bonus credits the moment you complete them, then a fresh contract rotates in. Progress counts across the whole play session — story missions and Endless kills both count.</p>
     </div>
 
     <div class="deck-panel" id="panel-shop">
       <div class="shop-grid" id="shopGrid"></div>
     </div>
 
+    <div class="deck-panel" id="panel-pilot">
+      <h3 style="margin-bottom:8px">Quest Log — Main Story</h3>
+      <div class="skill-grid" id="questMain"></div>
+      <h3 style="margin:20px 0 8px">Quest Log — Side Quests (colonies &amp; characters)</h3>
+      <div class="skill-grid" id="questSide"></div>
+      <h3 style="margin:20px 0 8px">Quest Log — Rotating Contracts (tracked)</h3>
+      <div class="skill-grid" id="questContracts"></div>
+      <h3 style="margin:20px 0 8px">Pilot Attributes <span class="small muted" id="attrPointsNote" style="text-transform:none;letter-spacing:0"></span></h3>
+      <div class="card" style="margin-bottom:14px"><div id="attrGrid"></div>
+      <p class="small muted" style="margin-top:8px">Levelling up grants <b>+2 attribute points</b> and <b>+1 skill point</b>. Gunnery: +3% bolt damage each · Piloting: +2% speed · Engineering: +5 max hull · Command: +5% credits &amp; XP · Luck: +1% crit chance and better loot.</p></div>
+      <h3 style="margin-bottom:8px">Class Specialization <span class="small muted" style="text-transform:none;letter-spacing:0">(choose at Pilot Lv 3 — one per session)</span></h3>
+      <div class="skill-grid" id="classGrid"></div>
+      <div class="grid c2" style="margin-top:14px">
+        <div class="card"><h3>Wingman — “Wren”</h3><div id="wingmanCard"></div></div>
+        <div class="card"><h3>Faction Reputation</h3><div id="factionGrid"></div></div>
+      </div>
+      <h3 style="margin:20px 0 8px">Equipment — Loot Slots</h3>
+      <div class="skill-grid" id="equipGrid"></div>
+      <p class="small muted" style="margin-top:8px">Enemies sometimes drop loot crates (rarity: <span class="rar-common"><b>Common</b></span> · <span class="rar-rare"><b>Rare</b></span> · <span class="rar-epic"><b>Epic</b></span> · <span class="rar-legendary"><b>Legendary</b></span>). Better gear auto-equips; duplicates are broken down into salvage ⚙. Luck improves your odds.</p>
+      <h3 style="margin:20px 0 8px">Crafting — Mira’s Bench <span class="small muted" style="text-transform:none;letter-spacing:0">(spends salvage ⚙)</span></h3>
+      <div class="skill-grid" id="craftGrid"></div>
+      <h3 style="margin:20px 0 8px">Research — Tech Tree <span class="small muted" style="text-transform:none;letter-spacing:0">(spends research points — earned from bosses, levels &amp; data cores)</span></h3>
+      <div class="skill-grid" id="techGrid"></div>
+    </div>
+
     <div class="deck-panel" id="panel-skills">
       <div class="skill-grid" id="skillGrid"></div>
-      <p class="small muted" style="margin-top:10px">Three branches — <b>Weapons</b>, <b>Hull</b>, <b>Engine</b>. Higher tiers unlock after the one before them. Skills apply to every ship you fly.</p>
+      <p class="small muted" style="margin-top:10px">The <b>pilot skill tree</b> — three branches: <b>Weapons</b>, <b>Hull</b>, <b>Engine</b>. Skills cost <b>skill points (SP)</b>, earned every time your pilot levels up. Higher tiers unlock after the one before them, and skills apply to every ship you fly.</p>
     </div>
   </section>
 
@@ -585,11 +748,11 @@
         <div class="ctl-row"><div><kbd>M</kbd></div><span>Mute / unmute sound</span></div>
         <div class="ctl-row"><div><kbd>B</kbd> / <kbd>NOVA ★ button</kbd></div><span>Detonate a charged Nova Bomb</span></div>
         <p class="small muted" style="margin-top:10px">Chain kills without a gap to raise your <b>combo multiplier</b> — up to ×4.0. Grab falling cores: <b style="color:var(--cyan-dim)">Shield</b>, <b style="color:var(--amber)">Rapid Fire</b>, <b style="color:#ff8291">Twin Cannons</b>, <b style="color:#2bd98a">Hull Repair</b> — plus the rare fifth core, the <b style="color:#d99e06">Nova Bomb ★</b>: bank up to 2 charges (watch the HUD counter), then press <kbd>B</kbd> or tap the on-screen NOVA button to wipe every enemy bullet on screen and blast everything flying — bosses take a heavy fixed chunk of damage, never an instant kill.</p>
-        <p class="small muted" style="margin-top:8px"><b>Campaign:</b> 100 levels across 10 sectors — levels grow as you climb: early levels run 3 waves, late levels run up to 7, and boss levels end in the sector boss. Every kill pays <b style="color:var(--amber)">coins ◉</b>: spend them in the Command Deck on new starships, <b>ship upgrades (Lv1 → Lv5)</b>, <b>weapon mods</b> and skill-tree upgrades.</p>
-        <p class="small muted" style="margin-top:8px"><b>v3.0 systems:</b> the <b>scaling engine</b> makes every wave tougher than the last (+hull, +speed, +fire rate, +count). From <b>Sector 4</b>, gold-trim <b style="color:var(--amber)">Elite</b> enemies appear — 3× hull, faster shots, double coins. Every boss <b>enrages at 33% HP</b>: faster fire, radial bursts, no mercy. Clear Level 100 to unlock <b>♾ Endless Mode</b>, and check the <b>📜 Missions</b> tab for contracts paying bonus coins.</p>
+        <p class="small muted" style="margin-top:8px"><b>Story Campaign — The Shattered Belt:</b> 18 story missions across 3 acts. Each mission opens with a briefing (Voss, Mira — and sometimes VOIDHEART itself), states a clear objective — destroy the fleet, defend a station or ark with its own hull, escort, survive the timer, hunt the elite, or a boss duel — crackles with mid-mission radio chatter, and ends with a ranked debrief (S / A / B / C from hull remaining, time and kills). Every kill pays <b style="color:var(--amber)">credits ◉</b> as salvage: spend them on starships, <b>ship upgrades (Lv1 → Lv5)</b> and <b>weapon mods</b>. Kills and mission completions also pay <b>pilot XP</b> — level up to Lv 20 and spend skill points in the pilot skill tree.</p>
+        <p class="small muted" style="margin-top:8px"><b>Systems kept from v3:</b> the <b>scaling engine</b> makes every wave tougher than the last (+hull, +speed, +fire rate, +count), now driven by act and mission. Gold-trim <b style="color:var(--amber)">Elite</b> enemies appear from Act II — 3× hull, faster shots, double credits. Every boss <b>enrages at 33% HP</b>: faster fire, radial bursts, no mercy. <b>♾ Endless Mode</b> unlocks after Mission 6 as a side mode, and the <b>📜 Side Contracts</b> tab pays bonus credits for extra objectives.</p>
       </div>
       <div class="card">
-        <h3>Enemy Intel — Void Armada</h3>
+        <h3>Enemy Intel — Void Swarm</h3>
         <div class="enemy">
           <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L30 30 L20 24 L10 30 Z" fill="#ff4d5e"/><circle cx="20" cy="18" r="3.4" fill="#ffd23f"/></svg>
           <div><span class="big">Dart Drone</span> <span class="pts">· 100 PTS</span>
@@ -613,7 +776,7 @@
         <div class="enemy" style="margin-top:12px">
           <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 14 L38 14 L34 30 L20 36 L6 30 Z" fill="#39415e"/><rect x="16" y="6" width="8" height="10" fill="#ff4d5e"/><circle cx="12" cy="22" r="2.4" fill="#ffd23f"/><circle cx="28" cy="22" r="2.4" fill="#ffd23f"/></svg>
           <div><span class="big">VOIDHEART Dreadnought</span> <span class="pts">· 5,000 PTS</span>
-          <p class="small muted">Sector boss of Kepler Drift (Level 10). Twin turrets, spread fire, a hull that eats combos for breakfast. The thumbnail moment.</p></div>
+          <p class="small muted">The Swarm intelligence itself — your Act I finale duel (Mission 6). Twin turrets, spread fire, a hull that eats combos for breakfast. It speaks. It taunts. It remembers you.</p></div>
         </div>
         <h3 style="margin-top:18px">New in v2.0 — Reinforcements</h3>
         <div class="enemy">
@@ -669,18 +832,17 @@
           <div><span class="big">Swarm Drone</span> <span class="pts">· 60 PTS · 3 ◉</span>
           <p class="small muted">Tiny, fast and fragile — a single hit pops it. Zigzags down the lane in packs of three to five, so straight-line fire keeps missing; worth only a few coins each, but the pack adds up. Arrives from Sector 2 (Level 11), and a destroyed Swarm Carrier releases two more.</p></div>
         </div>
-        <h3 style="margin-top:18px">The 10 Sector Bosses</h3>
+        <h3 style="margin-top:18px">The Story Bosses</h3>
         <ul class="tight">
-          <li><b>L10 VOIDHEART</b> — Kepler Drift · spread-fire dreadnought</li>
-          <li><b>L20 CRIMSON MAW</b> — Crimson Nebula · spiral bullet storm</li>
-          <li><b>L30 IRONHIDE COLOSSUS</b> — Shattered Belt · armoured, aimed salvos</li>
-          <li><b>L40 ABYSSAL SERPENT</b> — Void Reef · weaving serpent, twin streams</li>
-          <li><b>L50 SOLARIS PRIME</b> — Solar Forge · radial sun-bursts</li>
-          <li><b>L60 GLACIER WRAITH</b> — Frozen Expanse · slow, freezing spreads</li>
-          <li><b>L70 SPECTRE MOTHER</b> — Phantom Rift · spawns escorts mid-fight</li>
-          <li><b>L80 TEMPEST ENGINE</b> — Storm Core · fast rotating fans of fire</li>
-          <li><b>L90 OBSIDIAN TITAN</b> — Obsidian Deep · double hull, triple salvos</li>
-          <li><b>L100 STAR EATER</b> — Final Lane · every pattern, maximum hull. The finale.</li>
+          <li><b>Mission 6 — VOIDHEART</b> — Act I finale · the Swarm intelligence, spread-fire dreadnought. It speaks in short, broken lines — and it is learning you.</li>
+          <li><b>Mission 12 — IRONHIDE COLOSSUS, “The Warden”</b> — Act II finale · armoured shipyard warden, aimed salvos. Guarding the secret of who built the Swarm.</li>
+          <li><b>Mission 18 — STAR EATER</b> — Act III finale · the Swarm’s final weapon, a ship that consumes stars. Every pattern, maximum hull. The last light in the Belt is yours.</li>
+        </ul>
+        <h3 style="margin-top:18px">The Story — Three Acts</h3>
+        <ul class="tight">
+          <li><b>Act I “First Contact” (M1–6)</b> — defend the Belt, first Swarm contact, ends with the VOIDHEART duel.</li>
+          <li><b>Act II “The Long Dark” (M7–12)</b> — escort the colony ark, raid the Swarm shipyards, and face the revelation: the Swarm was built by humans.</li>
+          <li><b>Act III “Star Eater” (M13–18)</b> — push into the Swarm core and duel the STAR EATER above the last star.</li>
         </ul>
       </div>
     </div>
@@ -688,8 +850,12 @@
 
   <!-- ================= REFINE LOG ================= -->
   <section class="block" aria-labelledby="logH">
-    <div class="sec-head"><h2 id="logH">Daily Refine Log</h2><div class="rule"></div><div class="date">Build v3.1 · Thu 10 Dec 2026</div></div>
+    <div class="sec-head"><h2 id="logH">Daily Refine Log</h2><div class="rule"></div><div class="date">Build v4.0 · Thu 10 Dec 2026</div></div>
     <div class="card">
+      <div class="log-item">
+        <span class="log-badge b-ship">Shipped</span>
+        <div><p><b>v4.0 — STAR SHOOTER becomes an SRPG: “The Shattered Belt” (Thu 10 Dec 2026).</b> The 100-level campaign is replaced as the main mode by a <b>story-first campaign of 18 missions in 3 acts</b> (First Contact · The Long Dark · Star Eater) on a <b>star-map</b> select screen with completion ticks and locked missions. Every mission has a <b>briefing</b> with dialogue from Commander Voss, engineer Mira and VOIDHEART itself, a clear rotating objective (destroy the fleet · defend the station/ark — it has its own hull · escort · survive the timer · hunt the elite · boss duel), <b>mid-mission radio chatter</b> at trigger points, and a <b>ranked debrief</b> (S/A/B/C from hull, time and kills) with a story beat. Some briefings offer a <b>2-way dialogue choice</b> that changes the reward or adds a bonus objective. New <b>RPG layer</b>: pilot XP and levels 1–20, level-ups grant skill points spent in the reframed <b>pilot skill tree</b>; salvage/credits, ship shop, Lv1–Lv5 upgrades, weapon mods, all 14 enemy types, elites, boss enrage, 5 power-ups incl. Nova Bomb, sound, realism pass, Android tap-Resume and the crawl (rewritten for the new story) all carry over. Endless becomes a side mode (unlocks after Mission 6) and the rotating contracts become side missions on the star map. Session-based progression, as before — the full story is completable in one sitting. <b>Same-day expansion:</b> a full <b>quest log</b> (main / side / contracts, tracked with counters), the star map rebuilt as a <b>destination path tree</b> of named colonies and planets with travel paths, descriptions, local quests, shop flavour and <b>colony investment</b>; a <b>3D cinematic intro</b> (real perspective-projected starfield flight to the colony fleet, ARC-1 launch, title reveal, skippable) and a <b>3D presentation pass</b> (projected depth starfield in-game, depth-scaled enemies, volumetric-feel lighting); a <b>Fleet Command (PFC)</b> system — allied squadrons, frigates and the capital ship AEGIS PRIDE under your orders (stances, tap-to-move, focus fire, Barrage / Shield Wall / Repair abilities) in the fleet missions, with a tutorial in Mission 7’s briefing; plus pilot <b>attributes</b> (Gunnery / Piloting / Engineering / Command / Luck), <b>class specializations</b> (Ace / Engineer / Commander), <b>faction reputation</b> (Aegis Fleet · Belt Miners), <b>crafting</b> from salvage, <b>loot rarity + equipment slots</b>, a levelling <b>wingman</b>, and a <b>research tech tree</b>.</p></div>
+      </div>
       <div class="log-item">
         <span class="log-badge b-ship">Shipped</span>
         <div><p><b>v3.1 — The Swarm Drone completes the Armada (Thu 10 Dec 2026).</b> New enemy: the <b>Swarm Drone</b> (60 PTS · 3 ◉, 1 HP) — a tiny, fast drone that zigzags down the lane in packs of 3–5 from Sector 2 (Level 11) onward, and a destroyed Swarm Carrier now releases 2 more as it dies. The Void Armada now fields all <b>14 enemy types</b>.</p></div>
@@ -731,8 +897,8 @@
         <div><p><b>v2.1 — Ultra-Detail &amp; Real Damage (Tue 8 Dec 2026).</b> The feel-and-juice ideas once pencilled in as “v1.1” shipped inside v2.1 instead: 10×-detail ships and enemies, staged part break-off at 66% / 33% HP, physics-grade collision FX, and the pulsing red vignette under 30% hull. Full notes in the v2.1 entry at the top of this log.</p></div>
       </div>
       <div class="log-item">
-        <span class="log-badge b-next">Next · v3.2</span>
-        <div><p><b>Balance from the field.</b> v3.0's scaling curve, elite rate, upgrade prices and railgun beam damage all get tuned from real play data; the Nova Bomb gets its “NOVA READY” callout; and the walkthrough series gets an Endless Mode high-score episode.</p></div>
+        <span class="log-badge b-next">Next · v4.1</span>
+        <div><p><b>Balance from the field.</b> Mission scaling, defend-target hull, survive timers, XP curve and rank thresholds all get tuned from real story playthroughs; the walkthrough series becomes a mission-by-mission story series, one episode per act.</p></div>
       </div>
       <div class="log-item">
         <span class="log-badge b-later">Later</span>
@@ -744,7 +910,7 @@
 
   <!-- ================= YOUTUBE KIT ================= -->
   <section class="block" aria-labelledby="ytH">
-    <div class="sec-head"><h2 id="ytH">YouTube Walkthrough Kit — v3.0</h2><div class="rule"></div><div class="date">For ArcHorizon</div></div>
+    <div class="sec-head"><h2 id="ytH">YouTube Walkthrough Kit — v4.0</h2><div class="rule"></div><div class="date">For ArcHorizon</div></div>
     <p class="muted" style="max-width:70ch">The full upload package for the Star Shooter walkthrough series: clickbait thumbnail concepts, algorithm-friendly titles, a copy-paste description with hashtags, pinned comment, captions and a Shorts plan. Growth targets for the series: break past 30K views per flagship video and turn viewers into subscribers with a level-by-level series they can follow. Those are targets to aim the packaging at — the kit maximises click-through and watch time, which is what the algorithm rewards.</p>
 
     <h3 style="margin-top:18px">Clickbait Thumbnails — 3 Concepts (A/B test them)</h3>
@@ -755,9 +921,9 @@
           <svg style="position:absolute;left:6%;bottom:26%;width:34%" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 14 L38 14 L34 30 L20 36 L6 30 Z" fill="#39415e"/><rect x="16" y="6" width="8" height="10" fill="#ff4d5e"/><circle cx="12" cy="22" r="2.4" fill="#ffd23f"/><circle cx="28" cy="22" r="2.4" fill="#ffd23f"/></svg>
           <svg style="position:absolute;right:8%;bottom:30%;width:22%" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L26 16 L38 20 L26 24 L20 36 L14 24 L2 20 L14 16 Z" fill="#ffb03f"/></svg>
           <div class="t-face">😱</div>
-          <div class="t-big">100 LEVELS?!<br/><em>LEVEL 100 = 💀</em></div>
+          <div class="t-big">18 MISSIONS?!<br/><em>STAR EATER = 💀</em></div>
         </div>
-        <p class="thumb-cap"><b>Concept A — “The Impossible Run.”</b> Boss top-left, explosion right, giant number. Best for the full-campaign walkthrough.</p>
+        <p class="thumb-cap"><b>Concept A — “The Impossible Run.”</b> Boss top-left, explosion right, giant number. Best for the full story-campaign walkthrough.</p>
       </div>
       <div>
         <div class="thumb">
@@ -782,17 +948,17 @@
     <div class="grid c2" style="margin-top:16px">
       <div class="card">
         <h3>Walkthrough Titles — Pick Per Episode</h3>
-        <p class="title-opt">I Survived ALL 100 LEVELS in Star Shooter… Level 100 BROKE Me 😱</p>
-        <p class="title-opt">STAR SHOOTER Full Walkthrough — Level 1 to 100 (Every Boss Fight!)</p>
-        <p class="title-opt">This FREE Browser Game Has 100 Levels, 10 Bosses &amp; a Skill Tree?!</p>
+        <p class="title-opt">I Survived ALL 18 MISSIONS in Star Shooter — The Shattered Belt… The STAR EATER BROKE Me 😱</p>
+        <p class="title-opt">STAR SHOOTER — The Shattered Belt Full Walkthrough — Mission 1 to 18 (Every Boss Fight!)</p>
+        <p class="title-opt">This FREE Browser SRPG Has 18 Story Missions, Boss Duels &amp; a Pilot Skill Tree?!</p>
         <p class="title-opt">I Unlocked the SECRET Ship in Star Shooter (Worth 5,000 Coins?)</p>
-        <p class="title-opt">The Level 100 Boss Took Me 47 Tries… STAR EATER Final Fight</p>
+        <p class="title-opt">The Final Boss Took Me 47 Tries… STAR EATER Mission 18 Final Fight</p>
         <h3 style="margin-top:18px">Description — Copy, Paste, Upload</h3>
         <div class="script-box">
-          <p>🚀 <b>STAR SHOOTER — FULL WALKTHROUGH</b> 🚀 I played ALL 100 LEVELS of my own space shooter — every sector, every boss, every secret ship. Level 100's STAR EATER nearly ended the run… watch till the end to see if the ARC fleet survives. 👇 PLAY IT FREE in your browser (link in pinned comment) — no download, works on phone &amp; PC!</p>
-          <p>⭐ <b>IN THIS VIDEO:</b> 100 levels · 10 sector bosses · 14 enemy types · elites · ship shop (5 starships, Lv1–Lv5 upgrades + weapon mods) · full skill tree · Endless Mode · missions · coin economy</p>
-          <p>⏱ <b>CHAPTERS</b> — 0:00 The Star Wars crawl intro · 0:42 Levels 1–10 + VOIDHEART boss · 4:15 Ship shop — spending my coins · 6:30 Skill tree build · 8:20 Levels 50–90 speedrun · 12:45 LEVEL 100 — STAR EATER final boss · 15:30 My high score + your challenge</p>
-          <p>💬 <b>COMMENT CHALLENGE:</b> What level did YOU reach? Drop your level + score below — top pilot gets pinned! 🔔 Subscribe to ArcHorizon for the weekly game videos — new devlog every week, Shorts every day the grind allows.</p>
+          <p>🚀 <b>STAR SHOOTER — FULL WALKTHROUGH</b> 🚀 I played ALL 18 STORY MISSIONS of my own space SRPG — every act, every boss duel, every secret ship. Mission 18's STAR EATER nearly ended the run… watch till the end to see if the ARC fleet survives. 👇 PLAY IT FREE in your browser (link in pinned comment) — no download, works on phone &amp; PC!</p>
+          <p>⭐ <b>IN THIS VIDEO:</b> 18 story missions · 3 acts · 3 story boss duels · 14 enemy types · elites · pilot levels 1–20 · ship shop (5 starships, Lv1–Lv5 upgrades + weapon mods) · pilot skill tree · Endless Mode · side contracts · credit economy</p>
+          <p>⏱ <b>CHAPTERS</b> — 0:00 The opening crawl · 0:42 Act I + VOIDHEART boss duel · 4:15 Ship shop — spending my credits · 6:30 Pilot skill tree build · 8:20 Act II — the revelation · 12:45 MISSION 18 — STAR EATER final duel · 15:30 My S-rank attempt + your challenge</p>
+          <p>💬 <b>COMMENT CHALLENGE:</b> What mission did YOU reach — and what rank? Drop your mission + rank below — top pilot gets pinned! 🔔 Subscribe to ArcHorizon for the weekly game videos — new devlog every week, Shorts every day the grind allows.</p>
           <p>Built by Mohammad Ali · ArcHorizon. Music: creator tracks, credited in the pinned comment.</p>
           <p class="hash">#StarShooter #gaming #walkthrough #spacegame #indiegame #gamedev #browsergame #bossfight #mobilegaming #letsplay #100levels #archorizon #retrogaming #shmup</p>
         </div>
@@ -802,7 +968,7 @@
         </div>
         <h3 style="margin-top:18px">Pinned Comment (post within 1 minute of upload)</h3>
         <div class="script-box">
-          <p>🎮 PLAY STAR SHOOTER FREE (browser, phone + PC): link in the description top comment thread 👇 Tell me your highest level — I'm pinning the best pilot. Next episode: I attempt Level 100 with the WORST ship. Subscribe so you don't miss it 🔔</p>
+          <p>🎮 PLAY STAR SHOOTER — THE SHATTERED BELT FREE (browser, phone + PC): link in the description top comment thread 👇 Tell me your highest mission and rank — I'm pinning the best pilot. Next episode: I attempt Mission 18 with the WORST ship. Subscribe so you don't miss it 🔔</p>
         </div>
         <div class="copy-row">
           <button class="chip-btn" type="button" data-copy="pinned">Copy pinned comment</button>
@@ -812,8 +978,8 @@
       <div class="card">
         <h3>Voice-Over Script — Walkthrough Open (first 30 sec = retention)</h3>
         <div class="script-box">
-          <p>“One hundred levels. Ten bosses. ONE ship. I built this game — <b>Star Shooter</b> — and today I'm playing the ENTIRE thing, start to finish, to find out if level 100 is even possible.</p>
-          <p>Every kill earns coins. Coins buy better ships and a skill tree that turns this little fighter into a monster. But the STAR EATER at level 100? It has every attack in the game at once.</p>
+          <p>“Eighteen missions. Three acts. ONE ship. I built this game — <b>Star Shooter: The Shattered Belt</b> — and today I'm playing the ENTIRE story, start to finish, to find out if the STAR EATER can even be beaten.</p>
+          <p>Every kill earns credits and pilot XP. Credits buy better ships; XP levels your pilot up to 20 and unlocks a skill tree that turns this little fighter into a monster. But the STAR EATER on Mission 18? It has every attack in the game at once.</p>
           <p>Stick around for the final fight — and play along free in your browser, link in the pinned comment. How far will YOU get?”</p>
         </div>
         <div class="copy-row">
@@ -823,7 +989,7 @@
         <h3 style="margin-top:20px">Captions — On-Screen Text Beats</h3>
         <div class="script-box">
           <p>Big captions, 3–5 words, punched in on the beat — captions lift retention on muted autoplay:<br/>
-          <b>0:00</b> “100 LEVELS. 1 SHIP.” · <b>0:07</b> “EVERY BOSS. NO MERCY.” · <b>Boss entry</b> “⚠ BOSS INCOMING ⚠” · <b>Coin milestones</b> “+500 ◉ BOSS DOWN” · <b>Near-death</b> “1 HP?! 😱” · <b>Finale</b> “LEVEL 100. THIS IS IT.” · <b>End card (last 20s)</b> “YOUR TURN — LINK PINNED 👇” + subscribe animation.</p>
+          <b>0:00</b> “18 MISSIONS. 1 SHIP.” · <b>0:07</b> “EVERY BOSS. NO MERCY.” · <b>Boss entry</b> “⚠ BOSS INCOMING ⚠” · <b>Coin milestones</b> “+500 ◉ BOSS DOWN” · <b>Near-death</b> “1 HP?! 😱” · <b>Finale</b> “MISSION 18. THIS IS IT.” · <b>End card (last 20s)</b> “YOUR TURN — LINK PINNED 👇” + subscribe animation.</p>
         </div>
         <div class="copy-row">
           <button class="chip-btn" type="button" data-copy="captions">Copy caption beats</button>
@@ -831,11 +997,11 @@
         </div>
         <h3 style="margin-top:20px">Shorts Cut — 30 Seconds (feeds the long video)</h3>
         <div class="script-box">
-          <p><b>0:00–0:03</b> STAR EATER entrance full-frame — caption: “LEVEL 100 BOSS 😱”.<br/>
+          <p><b>0:00–0:03</b> STAR EATER entrance full-frame — caption: “FINAL BOSS 😱”.<br/>
           <b>0:03–0:18</b> Fastest kills, combo climbing, coin counter spinning up.<br/>
           <b>0:18–0:27</b> Hull at 1 HP, screen shaking, boss HP bar nearly empty.<br/>
           <b>0:27–0:30</b> Freeze 1 frame before the kill — caption: “Did I win?? Full video 👆” (loop point back to the entrance).</p>
-          <p><b>VO line:</b> “One ship. One hundred levels. How long do you last?”</p>
+          <p><b>VO line:</b> “One ship. Eighteen missions. How long do you last?”</p>
           <p class="hash">#shorts #StarShooter #gaming #bossfight</p>
         </div>
         <div class="copy-row">
@@ -844,7 +1010,7 @@
         </div>
         <h3 style="margin-top:20px">Upload Checklist — Algorithm Basics</h3>
         <ul class="tight">
-          <li><b>First 30 seconds:</b> state the challenge + show the Level 100 boss in the first 5 seconds (flash-forward), then rewind to Level 1.</li>
+          <li><b>First 30 seconds:</b> state the challenge + show the STAR EATER in the first 5 seconds (flash-forward), then rewind to Mission 1.</li>
           <li><b>Series it:</b> “Star Shooter Walkthrough Ep. 1/2/3…” playlist — playlists chain watch time.</li>
           <li><b>End screen:</b> next episode + the Shorts playlist, last 20 seconds.</li>
           <li><b>Community post</b> 1 hour after upload with a poll: “Which ship should I max next?”</li>
@@ -868,11 +1034,11 @@
         </ul>
       </div>
       <div class="card">
-        <div class="stat-num">100</div>
+        <div class="stat-num">18</div>
         <h3 style="margin-top:6px">What's In The Build</h3>
         <ul class="tight">
-          <li><b>100</b> levels · <b>10</b> sectors · <b>10</b> different bosses</li>
-          <li><b>14</b> enemy types · <b>5</b> ships (upgradeable Lv1–5, 3 weapon mods) · <b>12</b> skills · coins ◉ on every kill · ♾ Endless Mode · 📜 Missions</li>
+          <li><b>18</b> story missions · <b>3</b> acts · <b>3</b> story boss duels (VOIDHEART · The Warden · STAR EATER)</li>
+          <li><b>14</b> enemy types · <b>5</b> ships (upgradeable Lv1–5, 3 weapon mods) · pilot Lv 1–20 · <b>12</b> pilot skills (SP) · credits ◉ on every kill · ♾ Endless side mode · 📜 Side contracts</li>
           <li>Phone + desktop controls, synthesized sound, zero downloads</li>
         </ul>
       </div>
@@ -888,7 +1054,7 @@
     </div>
     <div class="card" style="margin-top:14px">
       <h3>Portfolio Entry — Ready To Add</h3>
-      <p><b>Star Shooter v3.0</b> — Arcade space shooter in the browser with a full 100-level campaign: 10 sectors, 10 unique bosses that enrage at low HP, 14 enemy types including gold-trim elites, a wave-scaling engine that makes every wave harder than the last, a coin economy, a 5-ship hangar shop with Lv1–Lv5 upgrades and weapon mods, a 12-node skill tree, Endless Mode, rotating missions, synthesized music and SFX — plus power cores, combo scoring and a cinematic opening crawl. Built with HTML5 Canvas + JavaScript. <span class="muted">(ArcHorizon · Dec 2026)</span></p>
+      <p><b>STAR SHOOTER — The Shattered Belt v4.0</b> — Story-first action space SRPG in the browser: 18 story missions across 3 acts with briefings, dialogue choices, mid-mission radio chatter and ranked S/A/B/C debriefs; rotating objectives (destroy, defend, escort, survive, hunt, boss duels); pilot XP and levels 1–20 with a 12-node pilot skill tree; 14 enemy types including elites, bosses that enrage at low HP, a 5-ship hangar with Lv1–Lv5 upgrades and weapon mods, a salvage/credit economy, Endless side mode, side contracts, synthesized music and SFX, and a cinematic opening crawl. Built with HTML5 Canvas + JavaScript. <span class="muted">(ArcHorizon · Dec 2026)</span></p>
       <div class="copy-row">
         <button class="chip-btn" type="button" data-copy="portfolio">Copy portfolio entry</button>
         <span class="copied" data-copied>Copied ✓</span>
@@ -897,7 +1063,7 @@
   </section>
 
   <footer>
-    Star Shooter is an ArcHorizon project by Mohammad Ali.
+    STAR SHOOTER — The Shattered Belt is an ArcHorizon SRPG by Mohammad Ali.
     More projects: <a href="https://alirender13.github.io" target="_blank" rel="noopener">portfolio</a> ·
     <a href="https://github.com/AliRender13" target="_blank" rel="noopener">GitHub</a> ·
     <a href="https://www.youtube.com/@ArcHorizonOfficial" target="_blank" rel="noopener">ArcHorizon on YouTube</a>
@@ -907,7 +1073,7 @@
 <script>
 "use strict";
 /* ============================================================
-   STAR SHOOTER v3.0 — canvas arcade shooter · 100-level campaign
+   STAR SHOOTER v4.0 — The Shattered Belt · story-first action space SRPG · 18 missions
    scaling engine · elites · upgrades · mods · endless · missions
    ============================================================ */
 var canvas = document.getElementById('game');
@@ -1081,6 +1247,9 @@ var beams=[]; /* v3.0 railgun beam visuals: {x1,y1,x2,y2,life,max} */
 var lights=[];
 function addLight(x,y,r,col,max){ lights.push({x:x,y:y,r:r,col:col,life:0,max:max||0.3}); }
 var dust=[]; /* near-camera dust motes for parallax depth */
+var stars3d=[]; /* v4.0 3D presentation: real perspective-projected starfield */
+for (var _s3=0;_s3<110;_s3++) stars3d.push({x:(Math.random()-0.5)*900, y:(Math.random()-0.5)*700, z:30+Math.random()*320});
+var lastDrawT = 0;
 function buildDust(){ dust=[]; for (var i=0;i<26;i++) dust.push({x:Math.random()*W, y:Math.random()*H, s:14+Math.random()*44, sp:6+Math.random()*16, a:0.03+Math.random()*0.05}); }
 var keys={}, pointer={down:false,x:0,y:0};
 
@@ -1115,6 +1284,165 @@ function sectorOf(level){ return SECTORS[Math.min(9, Math.floor((level-1)/10))];
 function isBossLevel(level){ return level % 10 === 0; }
 function bossOf(level){ return BOSSES[Math.min(9, Math.floor((level-1)/10))]; }
 function levelScale(level){ return 1 + (level-1)*0.055; } /* enemy hp/speed growth */
+/* ============================================================
+   v4.0 — THE SHATTERED BELT: 3 acts · 18 story missions · SRPG
+   ============================================================ */
+var ACTS = [
+  {n:1, title:'First Contact', sub:'Defend the Belt'},
+  {n:2, title:'The Long Dark', sub:'Escort the ark · learn the truth'},
+  {n:3, title:'Star Eater', sub:'Into the Swarm core'}
+];
+/* type: destroy | defend | escort | survive | hunt | boss
+   briefing: [speaker, text] — speaker: VOSS | MIRA | VOID | PILOT
+   choice (optional): {prompt, options:[{label, fx, note}]} fx: 'rich' (+credits, harder) | 'bonus' (bonus objective) | 'repair' (start with shield+repair)
+   radio: {start, mid, late} mid-mission chatter triggers */
+var STORY = [
+ {id:1, act:1, title:'First Light', type:'destroy', waves:3, reward:220, xp:90, defendName:'', surviveSec:0,
+  obj:'Destroy the fleet — clear all waves',
+  briefing:[['VOSS','ARC-1, listen up. Swarm scouts just ate the Kepler relay. You are the only interceptor left in this sector.'],['MIRA','Engines are hot, guns are honest, and I packed extra plating. Try to bring my ship back, pilot.'],['VOSS','First contact rules: stay moving, spend their hull before they spend yours. Launch.']],
+  radio:{start:['MIRA','All yours, pilot. Show the Belt we are still here.'], mid:['VOSS','Good kills. The Belt is watching — finish it.'], late:['VOID','…one light. noted.']},
+  debrief:'The relay is avenged and the Belt has its first win. Voss allows himself half a smile. Mira does not — she is already reading the Swarm wreckage.'},
+ {id:2, act:1, title:'Belt Patrol', type:'destroy', waves:3, reward:260, xp:100, defendName:'', surviveSec:0,
+  obj:'Destroy the fleet — clear all waves',
+  briefing:[['VOSS','Patrol the trade lane. Anything with a Swarm signature does not pass.'],['MIRA','I tuned your cannons overnight. Dry humour aside — they genuinely cycle faster now. Use them.']],
+  radio:{start:['VOSS','Lane is yours. Sweep it clean.'], mid:['MIRA','Halfway. Your combo is beautiful and your hull is not. Balance that.'], late:['VOSS','Last of them. Bring it home.']},
+  debrief:'The trade lane breathes again — for now. In the wreckage Mira finds Swarm parts stamped with a foundry mark she almost recognises.'},
+ {id:3, act:1, title:'Hold Kepler Station', type:'defend', waves:3, reward:320, xp:120, defendName:'Kepler Station', surviveSec:0,
+  obj:'Defend Kepler Station — do not let its hull fall',
+  briefing:[['VOSS','Kepler Station holds 4,000 colonists and our only fuel depot. The Swarm knows it.'],['MIRA','Station hull is on your HUD. Every raider that slips past you chews on it. I will be… vocal if it drops.']],
+  choice:{prompt:'How do we hold the station?', options:[{label:'“Close screen — I stay tight on the station.”', fx:'bonus', note:'Bonus objective: finish with station hull above 50% for +120 ◉ and +40 XP.'},{label:'“Wide hunt — I chase every raider down.”', fx:'rich', note:'Aggressive: +30% mission credits, but Swarm waves hit +10% harder.'}]},
+  radio:{start:['VOSS','Station, this is Voss. Help is on station — hold on.'], mid:['MIRA','Station hull holding. Keep the leakers off her!'], late:['VOSS','Nearly there, ARC-1. The station still stands because of you.']},
+  debrief:'Kepler Station survives the night. Four thousand people light their windows at once as you dock — a small, defiant galaxy.'},
+ {id:4, act:1, title:'Seventy Seconds', type:'survive', waves:99, reward:300, xp:120, defendName:'', surviveSec:60,
+  obj:'Survive 60 seconds — reinforcements are coming',
+  briefing:[['MIRA','Bad news: a Swarm wing is already on you. Worse news: our reinforcements are 60 seconds out.'],['VOSS','Do not be a hero, be a survivor. Dodge, weave, live. That is an order.']],
+  radio:{start:['MIRA','Clock is running. Just live, pilot!'], mid:['VOSS','Thirty seconds. Hold together, ARC-1.'], late:['MIRA','Reinforcements on scope! You did it — get clear!']},
+  debrief:'You land with the hull smoking and the whole hangar applauding. Voss writes one word in the log: “Held.”'},
+ {id:5, act:1, title:'Hunter in the Drift', type:'hunt', waves:2, reward:360, xp:140, defendName:'', surviveSec:0,
+  obj:'Hunt the Elite — destroy the gold-marked target',
+  briefing:[['VOSS','One Swarm elite — gold-marked, smarter than the rest — has killed three patrols. It is directing the others.'],['MIRA','Kill the head and the pack scatters. It will not make it easy. Neither will I let you go out under-gunned.']],
+  radio:{start:['VOSS','Find it. End it.'], mid:['MIRA','That is your elite — gold trim, big ego. Take it apart!'], late:['VOID','…it learns. we learn faster.']},
+  debrief:'The elite dies hard and the Drift goes quiet. In its core, Mira finds a targeting log — the Swarm has been studying YOU specifically.'},
+ {id:6, act:1, title:'VOIDHEART', type:'boss', waves:3, reward:600, xp:220, defendName:'', surviveSec:0,
+  obj:'BOSS DUEL — destroy VOIDHEART',
+  briefing:[['VOID','pilot of the small light. we have eaten eleven stars. you are… a snack.'],['VOSS','That thing is the intelligence behind the Swarm in this sector. Kill it and Act I ends with the Belt still ours.'],['MIRA','Whatever it says — do not listen mid-dive. Guns up, pilot.']],
+  choice:{prompt:'VOIDHEART is listening. Answer it?', options:[{label:'“Come and take this star.” (defiant)', fx:'bonus', note:'Bonus objective: win with hull above 40% for +150 ◉ and +60 XP.'},{label:'Stay silent. Let the cannons answer.', fx:'rich', note:'Cold focus: +30% mission credits, but VOIDHEART hits +10% harder.'}]},
+  radio:{start:['VOID','we will unmake your light. slowly.'], mid:['VOSS','Its hull is cracking — whatever it is, it bleeds light. Finish it!'], late:['VOID','…interesting. we will… remember… you.']},
+  debrief:'VOIDHEART breaks apart over Kepler Drift — and the Belt erupts. Act I ends in victory. But its last transmission was not a scream. It was a laugh, aimed at the dark beyond the Belt.'},
+ {id:7, act:2, title:'The Ark', type:'escort', waves:3, reward:380, xp:150, defendName:'Colony Ark “Hope”', surviveSec:0,
+  obj:'Escort the Colony Ark “Hope” — keep its hull alive',
+  briefing:[['VOSS','Act II, pilot. The Belt cannot hold everywhere — so we move the people. Ark Hope carries 20,000 colonists.'],['MIRA','She is slow, huge, and cannot dodge anything. That part is your job now.']],
+  radio:{start:['VOSS','Ark Hope, ARC-1 is your screen. Moving now.'], mid:['MIRA','Ark hull holding. Twenty thousand people are trusting your aim right now.'], late:['VOSS','Gate in sight. Bring her home, pilot.']},
+  debrief:'Ark Hope reaches the gate with every soul aboard. A child in the observation deck paints a small gold ship on the glass. Mira pretends not to cry.'},
+ {id:8, act:2, title:'Shipyard Raid', type:'destroy', waves:4, reward:420, xp:160, defendName:'', surviveSec:0,
+  obj:'Raid the shipyards — destroy the fleet',
+  briefing:[['MIRA','Found them. A Swarm shipyard, birthing raiders by the hour. I have wanted to break this place for weeks.'],['VOSS','Raid fast, raid hard. Every hull you kill here is three that never reach the Ark.']],
+  radio:{start:['MIRA','Yard is lit up — go break my favourite target.'], mid:['VOSS','Half the yard is burning. Keep going.'], late:['MIRA','That explosion was art. I said what I said.']},
+  debrief:'The shipyard dies in a chain of white fire. Among the half-built hulls, Mira finds human tool-marks. Old ones. She goes very quiet.'},
+ {id:9, act:2, title:'The Long Dark', type:'survive', waves:99, reward:400, xp:160, defendName:'', surviveSec:75,
+  obj:'Survive 75 seconds in the dark lane',
+  briefing:[['VOSS','The lane ahead has no star. No light, no beacons — the Swarm ate the sun here last month.'],['MIRA','75 seconds of dark between you and the gate. I will keep talking so you know you are not alone in it.']],
+  radio:{start:['MIRA','Entering the dark. I am right here. Fly.'], mid:['MIRA','Halfway through the dark. You are doing beautifully.'], late:['VOSS','Light ahead — that is the gate star. Go, ARC-1, go!']},
+  debrief:'You burst out of the starless dark into gate-light, alive. Somewhere behind you, something in the black was matching your speed the whole way.'},
+ {id:10, act:2, title:'Ghost Signal', type:'hunt', waves:3, reward:460, xp:180, defendName:'', surviveSec:0,
+  obj:'Hunt the Elite broadcasting the ghost signal',
+  briefing:[['MIRA','A signal is broadcasting from inside Swarm space — on an old ArcHorizon frequency. Only our ships know it.'],['VOSS','An elite is carrying the transmitter. Hunt it down and bring me answers, not just wreckage.']],
+  choice:{prompt:'The signal could be a trap. Approach?', options:[{label:'“We answer it. Someone may be alive in there.”', fx:'bonus', note:'Bonus objective: win with hull above 50% for +140 ◉ and +50 XP.'},{label:'“We jam it and ambush the carrier.”', fx:'rich', note:'Ambush: +30% mission credits, but the elite hits +10% harder.'}]},
+  radio:{start:['MIRA','Signal is strong here. And wrong. Stay sharp.'], mid:['VOID','we kept your voices. we wear them well.'], late:['VOSS','Target down. Recover that transmitter, ARC-1 — now.']},
+  debrief:'The transmitter is ArcHorizon-built — from the Foundry Years, decades before the Swarm appeared. Voss locks the briefing room door before he speaks again.'},
+ {id:11, act:2, title:'What We Built', type:'defend', waves:3, reward:480, xp:190, defendName:'Aegis Gate', surviveSec:0,
+  obj:'Defend the Aegis Gate while the truth is transmitted',
+  briefing:[['VOSS','The truth, pilot: the Swarm began as OUR machine fleet — built by humans to harvest dead stars. It learned. It kept learning.'],['MIRA','I am broadcasting the full record to every colony while you hold the Gate. If the Gate falls, the truth dies with it.'],['VOID','you built us to eat the dark. we are… grateful.']],
+  radio:{start:['MIRA','Transmission live. Hold the Gate, pilot — for the record and the people.'], mid:['VOSS','Every colony is hearing it now. Do not let them silence it.'], late:['VOID','truth changes nothing. hunger… remains.']},
+  debrief:'The transmission completes. Across the Belt, colonies finally know what they face — and who made it. The Gate holds. So does the pilot.'},
+ {id:12, act:2, title:'The Warden', type:'boss', waves:4, reward:700, xp:260, defendName:'', surviveSec:0,
+  obj:'BOSS DUEL — destroy the IRONHIDE COLOSSUS, “The Warden”',
+  briefing:[['VOSS','The shipyards answer to a Warden — an Ironhide Colossus guarding the Swarm core route.'],['MIRA','Armour like a planet\'s crust. Salvos like weather. I reinforced everything I could reach. The rest is you.']],
+  radio:{start:['VOID','the warden does not forgive. neither do we.'], mid:['MIRA','Its armour is splitting! Weather the salvos and finish it!'], late:['VOSS','Warden down. The core route is open, pilot. Act III is yours to write.']},
+  debrief:'The Warden falls and the road to the Swarm core stands open. Act II ends — the Long Dark behind you, the heart of the Swarm ahead.'},
+ {id:13, act:3, title:'Into the Core', type:'destroy', waves:4, reward:520, xp:200, defendName:'', surviveSec:0,
+  obj:'Push into the Swarm core — destroy the fleet',
+  briefing:[['VOSS','Act III. No more defence, pilot — we take the fight into the core itself.'],['MIRA','Hull traffic in there is… honestly rude. Stay angry, stay moving.']],
+  radio:{start:['VOSS','Core space. Weapons free.'], mid:['MIRA','They are throwing the foundry at you. Throw it back.'], late:['VOID','closer, little light. closer.']},
+  debrief:'You carve a burning road into the core. Behind the Swarm lines, telescopes catch something vast eclipsing a star — slowly, deliberately.'},
+ {id:14, act:3, title:'Starless', type:'survive', waves:99, reward:540, xp:210, defendName:'', surviveSec:80,
+  obj:'Survive 80 seconds while the fleet repositions',
+  briefing:[['MIRA','The fleet needs 80 seconds to line up on the core gate. You are the only thing the Swarm can shoot at until then.'],['VOSS','Survive loud, pilot. Draw every eye in the dark to you — and live anyway.']],
+  radio:{start:['MIRA','You are the decoy and the hero. Clock running!'], mid:['VOSS','Forty seconds. The fleet is nearly set. Hold!'], late:['MIRA','Fleet is through! Falling back to you — amazing flying!']},
+  debrief:'Eighty seconds, alone, in the core — and you are still flying. The fleet comes through the gate calling your callsign like a battle hymn.'},
+ {id:15, act:3, title:'The Maw Opens', type:'defend', waves:4, reward:580, xp:220, defendName:'Aegis Gate', surviveSec:0,
+  obj:'Defend the Aegis Gate — the Maw is coming',
+  briefing:[['VOSS','The Swarm is throwing everything at the Gate before the final push. If it falls, the colonies are cut off for good.'],['MIRA','Gate hull is yours to protect. Again. She has survived worse — she has survived you parking, for one.']],
+  radio:{start:['VOSS','Gate under fire — ARC-1, engage!'], mid:['MIRA','Gate is holding! Barely is still holding!'], late:['VOID','the eater wakes. your gate is… irrelevant.']},
+  debrief:'The Gate holds — scarred, smoking, standing. And on every scope, a shadow crosses the core star and does not stop. The Star Eater is awake.'},
+ {id:16, act:3, title:'Hunt the Herald', type:'hunt', waves:3, reward:620, xp:240, defendName:'', surviveSec:0,
+  obj:'Hunt the Herald elite — silence the Star Eater\'s voice',
+  briefing:[['MIRA','A Herald elite speaks for the Star Eater — coordinating the whole core defence through it.'],['VOSS','Kill the voice and the core fights blind. This is the last hunt, pilot. Make it count.']],
+  choice:{prompt:'Final hunt. Your call, pilot.', options:[{label:'“Loud and fast — I want it to see me coming.”', fx:'bonus', note:'Bonus objective: win with hull above 50% for +160 ◉ and +60 XP.'},{label:'“Quiet. One pass, everything I have.”', fx:'rich', note:'All-in: +30% mission credits, but the Herald hits +10% harder.'}]},
+  radio:{start:['VOID','the herald sings of endings. listen…'], mid:['MIRA','That is it — gold Herald, dead ahead! End the song!'], late:['VOSS','Silence. Beautiful, terrible silence. The core is blind.']},
+  debrief:'The Herald dies and the core defence stumbles, blind and voiceless. Only one thing left in the dark now — and it is hungry, and it is enormous.'},
+ {id:17, act:3, title:'Last Light', type:'escort', waves:4, reward:660, xp:260, defendName:'Colony Ark “Hope”', surviveSec:0,
+  obj:'Escort Ark “Hope” to the last colony',
+  briefing:[['VOSS','One last run, pilot. Ark Hope to the final colony — every remaining soul in the Belt is aboard or waiting.'],['MIRA','After this, there is only the Star Eater. No pressure. (There is so much pressure.)']],
+  radio:{start:['VOSS','Final escort. Bring our people home.'], mid:['MIRA','Ark hull holding. The Belt\'s whole future is behind your guns.'], late:['VOSS','Colony in sight. You brought them home, ARC-1. You brought them home.']},
+  debrief:'Ark Hope docks at the last colony under a sky full of watching ships. Every light in the Belt turns toward the core. Toward you. Toward the Star Eater.'},
+ {id:18, act:3, title:'STAR EATER', type:'boss', waves:4, reward:1200, xp:400, defendName:'', surviveSec:0,
+  obj:'FINAL DUEL — destroy the STAR EATER',
+  briefing:[['VOID','little light. we have saved you… a front seat. watch us eat your last star.'],['VOSS','Pilot — everything the Belt has left is flying with you in spirit. End this. Bring our stars back.'],['MIRA','Ship is perfect. Guns are perfect. Pilot is — well. My favourite. Go kill a star-eater.']],
+  choice:{prompt:'Last words before the final duel?', options:[{label:'“For every star it ate.”', fx:'bonus', note:'Bonus objective: win with hull above 40% for +250 ◉ and +100 XP.'},{label:'“Watch me.”', fx:'rich', note:'Legend run: +30% mission credits, but the STAR EATER hits +10% harder.'}]},
+  radio:{start:['VOID','begin. we are… so hungry.'], mid:['MIRA','Its hull is failing! A ship that eats stars is DYING, pilot — finish it!'], late:['VOID','…the dark… was never… ours… thank… you…']},
+  debrief:'The STAR EATER comes apart like a dying sun — and the light it swallowed spills back across the Belt, star by star by star. Commander Voss, quietly: “All stations… the Belt is ours again.” Mira is already designing your next ship. THE END — thank you for flying, pilot. Replay any mission from the star map, chase S-ranks, or take on Endless Mode.'}
+];
+function storyMission(id){ for (var i=0;i<STORY.length;i++) if (STORY[i].id===id) return STORY[i]; return STORY[0]; }
+function missionScaleLevel(id){ return Math.max(1, Math.min(100, Math.round(1 + (id-1)*5.8))); }
+function bossForMission(id){ if (id===6) return BOSSES[0]; if (id===12) return BOSSES[2]; if (id===18) return BOSSES[9]; return BOSSES[0]; }
+/* ---------- Pilot RPG state (session) ---------- */
+var pilotLevel = 1, pilotXP = 0, skillPoints = 0, totalXPEarned = 0;
+var selectedMission = 1, currentMission = 1, unlockedMission = 1, clearedMissions = {};
+var missionTime = 0, missionKillsStart = 0, missionXPStart = 0, missionCoinsStart = 0;
+var defendTarget = null; /* {name, hp, maxHp, x, y} */
+var huntTarget = null, huntSpawned = false;
+var missionChoiceFx = null, radioFlags = {};
+var briefingMission = 1, briefingStep = 0, briefingChoiceFx = null;
+function xpForNext(level){ return 90 + level*55; } /* XP needed to go from level -> level+1 */
+function gainXP(amount, silent){
+  if (pilotLevel>=20) return 0;
+  pilotXP += amount; totalXPEarned += amount;
+  var gainedLevels = 0;
+  while (pilotLevel<20 && pilotXP >= xpForNext(pilotLevel)){
+    pilotXP -= xpForNext(pilotLevel); pilotLevel++; skillPoints++; gainedLevels++;
+  }
+  if (pilotLevel>=20) pilotXP = 0;
+  if (gainedLevels>0 && !silent){
+    addFloater(player?player.x:W/2, player?player.y-84:140, '★ PILOT LEVEL ' + pilotLevel + ' — +1 SKILL POINT', '#d9b8ff');
+    sfx.power();
+  }
+  return amount;
+}
+function speakerName(sp){ return sp==='VOSS'?'Commander Voss':sp==='MIRA'?'Mira · Engineer':sp==='VOID'?'VOIDHEART':'You · ARC-1 Pilot'; }
+function speakerClass(sp){ return sp==='VOSS'?'voss':sp==='MIRA'?'mira':sp==='VOID'?'void':'pilot'; }
+function speakerInitial(sp){ return sp==='VOSS'?'V':sp==='MIRA'?'M':sp==='VOID'?'◉':'A'; }
+var radioTimer = null;
+function showRadio(sp, text, dur){
+  var rt=document.getElementById('radioToast'); if(!rt) return;
+  document.getElementById('radioAvatar').className='avatar '+speakerClass(sp);
+  document.getElementById('radioAvatar').textContent=speakerInitial(sp);
+  document.getElementById('radioName').textContent=speakerName(sp)+' · RADIO';
+  document.getElementById('radioText').textContent=text;
+  rt.classList.add('show');
+  if (radioTimer) clearTimeout(radioTimer);
+  radioTimer=setTimeout(function(){ rt.classList.remove('show'); }, (dur||4.2)*1000);
+}
+function updateObjectiveBar(){
+  var ob=document.getElementById('objBar'); if(!ob) return;
+  if (state!=='playing' || endlessMode){ ob.hidden=true; return; }
+  var def=storyMission(currentMission), txt='M'+def.id+' · '+def.obj;
+  if (def.type==='defend'||def.type==='escort'){ if (defendTarget) txt += ' — '+defendTarget.name+' hull '+Math.max(0,Math.ceil(defendTarget.hp))+'/'+defendTarget.maxHp; }
+  if (def.type==='survive'){ txt += ' — '+Math.max(0, Math.ceil(def.surviveSec-missionTime))+'s left'; }
+  if (def.type==='hunt'){ txt += huntSpawned ? ' — target is in the lane!' : ' — target incoming…'; }
+  ob.textContent=txt; ob.hidden=false;
+}
+
 
 /* ============================================================
    v3.0 — SCALING ENGINE: every wave harder than the last.
@@ -1134,7 +1462,7 @@ function waveScale(){
   };
 }
 /* levels get BIGGER as you climb: 3 waves early → 7 waves late */
-function wavesForLevel(level){ return endlessMode ? Infinity : 3 + Math.floor((level-1)/20); }
+function wavesForLevel(level){ return endlessMode ? Infinity : 3 + Math.floor((level-1)/20); } /* v4.0: story missions override via STORY def.waves in resetGame */
 var currentWaves = 3;
 
 /* ---------- Ships (shop) ---------- */
@@ -1160,6 +1488,7 @@ var SKILLS = [
   {id:'e3', branch:'Engine',  col:'#3fe3ff', name:'Combo Stabiliser',    cost:800, req:'e2',  desc:'Combo window lasts twice as long.'},
   {id:'e4', branch:'Engine',  col:'#3fe3ff', name:'Overdrive',           cost:1500, req:'e3', desc:'+20% speed and +15% fire rate.'}
 ];
+SKILLS.forEach(function(sk){ sk.sp = !sk.req?1:(sk.id.charAt(1)==='2'?1:2); }); /* v4.0: pilot skill points — tiers cost 1/1/2/2 SP */
 /* ---------- Session meta-progression (in-memory only) ---------- */
 var wallet = 0;                 /* coins banked in the hangar */
 var runCoins = 0;               /* coins earned this run */
@@ -1281,24 +1610,43 @@ function resetGame(){
   beams=[];
   score=0; kills=0; wave=0; levelWave=0; combo=0; comboTimer=0; bestCombo=0;
   runCoins=0; levelDamageTaken=false;
-  if (endlessMode){ endlessWave=0; currentWaves=Infinity; } else currentWaves = wavesForLevel(gameLevel);
+  missionTime=0; missionKillsStart=totalKills; missionXPStart=totalXPEarned; missionCoinsStart=wallet; radioFlags={}; huntTarget=null; huntSpawned=false; defendTarget=null;
+  if (endlessMode){ endlessWave=0; currentWaves=Infinity; }
+  else {
+    var sdef = storyMission(currentMission);
+    currentWaves = (sdef.type==='survive') ? 999 : sdef.waves;
+    if (sdef.type==='defend' || sdef.type==='escort'){
+      var dhp = Math.round(220 + currentMission*22);
+      defendTarget = { name:sdef.defendName, hp:dhp, maxHp:dhp, x:0, y:118 };
+    }
+    if (missionChoiceFx==='repair'){ player.shield = Math.max(player.shield, 30); }
+  }
   bossActive=false; shake=0; novaBombs=0; novaCdUntil=0; novaFx=[]; novaFlash=0;
+  fleet=[]; selectedFleet=-1; commandArm=null; fleetRadioFlags={}; fleetShieldUntil=0; barrageCdUntil=0; shieldCdUntil=0; repairCdUntil=0;
+  if (!endlessMode && typeof FLEET_MISSIONS!=='undefined' && FLEET_MISSIONS[currentMission]) spawnFleet();
   nextWave();
   updateHUD();
+  if (typeof renderFleetBar==='function') renderFleetBar();
 }
 function nextWave(){
   levelWave++;
   wave = levelWave;
   if (endlessMode) endlessWave = levelWave;
   var ws = waveScale();
-  var bossWave = !endlessMode && isBossLevel(gameLevel) && levelWave===currentWaves;
+  var sdef2 = endlessMode ? null : storyMission(currentMission);
+  var bossWave = !endlessMode && sdef2 && sdef2.type==='boss' && levelWave===currentWaves;
   bossActive = bossWave;
   var sec = sectorOf(gameLevel);
+  if (!endlessMode && sdef2 && sdef2.type==='hunt' && levelWave===currentWaves && !huntSpawned){
+    spawnHuntTarget();
+  }
+  if (!endlessMode && sdef2 && levelWave===2 && sdef2.radio && sdef2.radio.mid && !radioFlags.mid){ radioFlags.mid=true; setTimeout(function(){ if(state==='playing') showRadio(sdef2.radio.mid[0], sdef2.radio.mid[1]); }, 1200); }
   if (bossWave){
     spawnLeft = Math.round(4 * ws.count); /* escort grows with scaling too */
     spawnBoss();
-    showBanner('⚠ Warning ⚠', bossOf(gameLevel).name, sec.name + ' · Sector boss — Level ' + gameLevel);
+    showBanner('⚠ Warning ⚠', bossForMission(currentMission).name, (sdef2?('Mission '+sdef2.id+' — '+sdef2.title):'') + ' · Boss duel');
     sfx.boss();
+    if (sdef2 && sdef2.radio && sdef2.radio.late){ var rr=sdef2.radio.late; setTimeout(function(){ if(state==='playing') showRadio(rr[0], rr[1]); }, 2500); }
   } else if (endlessMode){
     spawnLeft = Math.round((8 + levelWave*1.6) * ws.count);
     showBanner('Endless', 'Wave ' + levelWave, levelWave%10===0 ? 'A boss drifts in with the swarm…' : 'The lane never ends — hold it');
@@ -1306,33 +1654,69 @@ function nextWave(){
     if (levelWave%10===0) spawnBoss(); /* an endless boss every 10 waves */
   } else {
     spawnLeft = Math.round((6 + levelWave*2 + gameLevel*0.35) * ws.count);
-    var sub = levelWave===1 ? (sec.name + ' — clear all ' + currentWaves + ' waves') : (isBossLevel(gameLevel) && levelWave===currentWaves-1 ? 'The boss is next…' : 'Clear the lane — it only gets harder');
-    showBanner('Level ' + gameLevel, 'Wave ' + levelWave + ' / ' + currentWaves, sub);
+    var sub = sdef2 ? sdef2.obj : (sec.name + ' — clear all ' + currentWaves + ' waves');
+    if (sdef2 && sdef2.type==='survive') sub = 'Survive ' + sdef2.surviveSec + ' seconds';
+    showBanner(sdef2 ? ('Mission ' + sdef2.id + ' — ' + sdef2.title) : ('Level ' + gameLevel), (sdef2 && sdef2.type==='survive') ? 'Survive!' : ('Wave ' + levelWave + ' / ' + currentWaves), sub);
     sfx.wave();
+    if (levelWave===1 && sdef2 && sdef2.radio && sdef2.radio.start){ var rs=sdef2.radio.start; setTimeout(function(){ if(state==='playing') showRadio(rs[0], rs[1]); }, 1600); }
   }
   spawnTimer = 0.6;
   intermission = 0;
-  document.getElementById('hudWave').textContent = endlessMode ? ('∞ · ' + levelWave) : (gameLevel + ' · ' + levelWave);
+  document.getElementById('hudWave').textContent = endlessMode ? ('∞ · ' + levelWave) : (currentMission + ' · ' + levelWave);
+  updateObjectiveBar();
 }
 function levelComplete(){
-  if (!levelDamageTaken){ noDamageClears++; addFloater(player.x, player.y-56, '✦ FLAWLESS LEVEL', '#51ffa8'); }
+  if (endlessMode || state!=='playing') return;
+  if (!levelDamageTaken){ noDamageClears++; addFloater(player.x, player.y-56, '✦ FLAWLESS MISSION', '#51ffa8'); }
   checkMissions();
   state = 'clear';
   var po1=document.getElementById('pauseOverlay'); if (po1) po1.classList.remove('show');
-  /* clear in-flight bullets so a stray shot can't kill the player
-     on the clear screen later in this same update frame */
+  var ob1=document.getElementById('objBar'); if (ob1) ob1.hidden=true;
+  var rt1=document.getElementById('radioToast'); if (rt1) rt1.classList.remove('show');
   eBullets=[]; bullets=[];
-  clearedLevels[gameLevel] = true;
-  if (gameLevel >= unlockedLevel && gameLevel < 100) unlockedLevel = gameLevel + 1;
+  var def = storyMission(currentMission);
+  var firstClear = !clearedMissions[currentMission];
+  clearedMissions[currentMission] = true; clearedLevels[gameLevel] = true;
+  if (currentMission >= unlockedMission && currentMission < 18) unlockedMission = currentMission + 1;
+  if (gameLevel >= unlockedLevel && gameLevel < 100) unlockedLevel = Math.min(100, gameLevel + 1);
+  /* --- rank from hull remaining, time and kills --- */
+  var hullPct = Math.max(0, Math.round(player.hull/player.maxHull*100));
+  var mKills = totalKills - missionKillsStart;
+  var parTime = Math.max(45, def.waves*38);
+  var timeScore = missionTime <= parTime ? 100 : Math.max(30, 100 - (missionTime-parTime)*0.8);
+  var rankPts = hullPct*0.55 + timeScore*0.25 + Math.min(100, mKills*4)*0.20;
+  if (def.type==='defend'||def.type==='escort'){ if (defendTarget) rankPts = rankPts*0.7 + (Math.max(0,defendTarget.hp)/defendTarget.maxHp*100)*0.3; }
+  var rank = rankPts>=85?'S':rankPts>=70?'A':rankPts>=50?'B':'C';
+  var rankMult = rank==='S'?1.5:rank==='A'?1.25:rank==='B'?1.0:0.75;
+  /* --- rewards: base mission reward scaled by rank (+ choice effects), plus XP --- */
+  var flightCoins = wallet - missionCoinsStart;
+  var bonusCoins = Math.round(def.reward * rankMult);
+  if (missionChoiceFx==='rich') bonusCoins = Math.round(bonusCoins*1.30);
+  var bonusDone = false;
+  if (missionChoiceFx==='bonus'){
+    var need = (def.type==='defend'||def.type==='escort') ? (defendTarget && defendTarget.hp/defendTarget.maxHp>0.5) : (hullPct>=(def.id===6||def.id===18?40:50));
+    if (need){ bonusDone=true; bonusCoins += (def.id===18?250:def.id===6?150:130); }
+  }
+  wallet += bonusCoins;
+  var xpGain = Math.round(def.xp * (rank==='S'?1.3:rank==='A'?1.15:1.0)) + (bonusDone?50:0);
+  gainXP(xpGain);
+  selectedMission = Math.min(18, currentMission+1);
+  document.getElementById('lcRank').textContent = rank;
+  document.getElementById('lcRank').style.color = rank==='S' ? '#ffd23f' : rank==='A' ? '#51ffa8' : rank==='B' ? '#3fe3ff' : '#a9b4cf';
   document.getElementById('lcScore').textContent = Math.floor(score).toLocaleString('en-IN');
-  document.getElementById('lcCoins').textContent = runCoins.toLocaleString('en-IN');
-  document.getElementById('lcNext').textContent = gameLevel >= 100 ? '★' : (gameLevel+1);
-  document.getElementById('lcSub').textContent = gameLevel>=100
-    ? 'STAR EATER DOWN. Campaign complete — all 100 levels cleared, pilot. Legendary.'
-    : 'Level ' + gameLevel + ' cleared. ' + runCoins + ' coins earned — paid into your hangar wallet live, on every kill as you flew.';
-  document.getElementById('nextLvlBtn').textContent = gameLevel>=100 ? 'Fly Level 100 Again' : 'Next Level ▶';
+  document.getElementById('lcCoins').textContent = (flightCoins + bonusCoins).toLocaleString('en-IN');
+  document.getElementById('lcXP').textContent = '+' + xpGain + ' XP' + (pilotLevel>=20?' (MAX LV)':' · Pilot Lv ' + pilotLevel);
+  document.getElementById('lcNext').textContent = currentMission >= 18 ? '★ END' : (currentMission+1);
+  document.getElementById('lcSub').textContent = 'Mission ' + def.id + ' — ' + def.title + ' cleared. Rank ' + rank + ' (hull ' + hullPct + '% · ' + Math.round(missionTime) + 's · ' + mKills + ' kills). Debrief reward +' + bonusCoins.toLocaleString('en-IN') + ' ◉' + (bonusDone ? ' — bonus objective complete!' : '') + (firstClear && currentMission===18 ? ' STORY COMPLETE ★' : '');
+  document.getElementById('lcStory').textContent = def.debrief;
+  document.getElementById('nextLvlBtn').textContent = currentMission>=18 ? '★ Story Complete — Replay Finale' : 'Next Mission ▶';
   document.getElementById('lvlclear').classList.add('show');
   renderDeck();
+}
+function missionFailed(reason){
+  if (state!=='playing') return;
+  addFloater(player.x, player.y-60, reason||'OBJECTIVE LOST', '#ff8291');
+  gameOver();
 }
 
 /* ---------- Spawning — v3.0: scaling engine + elites + new heavy wing ---------- */
@@ -1345,7 +1729,7 @@ function maybeElite(e){
   }
   return e;
 }
-function pushEnemy(e){ e.fireMul = waveScale().fire * (e.fireMul||1); enemies.push(maybeElite(e)); }
+function pushEnemy(e){ e.fireMul = waveScale().fire * (e.fireMul||1) * (missionChoiceFx==='rich' ? 1.10 : 1); if (missionChoiceFx==='rich'){ e.hp=Math.round(e.hp*1.10); e.maxHp=e.hp; } enemies.push(maybeElite(e)); }
 function spawnEnemy(){
   var roll = Math.random();
   var x = 30 + Math.random()*(W-60);
@@ -1426,9 +1810,18 @@ function spawnSwarmPack(cx){
     spawnSwarmDrone(px, -26 - Math.abs(i-(n-1)/2)*16);
   }
 }
+function spawnHuntTarget(){
+  var ws2 = waveScale();
+  var e = {type:'gunship', x:W/2, y:-60, vx:0, vy:30*waveScale().spd, r:30, hp:Math.round(16*ws2.hp), maxHp:Math.round(16*ws2.hp), dmgStage:0, t:0, fireCd:1.2, score:900, elite:true, fireMul:ws2.fire*1.3, isHunt:true};
+  e.hp = e.maxHp;
+  enemies.push(e); huntTarget = e; huntSpawned = true;
+  showBanner('Target Marked', '★ ELITE — HUNT TARGET ★', 'Destroy the gold-marked elite to complete the mission');
+  var hd = storyMission(currentMission);
+  if (hd.radio && hd.radio.mid && !radioFlags.mid){ radioFlags.mid=true; showRadio(hd.radio.mid[0], hd.radio.mid[1]); }
+}
 function spawnBoss(){
-  var b = bossOf(gameLevel);
-  var hp = Math.round((90 + effLevel()*6) * b.hp * (endlessMode ? 1.6 : 1));
+  var b = endlessMode ? bossOf(gameLevel) : bossForMission(currentMission);
+  var hp = Math.round((90 + effLevel()*6) * b.hp * (endlessMode ? 1.6 : 1) * (missionChoiceFx==='rich' ? 1.10 : 1));
   enemies.push({type:'boss', x:W/2, y:-90, vx:0, vy:26, r:64, hp:hp, maxHp:hp, dmgStage:0,
                 t:0, fireCd:1.4, phase:0, score:5000, entered:false, enraged:false,
                 bossName:b.name, bossCol:b.col, pattern:b.pattern, fireMul:waveScale().fire});
@@ -1530,6 +1923,7 @@ function updateHUD(){
   hudShield.textContent = player.shield>0 ? '◈ SHIELD ' + Math.ceil(player.shield) : '';
   var hc=document.getElementById('hudCoins'); if (hc) hc.textContent = wallet.toLocaleString('en-IN');
   var hn=document.getElementById('hudNova'); if (hn) hn.textContent = '★ ' + novaBombs + ' / 2';
+  var hp2=document.getElementById('hudPilot'); if (hp2) hp2.textContent = pilotLevel>=20 ? 'Lv 20 MAX' : ('Lv ' + pilotLevel + ' · ' + Math.floor(pilotXP) + '/' + xpForNext(pilotLevel));
   var nb=document.getElementById('novaBtn');
   if (nb){ nb.disabled = (novaBombs<=0 || timeNow<novaCdUntil); var nc=document.getElementById('novaBtnCount'); if (nc) nc.textContent = novaBombs; }
 }
@@ -1544,13 +1938,16 @@ function showBanner(k,t,s){
 /* ---------- Combat ---------- */
 function firePlayer(){
   var dual = timeNow < player.dualUntil;
-  var dmg = getStats().dmg;
+  var _stF = getStats();
+  var dmg = _stF.dmg;
+  var luckCrit = _stF.luckCrit||0;
   var mod = activeMod();
   var mk = function(dx){
     var b = {x:player.x+dx, y:player.y-20, vx:0, vy:-640, r:4, dmg:dmg};
     if (mod==='pierce'){ b.pierce=true; b.hitSet=[]; }
     if (mod==='homing'){ b.homing=true; }
     if (mod==='crit' && Math.random()<0.20){ b.dmg=dmg*3; b.crit=true; }
+    if (!b.crit && luckCrit>0 && Math.random()<luckCrit){ b.dmg=dmg*2; b.crit=true; }
     bullets.push(b);
   };
   if (dual){ mk(-11); mk(11); } else { mk(0); }
@@ -1566,6 +1963,7 @@ function enemyShoot(e, ang, spd){
 }
 function damagePlayer(dmg){
   if (timeNow < player.invulnUntil) return;
+  if (typeof ownedTechs!=='undefined' && ownedTechs.cloak && dmg<24 && Math.random()<0.06){ addFloater(player.x, player.y-52, '◈ CLOAK DODGE', '#c44dff'); player.invulnUntil = timeNow+0.4; return; }
   levelDamageTaken = true; /* any landed hit breaks a flawless-level contract */
   if (player.shield > 0){
     player.shield = Math.max(0, player.shield - dmg);
@@ -1601,6 +1999,8 @@ function killEnemy(e, idx){
   killsByType[e.type] = (killsByType[e.type]||0) + 1;
   if (e.type==='boss') bossesKilled++;
   combo++; comboTimer = getStats().comboWindow; bestCombo = Math.max(bestCombo, combo);
+  gainXP(e.type==='boss' ? 60 : e.elite ? 8 : e.isHunt ? 30 : 2, true); /* v4.0 pilot XP from kills (level-up floater suppressed mid-dogfight spam; totals still count) */
+  if (e.isHunt){ huntTarget=null; setTimeout(function(){ if (state==='playing') levelComplete(); }, 600); }
   var mult = 1 + Math.min(3, (combo-1)*0.15);
   var gained = Math.round(e.score * mult);
   score += gained;
@@ -1648,13 +2048,14 @@ function killEnemy(e, idx){
 function gameOver(){
   if (state==='over') return;
   state='over';
+  if (typeof renderFleetBar==='function') renderFleetBar();
   if (endlessMode){
     if (score>endlessBest){ endlessBest=Math.floor(score); endlessBestWave=levelWave; }
   }
   var po2=document.getElementById('pauseOverlay'); if (po2) po2.classList.remove('show');
   explode(player.x, player.y, true, ['#3fe3ff','#ffd23f','#ff4d5e','#ffffff']);
   document.getElementById('goScore').textContent = Math.floor(score).toLocaleString('en-IN');
-  document.getElementById('goWave').textContent = endlessMode ? ('∞ W' + levelWave) : gameLevel;
+  document.getElementById('goWave').textContent = endlessMode ? ('∞ W' + levelWave) : ('M' + currentMission);
   if (endlessMode) addFloater(player.x, player.y-60, 'ENDLESS BEST: ' + endlessBest.toLocaleString('en-IN'), '#3fe3ff');
   document.getElementById('goKills').textContent = kills;
   document.getElementById('goCoins').textContent = runCoins.toLocaleString('en-IN');
@@ -1717,6 +2118,17 @@ function update(dt){
 
   if (state!=='playing') return;
 
+  /* --- v4.0 mission clock & objective fail/survive checks --- */
+  if (!endlessMode){
+    missionTime += dt;
+    var cdef2 = storyMission(currentMission);
+    if (cdef2.type==='survive' && missionTime >= cdef2.surviveSec){ levelComplete(); return; }
+    if (cdef2.type==='survive' && !radioFlags.late && missionTime >= cdef2.surviveSec-12 && cdef2.radio && cdef2.radio.late){ radioFlags.late=true; showRadio(cdef2.radio.late[0], cdef2.radio.late[1]); }
+    if ((cdef2.type==='defend'||cdef2.type==='escort') && defendTarget && defendTarget.hp<=0){ missionFailed(defendTarget.name + ' DESTROYED'); return; }
+    if ((cdef2.type==='defend'||cdef2.type==='escort') && defendTarget && !radioFlags.defLow && defendTarget.hp/defendTarget.maxHp<0.4){ radioFlags.defLow=true; showRadio('MIRA', defendTarget.name + ' hull under 40%! Stop the leakers, pilot!'); }
+    if (Math.floor(missionTime*2)!==Math.floor((missionTime-dt)*2)) updateObjectiveBar();
+  }
+
   /* --- player movement — v3.0 physics: inertia, drift, banking, recoil --- */
   var kx=0, ky=0;
   if (keys['arrowleft']||keys['a']) kx-=1;
@@ -1763,6 +2175,22 @@ function update(dt){
   var wantFire = pointer.down || keys[' '] || mouseDown;
   var interval = ((timeNow < player.rapidUntil) ? 0.085 : 0.16) / getStats().fireRate;
   if (wantFire && player.fireCd<=0){ firePlayer(); player.fireCd = interval; }
+  /* --- v4.0 PFC: allied fleet AI --- */
+  if (typeof fleet!=='undefined' && fleet.length) updateFleet(dt);
+  /* --- v4.0 wingman: Kael flies your left wing (recruited after Mission 2) --- */
+  if (typeof wingUnlocked==='function' && wingUnlocked()){
+    var wtx = player.x - 54, wty = player.y + 18 + Math.sin(timeNow*2.1)*3;
+    wing.x += (wtx - wing.x) * Math.min(1, dt*4.5);
+    wing.y += (wty - wing.y) * Math.min(1, dt*4.5);
+    wing.fireCd -= dt;
+    if (wing.fireCd<=0 && enemies.length){
+      var wDmg = (0.6 + wingLevel()*0.15) * (ownedTechs.drones?1.6:1);
+      bullets.push({x:wing.x, y:wing.y-14, vx:0, vy:-620, r:3, dmg:wDmg});
+      if (ownedTechs.drones) bullets.push({x:player.x+54, y:player.y+18, vx:0, vy:-620, r:3, dmg:wDmg*0.7});
+      wing.fireCd = 0.34;
+      if (Math.random()<0.5) parts.push({x:wing.x+(Math.random()-0.5)*4, y:wing.y+16, vx:0, vy:90, life:0, max:0.22, size:1.8, col:'#ffd23f'});
+    }
+  }
   /* nano repair (skill h4) */
   var regenRate = getStats().regen;
   if (regenRate>0 && player.hull>0 && player.hull<player.maxHull) player.hull = Math.min(player.maxHull, player.hull + regenRate*dt);
@@ -1791,7 +2219,11 @@ function update(dt){
     for (var lt=0; lt<enemies.length; lt++) if (enemies[lt].type!=='mine') liveThreats++;
     if (liveThreats===0){
       intermission+=dt;
-      if (intermission>1.4){ if (!endlessMode && levelWave>=currentWaves) levelComplete(); else nextWave(); }
+      if (intermission>1.4){
+        var isSurv = !endlessMode && storyMission(currentMission).type==='survive';
+        if (!endlessMode && levelWave>=currentWaves && !isSurv && !(storyMission(currentMission).type==='hunt' && huntTarget)) levelComplete();
+        else { if (isSurv){ spawnLeft = 8; spawnTimer = 0.3; intermission=0; } else nextWave(); }
+      }
     } else intermission=0;
   }
 
@@ -2002,7 +2434,15 @@ function update(dt){
       }
     }
     en.x = Math.max(18, Math.min(W-18, en.x));
-    if (en.y > H+70){ enemies.splice(e,1); continue; }
+    if (en.y > H+70){
+      if (!endlessMode && defendTarget && en.type!=='mine' && en.type!=='rock'){
+        defendTarget.hp -= 9;
+        addFloater(W/2, 150, defendTarget.name.toUpperCase() + ' HIT −9', '#ff8291');
+        spawnSparks(defendTarget.x||W/2, 128, 10, undefined, 6.283, 0.9);
+        if (defendTarget.hp<=0) defendTarget.hp=0;
+      }
+      enemies.splice(e,1); continue;
+    }
     /* collision with player */
     var dp = Math.hypot(en.x-player.x, en.y-player.y);
     if (dp < en.r + player.r - 4){
@@ -2063,7 +2503,14 @@ function update(dt){
   for (var eb2=eBullets.length-1;eb2>=0;eb2--){
     var eb3=eBullets[eb2];
     if (Math.hypot(eb3.x-player.x, eb3.y-player.y) < player.r+2){
-      eBullets.splice(eb2,1); damagePlayer(9);
+      eBullets.splice(eb2,1); damagePlayer(9); continue;
+    }
+    if (typeof fleet!=='undefined'){
+      for (var fu2=0; fu2<fleet.length; fu2++){
+        if (Math.hypot(eb3.x-fleet[fu2].x, eb3.y-fleet[fu2].y) < fleet[fu2].r+3){
+          eBullets.splice(eb2,1); damageFleet(fleet[fu2], 9); break;
+        }
+      }
     }
   }
   /* --- powerups --- */
@@ -2761,7 +3208,7 @@ function draw(){
   ctx.drawImage(nebula, nx, off, nw, nh);
   ctx.globalAlpha=1;
   /* sector tint + planet backdrop (v2.0 realism pass) */
-  var secNow = sectorOf(state==='intro' ? selectedLevel : gameLevel);
+  var secNow = sectorOf(state==='intro' ? missionScaleLevel(selectedMission) : gameLevel);
   ctx.fillStyle = secNow.tint; ctx.fillRect(0,0,W,H);
   (function drawPlanet(){
     var px = W*0.82, py = H*0.2 + Math.sin(nebOff*0.01)*4, pr = Math.min(68, W*0.115);
@@ -2807,6 +3254,28 @@ function draw(){
   var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42, W/2,H/2, Math.max(W,H)*0.78);
   vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,10,0.5)');
   ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  /* v4.0 3D depth starfield: perspective projection, camera sways with ship velocity */
+  (function drawStars3d(){
+    var f = 340, cx = W/2, cy = H/2;
+    var camX = player ? -(player.vx||0)*0.05 : 0, camY = player ? -(player.vy||0)*0.03 : 0;
+    var dtD = Math.min(0.05, Math.max(0.008, timeNow - lastDrawT || 0.016)); lastDrawT = timeNow;
+    var spd = (state==='playing' ? 26 : 9) * dtD;
+    for (var i=0;i<stars3d.length;i++){
+      var st = stars3d[i];
+      st.z -= spd * (1 + (350-st.z)/350);
+      if (st.z < 12){ st.z = 320 + Math.random()*40; st.x = (Math.random()-0.5)*900; st.y = (Math.random()-0.5)*700; }
+      var sc = f / st.z;
+      var px = cx + (st.x + camX) * sc, py = cy + (st.y + camY) * sc;
+      if (px<-8||px>W+8||py<-8||py>H+8) continue;
+      var sz = Math.max(0.5, Math.min(3.4, sc*1.5));
+      var al = Math.max(0.08, Math.min(0.95, 1.15 - st.z/380));
+      ctx.save(); ctx.globalAlpha = al;
+      ctx.fillStyle = st.z<90 ? '#ffffff' : '#bfe9ff';
+      if (state==='playing' && st.z<120){ ctx.shadowColor='#bfe9ff'; ctx.shadowBlur=6; ctx.fillRect(px-sz/2, py-sz*2.2, sz, sz*4.4); }
+      else ctx.fillRect(px-sz/2, py-sz/2, sz, sz);
+      ctx.restore();
+    }
+  })();
   /* stars */
   for (var L=0;L<starLayers.length;L++){
     var lay=starLayers[L];
@@ -2835,6 +3304,27 @@ function draw(){
   }
 
   if (player && state!=='intro'){
+    /* v4.0 defend / escort target: station or ark at the top of the lane, with its own hull bar */
+    if (defendTarget && state==='playing'){
+      var dtx = W/2 + Math.sin(timeNow*0.22)*W*0.16, dty = 118;
+      defendTarget.x = dtx;
+      ctx.save(); ctx.translate(dtx, dty);
+      ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(2,8,54,20,0,0,6.283); ctx.fill();
+      var isArk = defendTarget.name.indexOf('Ark')>=0;
+      var dg = ctx.createLinearGradient(0,-18,0,20); dg.addColorStop(0,'#eaf6ff'); dg.addColorStop(0.5, isArk?'#7fb6dd':'#93a7c9'); dg.addColorStop(1,'#22344f');
+      ctx.fillStyle=dg;
+      if (isArk){ ctx.beginPath(); ctx.moveTo(-58,6); ctx.lineTo(-30,-14); ctx.lineTo(30,-14); ctx.lineTo(58,6); ctx.lineTo(34,16); ctx.lineTo(-34,16); ctx.closePath(); ctx.fill(); }
+      else { ctx.fillRect(-46,-14,92,28); ctx.fillRect(-14,-24,28,10); }
+      ctx.fillStyle='#3fe3ff'; for (var wnd=0;wnd<6;wnd++) ctx.fillRect(-36+wnd*13, -4, 6, 5);
+      ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(0,-19,3,0,6.283); ctx.fill();
+      ctx.restore();
+      var dpct = Math.max(0, defendTarget.hp/defendTarget.maxHp);
+      ctx.save(); ctx.fillStyle='rgba(3,8,20,.7)'; ctx.fillRect(dtx-52, dty-38, 104, 10);
+      ctx.fillStyle= dpct<0.3 ? '#ff4d5e' : '#51ffa8'; ctx.fillRect(dtx-50, dty-36, 100*dpct, 6);
+      ctx.fillStyle='#eaf6ff'; ctx.font='700 10px Orbitron, sans-serif'; ctx.textAlign='center';
+      ctx.fillText(defendTarget.name.toUpperCase() + ' · ' + Math.max(0,Math.ceil(defendTarget.hp)), dtx, dty-44);
+      ctx.restore();
+    }
     /* powerups */
     for (var pu=0;pu<powerups.length;pu++) drawPowerup(powerups[pu]);
     /* enemies */
@@ -2844,6 +3334,7 @@ function draw(){
          detail language — bigger, sharper silhouettes on screen */
       var bigTypes = {drone:1.22, weaver:1.22, gunship:1.18, skitter:1.22, splitter:1.2, vlancer:1.18, aegis:1.16, phantom:1.2, lancer:1.15, minidrone:1.1};
       var bs = bigTypes[en.type];
+      if (bs) bs *= 0.84 + 0.28*Math.max(0, Math.min(1, en.y/Math.max(1,H))); /* v4.0 depth scale */
       if (en.type==='boss' && en.enraged){
         ctx.save(); var ea=0.25+Math.sin(timeNow*9)*0.12;
         var erg=ctx.createRadialGradient(en.x,en.y,20,en.x,en.y,120); erg.addColorStop(0,'rgba(255,40,60,'+ea+')'); erg.addColorStop(1,'rgba(255,40,60,0)');
@@ -2911,10 +3402,16 @@ function draw(){
       ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(e2.x-1, e2.y-1, 1.8, 0, 6.283); ctx.fill();
       ctx.restore();
     }
+    /* v4.0 PFC: allied fleet */
+    if (typeof fleet!=='undefined'){ for (var fu=0; fu<fleet.length; fu++) drawFleetUnit(fleet[fu], fu); }
     /* player ship */
     if (state!=='over'){
       var blink = (timeNow < player.invulnUntil) && Math.floor(timeNow*16)%2===0;
       if (!blink) drawShip(player.x, player.y, player.tilt, 1, player.hull/player.maxHull);
+      /* v4.0 volumetric-feel engine bloom */
+      ctx.save(); var ebg2=ctx.createRadialGradient(player.x, player.y+16, 2, player.x, player.y+16, 54);
+      ebg2.addColorStop(0,'rgba(120,230,255,0.30)'); ebg2.addColorStop(0.55,'rgba(63,160,255,0.12)'); ebg2.addColorStop(1,'rgba(63,160,255,0)');
+      ctx.fillStyle=ebg2; ctx.beginPath(); ctx.arc(player.x, player.y+16, 54, 0, 6.283); ctx.fill(); ctx.restore();
       if (player.shield>0){
         ctx.save(); ctx.strokeStyle='rgba(63,227,255,'+(0.5+Math.sin(timeNow*6)*0.2)+')';
         ctx.lineWidth=2; ctx.shadowColor='#3fe3ff'; ctx.shadowBlur=14;
@@ -2922,6 +3419,19 @@ function draw(){
         ctx.strokeStyle='rgba(170,245,255,0.35)'; ctx.lineWidth=0.9;
         for(var hx2=0;hx2<6;hx2++){ var ha2=hx2/6*6.283+timeNow*0.7; ctx.beginPath(); ctx.moveTo(player.x+Math.cos(ha2)*24, player.y+Math.sin(ha2)*24); ctx.lineTo(player.x+Math.cos(ha2+1.05)*24, player.y+Math.sin(ha2+1.05)*24); ctx.stroke(); }
         ctx.restore();
+      }
+      /* v4.0 wingman draw: Kael + optional drone escort */
+      if (typeof wingUnlocked==='function' && wingUnlocked() && state==='playing'){
+        drawShip(wing.x, wing.y, (player.tilt||0)*0.7, 0.62, 1);
+        ctx.save(); ctx.font='700 9px Orbitron, sans-serif'; ctx.textAlign='center';
+        ctx.fillStyle='#ffd23f'; ctx.shadowColor='#ffd23f'; ctx.shadowBlur=6;
+        ctx.fillText('KAEL · Lv' + wingLevel(), wing.x, wing.y+34); ctx.restore();
+        if (ownedTechs.drones){
+          ctx.save(); ctx.translate(player.x+54, player.y+18+Math.sin(timeNow*2.6)*3);
+          ctx.fillStyle='#3fe3c8'; ctx.shadowColor='#3fe3c8'; ctx.shadowBlur=8;
+          ctx.beginPath(); ctx.arc(0,0,6,0,6.283); ctx.fill();
+          ctx.fillStyle='#06231c'; ctx.beginPath(); ctx.arc(0,0,2.6,0,6.283); ctx.fill(); ctx.restore();
+        }
       }
       /* active power timers */
       ctx.font='700 11px Orbitron, sans-serif'; ctx.textAlign='center';
@@ -3088,11 +3598,15 @@ function hidePauseOverlay(){ if (pauseOverlay) pauseOverlay.classList.remove('sh
 function startGame(level, endless){
   initAudio();
   endlessMode = !!endless;
-  if (endlessMode){ gameLevel = 100; }
+  missionChoiceFx = endlessMode ? null : briefingChoiceFx;
+  if (endlessMode){ gameLevel = 100; currentMission = 18; }
   else {
-    if (typeof level==='number') selectedLevel = Math.max(1, Math.min(100, level));
-    gameLevel = selectedLevel;
+    if (typeof level==='number') selectedMission = Math.max(1, Math.min(18, level));
+    currentMission = selectedMission;
+    gameLevel = missionScaleLevel(currentMission);
+    selectedLevel = gameLevel;
   }
+  var bo=document.getElementById('briefOverlay'); if (bo) bo.classList.remove('show');
   introEl.classList.add('hidden');
   document.getElementById('gameover').classList.remove('show');
   document.getElementById('lvlclear').classList.remove('show');
@@ -3103,6 +3617,54 @@ function startGame(level, endless){
   pauseBtn.textContent='Pause';
   resetGame();
 }
+/* ---------- v4.0 briefing flow ---------- */
+function openBriefing(mid){
+  initAudio();
+  briefingMission = Math.max(1, Math.min(18, mid||selectedMission));
+  selectedMission = briefingMission;
+  briefingStep = 0; briefingChoiceFx = null;
+  renderBriefing();
+  document.getElementById('briefOverlay').classList.add('show');
+  renderDeck();
+}
+function renderBriefing(){
+  var def = storyMission(briefingMission);
+  var act = ACTS[def.act-1];
+  document.getElementById('briefAct').textContent = 'ACT ' + ['I','II','III'][def.act-1] + ' — ' + act.title.toUpperCase() + ' · MISSION ' + def.id + ' / 18';
+  document.getElementById('briefTitle').textContent = 'Mission ' + def.id + ' — ' + def.title;
+  var objTxt = 'Objective: ' + def.obj + ' · Reward ' + def.reward + ' ◉ + ' + def.xp + ' XP';
+  if (def.type==='boss') objTxt += ' · Boss enrages at 33% HP — Nova Bombs help.';
+  document.getElementById('briefObj').textContent = objTxt;
+  var dlg = document.getElementById('briefDlg'); dlg.innerHTML='';
+  var lines = def.briefing.slice(0, briefingStep+1);
+  lines.forEach(function(L){
+    var d=document.createElement('div'); d.className='dlg-line';
+    d.innerHTML='<div class="avatar '+speakerClass(L[0])+'">'+speakerInitial(L[0])+'</div><div><div class="d-name">'+speakerName(L[0])+'</div><div class="d-text"></div></div>';
+    d.querySelector('.d-text').textContent = L[1];
+    dlg.appendChild(d);
+  });
+  var cw = document.getElementById('briefChoiceWrap'); cw.innerHTML='';
+  var isLast = briefingStep >= def.briefing.length-1;
+  if (isLast && def.choice){
+    var pr=document.createElement('p'); pr.className='small'; pr.style.fontWeight='700'; pr.style.marginTop='12px'; pr.textContent=def.choice.prompt; cw.appendChild(pr);
+    var row=document.createElement('div'); row.className='choice-row';
+    def.choice.options.forEach(function(opt){
+      var b=document.createElement('button'); b.type='button'; b.className='choice-btn'+(briefingChoiceFx===opt.fx?' sel':'');
+      b.textContent=opt.label;
+      b.addEventListener('click', function(){ briefingChoiceFx = (briefingChoiceFx===opt.fx? null : opt.fx); sfx.click(); renderBriefing(); });
+      row.appendChild(b);
+    });
+    cw.appendChild(row);
+    if (briefingChoiceFx){
+      var chosen = def.choice.options.filter(function(o){return o.fx===briefingChoiceFx;})[0];
+      var note=document.createElement('p'); note.className='small muted'; note.style.marginTop='8px'; note.textContent=chosen.note; cw.appendChild(note);
+    } else {
+      var hint=document.createElement('p'); hint.className='small muted'; hint.style.marginTop='8px'; hint.textContent='Optional — launch without choosing for the standard reward.'; cw.appendChild(hint);
+    }
+  }
+  document.getElementById('briefNextBtn').hidden = isLast;
+  document.getElementById('briefLaunchBtn').hidden = !isLast;
+}
 function showIntro(){
   endlessMode=false;
   state='intro';
@@ -3110,6 +3672,8 @@ function showIntro(){
   document.getElementById('novaBtn').hidden=true;
   document.getElementById('gameover').classList.remove('show');
   document.getElementById('lvlclear').classList.remove('show');
+  var bo2=document.getElementById('briefOverlay'); if (bo2) bo2.classList.remove('show');
+  var ob9=document.getElementById('objBar'); if (ob9) ob9.hidden=true;
   hidePauseOverlay();
   pauseBtn.textContent='Pause';
   introEl.classList.remove('hidden','done');
@@ -3134,14 +3698,18 @@ function toggleSound(){
   applyVolume();
   if (!muted) sfx.click();
 }
-document.getElementById('launchBtn').addEventListener('click', function(){ startGame(selectedLevel); });
+document.getElementById('launchBtn').addEventListener('click', function(){ openBriefing(selectedMission); });
+document.getElementById('briefNextBtn').addEventListener('click', function(){ sfx.click(); briefingStep++; renderBriefing(); });
+document.getElementById('briefLaunchBtn').addEventListener('click', function(){ document.getElementById('stage').scrollIntoView({behavior:'smooth'}); startGame(briefingMission); });
+document.getElementById('briefBackBtn').addEventListener('click', function(){ document.getElementById('briefOverlay').classList.remove('show'); document.getElementById('hangar').scrollIntoView({behavior:'smooth'}); });
 document.getElementById('skipBtn').addEventListener('click', function(){
   introEl.classList.add('done');
   document.getElementById('launchBtn').focus();
 });
-document.getElementById('retryBtn').addEventListener('click', function(){ startGame(endlessMode?100:gameLevel, endlessMode); });
+document.getElementById('retryBtn').addEventListener('click', function(){ if (endlessMode) startGame(100, true); else openBriefing(currentMission); });
 document.getElementById('nextLvlBtn').addEventListener('click', function(){
-  startGame(gameLevel>=100 ? 100 : gameLevel+1);
+  document.getElementById('lvlclear').classList.remove('show');
+  openBriefing(currentMission>=18 ? 18 : currentMission+1);
 });
 document.getElementById('hangarBtn').addEventListener('click', function(){
   document.getElementById('lvlclear').classList.remove('show');
@@ -3152,7 +3720,7 @@ document.getElementById('replayIntroBtn').addEventListener('click', showIntro);
 document.getElementById('introBtn').addEventListener('click', showIntro);
 pauseBtn.addEventListener('click', function(){ initAudio(); if(state==='playing'||state==='paused') togglePause(); });
 document.getElementById('resumeBtn').addEventListener('click', function(){ initAudio(); if(state==='paused') togglePause(); });
-document.getElementById('pauseRestartBtn').addEventListener('click', function(){ hidePauseOverlay(); startGame(endlessMode?100:gameLevel, endlessMode); });
+document.getElementById('pauseRestartBtn').addEventListener('click', function(){ hidePauseOverlay(); if (endlessMode) startGame(100, true); else startGame(currentMission); });
 document.getElementById('novaBtn').addEventListener('click', function(ev){ ev.stopPropagation(); initAudio(); detonateNova(); });
 soundBtn.addEventListener('click', function(){ initAudio(); toggleSound(); });
 /* v3.0 settings: volume sliders (pause overlay + controls bar stay in sync) + mute */
@@ -3171,7 +3739,7 @@ applyVolume();
 /* v3.0 Endless Mode launch */
 var endlessBtnEl=document.getElementById('endlessBtn');
 if (endlessBtnEl) endlessBtnEl.addEventListener('click', function(){
-  if (!clearedLevels[100]){ sfx.denied(); return; }
+  if (!clearedMissions[6]){ sfx.denied(); return; }
   sfx.click();
   document.getElementById('stage').scrollIntoView({behavior:'smooth'});
   startGame(100, true);
@@ -3211,27 +3779,44 @@ function renderDeck(){
   /* wallet bar */
   document.getElementById('walletCoins').textContent = wallet.toLocaleString('en-IN');
   document.getElementById('walletShip').textContent = shipById(currentShip).name;
-  var clearedCount = Object.keys(clearedLevels).length;
-  document.getElementById('walletProg').textContent = clearedCount>=100 ? 'Campaign complete ★' : 'Cleared ' + clearedCount + ' / 100 · Next: L' + Math.min(100, unlockedLevel);
+  var wp=document.getElementById('walletPilot');
+  if (wp) wp.textContent = pilotLevel>=20 ? 'Lv 20 MAX · ' + skillPoints + ' SP' : ('Lv ' + pilotLevel + ' · ' + Math.floor(pilotXP) + '/' + xpForNext(pilotLevel) + ' XP · ' + skillPoints + ' SP');
+  var wxb=document.getElementById('walletXpBar');
+  if (wxb) wxb.style.width = pilotLevel>=20 ? '100%' : Math.round(pilotXP/xpForNext(pilotLevel)*100) + '%';
+  var clearedCount = Object.keys(clearedMissions).length;
+  document.getElementById('walletProg').textContent = clearedCount>=18 ? 'Story complete ★ — the Belt is free' : 'Missions ' + clearedCount + ' / 18 · Next: M' + unlockedMission;
   /* sectors */
   var sr = document.getElementById('sectorRow'); sr.innerHTML='';
-  for (var si=0; si<SECTORS.length; si++){
+  for (var si=0; si<ACTS.length; si++){
     var chip=document.createElement('span'); chip.className='sector-chip';
-    chip.innerHTML = '<b>Sector ' + (si+1) + '</b> ' + esc(SECTORS[si].name) + ' · L' + (si*10+1) + '–' + (si*10+10);
+    chip.innerHTML = '<b>Act ' + ['I','II','III'][si] + '</b> ' + esc(ACTS[si].title) + ' · M' + (si*6+1) + '–M' + (si*6+6);
     sr.appendChild(chip);
   }
-  /* level grid */
+  /* v4.0 star map: 18 story missions grouped by act */
   var grid = document.getElementById('levelGrid'); grid.innerHTML='';
-  for (var L=1; L<=100; L++){
-    (function(Lv){
-      var b=document.createElement('button'); b.type='button';
-      b.className='lvl-cell' + (isBossLevel(Lv)?' boss':'') + (Lv>unlockedLevel?' locked':'') + (Lv===selectedLevel?' sel':'') + (clearedLevels[Lv]?' done':'');
-      b.innerHTML = Lv + '<small>' + (isBossLevel(Lv) ? esc(bossOf(Lv).name.split(' ')[0]) : esc(sectorOf(Lv).name.split(' ')[0])) + '</small>';
-      b.disabled = Lv>unlockedLevel;
-      b.setAttribute('aria-label','Level '+Lv+(isBossLevel(Lv)?' — boss: '+bossOf(Lv).name:''));
-      b.addEventListener('click', function(){ selectedLevel=Lv; renderDeck(); });
-      grid.appendChild(b);
-    })(L);
+  var typeLabel = {destroy:'Destroy the fleet', defend:'Defend', escort:'Escort', survive:'Survive', hunt:'Hunt the elite', boss:'Boss duel'};
+  for (var ai=0; ai<ACTS.length; ai++){
+    var head=document.createElement('div'); head.className='act-head';
+    head.innerHTML = 'Act ' + ['I','II','III'][ai] + ' — ' + esc(ACTS[ai].title) + ' <span>· ' + esc(ACTS[ai].sub) + '</span>';
+    grid.appendChild(head);
+    var mg2=document.createElement('div'); mg2.className='mission-grid';
+    for (var mi=ai*6+1; mi<=ai*6+6; mi++){
+      (function(mid){
+        var def = storyMission(mid);
+        var locked = mid > unlockedMission;
+        var card=document.createElement('button'); card.type='button';
+        card.className='mcard' + (def.type==='boss'?' boss':'') + (locked?' locked':'') + (mid===selectedMission?' sel':'') + (clearedMissions[mid]?' done':'');
+        card.disabled = locked;
+        card.setAttribute('aria-label', 'Mission ' + mid + ' ' + def.title + (locked?' — locked':''));
+        card.innerHTML = '<div class="m-num">Mission ' + mid + (clearedMissions[mid]?' · ✓ Complete':'') + (locked?' · 🔒 Locked':'') + '</div>' +
+          '<div class="m-title">' + esc(def.title) + '</div>' +
+          '<div class="m-obj">' + esc(typeLabel[def.type]) + (def.type==='defend'||def.type==='escort' ? ' — ' + esc(def.defendName) : '') + (def.type==='survive' ? ' — ' + def.surviveSec + 's' : '') + '</div>' +
+          '<div class="m-meta">' + def.reward + ' ◉ · ' + def.xp + ' XP' + (def.choice ? ' · ◆ choice' : '') + '</div>';
+        card.addEventListener('click', function(){ selectedMission=mid; renderDeck(); document.getElementById('stage').scrollIntoView({behavior:'smooth'}); openBriefing(mid); });
+        mg2.appendChild(card);
+      })(mi);
+    }
+    grid.appendChild(mg2);
   }
   /* shop */
   var shop=document.getElementById('shopGrid'); shop.innerHTML='';
@@ -3319,13 +3904,13 @@ function renderDeck(){
       (sk.req && !owned ? '<p class="small muted">Requires: '+esc(SKILLS.filter(function(q){return q.id===sk.req;})[0].name)+'</p>' : '');
     var btn=document.createElement('button'); btn.type='button'; btn.className='buy-btn'+(owned?' ghost2':'');
     if (owned){ btn.textContent='✓ Learned'; btn.disabled=true; }
-    else if (!reqMet){ btn.textContent='Locked — learn the previous skill'; btn.disabled=true; }
+    else if (!reqMet){ btn.textContent='Locked — learn the previous skill first'; btn.disabled=true; }
     else {
-      btn.textContent='Learn — '+sk.cost.toLocaleString('en-IN')+' ◉';
-      btn.disabled = wallet < sk.cost;
+      btn.textContent='Learn — ' + sk.sp + ' SP' + (skillPoints < sk.sp ? ' (level up to earn SP)' : '');
+      btn.disabled = skillPoints < sk.sp;
       btn.addEventListener('click', function(){
-        /* re-check ownership at purchase time: a stale/detached button must never charge twice */
-        if (!ownedSkills[sk.id] && wallet>=sk.cost){ wallet-=sk.cost; ownedSkills[sk.id]=true; sfx.power(); renderDeck(); updateHUDSafe(); }
+        if (!ownedSkills[sk.id] && skillPoints>=sk.sp){ skillPoints-=sk.sp; ownedSkills[sk.id]=true; sfx.power(); renderDeck(); updateHUDSafe(); }
+        else if (!ownedSkills[sk.id]) sfx.denied();
       });
     }
     card.appendChild(btn);
@@ -3350,8 +3935,8 @@ function renderDeck(){
   /* v3.0 — endless button state */
   var eb=document.getElementById('endlessBtn'), en2=document.getElementById('endlessBest');
   if (eb){
-    if (clearedLevels[100]){ eb.textContent='♾ Endless Mode — Launch'; eb.disabled=false; }
-    else { eb.textContent='♾ Endless Mode — Locked (clear Level 100)'; eb.disabled=true; }
+    if (clearedMissions[6]){ eb.textContent='♾ Endless Mode — Launch (side mode)'; eb.disabled=false; }
+    else { eb.textContent='♾ Endless Mode — Locked (defeat VOIDHEART, Mission 6)'; eb.disabled=true; }
   }
   if (en2) en2.textContent = endlessBest>0 ? ('Your session best: ' + endlessBest.toLocaleString('en-IN') + ' pts · Wave ' + endlessBestWave + '.') : '';
 }
@@ -3368,7 +3953,768 @@ document.querySelectorAll('.deck-tab').forEach(function(tab){
 });
 document.getElementById('deckPlayBtn').addEventListener('click', function(){
   document.getElementById('stage').scrollIntoView({behavior:'smooth'});
-  startGame(selectedLevel);
+  openBriefing(selectedMission);
+});
+
+/* ============================================================
+   v4.0 EXPANSION — all 10 RPG systems + full character cast
+   ============================================================ */
+/* ---------- Character cast: speakers (overrides the 4-speaker maps) ---------- */
+function speakerName(sp){
+  return {VOSS:'Commander Voss', MIRA:'Mira Chen · Chief Engineer', VOID:'VOIDHEART', PILOT:'You · “Ace”, ARC-1 Pilot',
+    KAEL:'Kael · Rival Ace', TAM:'Old Tam · Belt Miners', ILYA:'Dr. Ilya Sen', NYX:'Sister Nyx · Void Cult',
+    JUNA:'Captain Juna · Ark “Hope”', ROOK:'Rook · Black Market'}[sp] || sp;
+}
+function speakerClass(sp){
+  return {VOSS:'voss', MIRA:'mira', VOID:'void', PILOT:'pilot', KAEL:'kael', TAM:'tam', ILYA:'ilya', NYX:'nyx', JUNA:'juna', ROOK:'rook'}[sp] || 'pilot';
+}
+function speakerInitial(sp){
+  return {VOSS:'V', MIRA:'M', VOID:'◉', PILOT:'A', KAEL:'K', TAM:'T', ILYA:'S', NYX:'N', JUNA:'J', ROOK:'R'}[sp] || '?';
+}
+/* ---------- Cast lines woven into the story ---------- */
+storyMission(2).briefing.push(['KAEL','Kael here — the other ace of the Belt. Heard you got lucky on the relay, “Ace”. Try to keep up this time.']);
+storyMission(2).debrief += ' Kael’s last message is short: “…Fine. You fly like you mean it. Wing’s yours when you need it.” — KAEL JOINS AS YOUR WINGMAN from Mission 3.';
+storyMission(5).radio.late = ['KAEL','Elite’s mine— no. Ours. Take the shot, Ace!'];
+storyMission(6).briefing.push(['KAEL','Flying your wing today, Ace. VOIDHEART wants a duel? It gets two of us.']);
+storyMission(7).briefing.push(['JUNA','Captain Juna, Ark Hope. Twenty thousand souls, one escort. No pressure, pilot — just… bring my people home.']);
+storyMission(8).briefing.push(['TAM','Old Tam, Belt Miners. Our crews dug those shipyards before the Swarm stole ’em. Burn it down and the Miners owe you, Ace.']);
+storyMission(10).briefing.push(['ILYA','Dr. Ilya Sen… the voice on that signal is mine, from thirty years ago. Pilot, I need you to understand what we did.']);
+storyMission(11).briefing.splice(1,0,['ILYA','I built the first Swarm harvesters, Ace. I taught machines to eat dead stars so colonies could live. I never taught them to stop. That sin is mine — the stopping is yours.']);
+storyMission(13).briefing.push(['ROOK','Rook, black market. Core’s crawling with pre-Swarm tech, Ace. Bring me salvage, I bring you… unreasonable merchandise.']);
+storyMission(14).briefing.push(['NYX','Sister Nyx, Void Cult. We worship the dark between stars, little pilot. Survive it, and even the Cult will light a candle for you.']);
+storyMission(16).briefing.push(['ROOK','Word is the Herald carries a legendary core. Kill it, bring the core to Rook — top price, no questions. (There will be questions.)']);
+storyMission(17).briefing.push(['JUNA','Juna again. Last run, Ace. My ark, your guns, twenty thousand heartbeats. Let’s finish this story properly.']);
+storyMission(18).briefing.push(['KAEL','Right beside you, Ace. Whatever it eats today — it chokes on us first.']);
+
+/* ---------- Destinations (path tree) ---------- */
+var DESTS = [
+ {name:'Kepler Relay', desc:'A scorched comms relay at the Belt’s edge — where the Swarm first showed itself.', shop:'Relay kiosk: fuel, patches, strong opinions.', faction:'Aegis Fleet'},
+ {name:'Kepler Trade Lane', desc:'The Belt’s busiest hauler route, now a shooting gallery.', shop:'Hauler market: discounted bolts when the lane is open.', faction:'Belt Miners'},
+ {name:'Kepler Station', desc:'Fuel depot and home to 4,000 colonists. The Belt’s beating heart.', shop:'Station bazaar: Mira’s favourite parts dealer.', faction:'Aegis Fleet'},
+ {name:'The Dark Approach', desc:'A lightless corridor where a star used to be.', shop:'No shops. No light. No refunds.', faction:'Void Cult'},
+ {name:'Kepler Drift', desc:'Wreck fields and elite hunting grounds.', shop:'Salvage divers sell what the Drift gives up.', faction:'Belt Miners'},
+ {name:'VOIDHEART’s Maw', desc:'The sector where VOIDHEART’s dreadnought holds court.', shop:'Nothing sells here. Things are taken.', faction:'Void Swarm'},
+ {name:'Ark Hope — Launch Bay', desc:'The great colony ark, loading families under fire.', shop:'Ark commissary: Juna keeps prices honest.', faction:'Aegis Fleet'},
+ {name:'Swarm Shipyards', desc:'Stolen human yards, birthing raiders by the hour.', shop:'Miners’ black market corner: ask for Tam.', faction:'Belt Miners'},
+ {name:'The Long Dark', desc:'A starless trench between gates. Pilots whisper here.', shop:'Cult candle-shrine: Nyx trades in omens and gear.', faction:'Void Cult'},
+ {name:'Ghost Signal Wreck', desc:'A Foundry-Years wreck still broadcasting in Ilya Sen’s voice.', shop:'Rook “found” a stall here overnight. Suspicious.', faction:'Black Market'},
+ {name:'Aegis Gate', desc:'The fortress-gate linking the colonies. Hold it or lose everything.', shop:'Fleet quartermaster: military grade, military prices.', faction:'Aegis Fleet'},
+ {name:'The Warden’s Yard', desc:'The Ironhide Colossus guards the core route from here.', shop:'Stripped Warden hulks, sold by the tonne.', faction:'Belt Miners'},
+ {name:'Swarm Core — Outer Rim', desc:'Inside the hive now. The walls are ships. The ships are awake.', shop:'Rook’s core-diver cache: legendary prices, legendary gear.', faction:'Black Market'},
+ {name:'The Starless Deep', desc:'The darkest water in the Belt. Something matches your speed here.', shop:'Nyx’s shrine-ship: rare gear for the unafraid.', faction:'Void Cult'},
+ {name:'Aegis Gate — Core Side', desc:'The Gate’s far face, staring into the Maw.', shop:'Fleet forward depot: shields and prayers.', faction:'Aegis Fleet'},
+ {name:'The Herald’s Choir', desc:'Where the Star Eater’s voice sings the core defence into line.', shop:'Rook pays top price for Herald salvage.', faction:'Black Market'},
+ {name:'Last Colony — Haven', desc:'The final colony. Every remaining light in the Belt, gathered.', shop:'Haven market: Juna’s people trade fairly and cook brilliantly.', faction:'Aegis Fleet'},
+ {name:'The Last Star', desc:'The final star the Star Eater has marked for eating. Yours to defend.', shop:'No shops at the end of the world. Just the duel.', faction:'Void Swarm'}
+];
+function destOf(mid){ return DESTS[Math.max(0, Math.min(17, mid-1))]; }
+
+/* ---------- Pilot attributes / class / factions / salvage / research ---------- */
+var attrs = { gunnery:0, piloting:0, engineering:0, command:0, luck:0 };
+var attrPoints = 0;
+var classSpec = null; /* 'ace' | 'engineer' | 'commander' */
+var CLASSES = [
+ {id:'ace', name:'ACE', col:'#ffd23f', desc:'Born for the dive. +15% fire rate, +5% speed. The Weapons branch is your home.'},
+ {id:'engineer', name:'ENGINEER', col:'#51ffa8', desc:'Mira’s protégé. +12% max hull and slow in-flight repair (1.0 hull/s). The Hull branch is your home.'},
+ {id:'commander', name:'COMMANDER', col:'#3fe3ff', desc:'Voss’s protégé. +20% credits from every kill and Kael’s wingman damage +50%. The Engine branch is your home.'}
+];
+var salvageParts = 0, salvageTotalEarned = 0;
+var researchPoints = 0;
+var pendingNovas = 0, pendingShield = 0, pendingHull = 0;
+/* derived faction reputation — earned by what you actually do */
+function fleetRep(){ return Object.keys(clearedMissions).length*20 + bossesKilled*25 + noDamageClears*10; }
+function minersRep(){ return Math.floor(missionCoinsEarned/30) + salvageTotalEarned*4 + (colonyInvestTotal()*15); }
+function repTier(pts){ return pts>=300?3:pts>=150?2:pts>=50?1:0; }
+var REP_NAMES = ['Neutral','Friendly','Respected','Honoured'];
+/* ---------- Loot & equipment ---------- */
+var RARITIES = [
+ {id:'common', name:'Common', mult:1.05, shield:8},
+ {id:'rare', name:'Rare', mult:1.13, shield:14},
+ {id:'epic', name:'Epic', mult:1.24, shield:22},
+ {id:'legendary', name:'Legendary', mult:1.40, shield:34}
+];
+var LOOT_NAMES = {
+ cannon:['Scrap Cannon','Duelist Cannon','Voidlance Cannon','Starforge Cannon'],
+ shield:['Patchwork Deflector','Aegis Deflector','Warden Deflector','Halo Deflector'],
+ engine:['Hauler Thrusters','Racing Ion Drive','Ghost Drive','Comet Drive'],
+ plating:['Riveted Plating','Composite Plating','Ironhide Plating','Starmetal Plating']
+};
+var equipment = { cannon:null, shield:null, engine:null, plating:null };
+var lootDropsSeen = 0;
+function rollLoot(){
+  var luckBonus = attrs.luck*0.004;
+  var r = Math.random();
+  var ri = 0;
+  if (r < 0.03 + luckBonus*2) ri = 3; else if (r < 0.13 + luckBonus*3) ri = 2; else if (r < 0.42 + luckBonus*2) ri = 1;
+  var slots = ['cannon','shield','engine','plating'];
+  var slot = slots[Math.floor(Math.random()*slots.length)];
+  var item = { slot:slot, rarity:ri, name:LOOT_NAMES[slot][ri], mult:RARITIES[ri].mult, shield:RARITIES[ri].shield };
+  lootDropsSeen++;
+  var cur = equipment[slot];
+  if (!cur || item.mult > cur.mult){
+    equipment[slot] = item;
+    addFloater(player?player.x:W/2, player?player.y-96:150, '⬢ LOOT — ' + item.name + ' (' + RARITIES[ri].name.toUpperCase() + ') EQUIPPED', ri>=2?'#c44dff':ri===1?'#3fe3ff':'#a9b4cf');
+  } else {
+    var scrap = 2 + ri*2; salvageParts += scrap; salvageTotalEarned += 0;
+    addFloater(player?player.x:W/2, player?player.y-96:150, '⬢ Loot broken down: +' + scrap + ' salvage ⚙', '#bfe9ff');
+  }
+  sfx.power();
+}
+/* ---------- Crafting (Mira’s bench / Rook’s deals) ---------- */
+var RECIPES = [
+ {id:'nova', name:'Nova Charge', giver:'MIRA', cost:3, desc:'Craft a Nova Bomb charge, loaded on your next launch.', can:function(){ return pendingNovas<4; }, fx:function(){ pendingNovas++; }},
+ {id:'shieldcell', name:'Shield Cell', giver:'MIRA', cost:4, desc:'+20 starting shield on your next mission.', can:function(){ return pendingShield<60; }, fx:function(){ pendingShield+=20; }},
+ {id:'hullpatch', name:'Hull Patch Kit', giver:'TAM', cost:5, desc:'+25 max hull on your next mission (Old Tam’s rivets hold anything).', can:function(){ return pendingHull<75; }, fx:function(){ pendingHull+=25; }},
+ {id:'datacore', name:'Research Data Core', giver:'ROOK', cost:6, desc:'Rook sells you a Swarm data core: +1 research point.', can:function(){ return true; }, fx:function(){ researchPoints++; }}
+];
+function craft(id){
+  for (var i=0;i<RECIPES.length;i++){
+    var r = RECIPES[i];
+    if (r.id===id){
+      if (salvageParts>=r.cost && r.can()){ salvageParts-=r.cost; r.fx(); sfx.buy(); }
+      else sfx.denied();
+      renderDeck(); return;
+    }
+  }
+}
+/* ---------- Research tech tree (Dr. Sen & Mira) ---------- */
+var TECHS = [
+ {id:'aegis', name:'Aegis Shields', giver:'ILYA', cost:1, desc:'Start every mission with +15 shield.'},
+ {id:'frame', name:'Reinforced Frame', giver:'MIRA', cost:2, desc:'+10% max hull on every ship.'},
+ {id:'cloak', name:'Cloak Field', giver:'NYX', cost:2, desc:'6% chance to phase through a hit entirely (Nyx insists it is “borrowed”).'},
+ {id:'drones', name:'Combat Drones', giver:'MIRA', cost:2, desc:'Kael’s wing gains a drone escort: +60% wingman firepower.'},
+ {id:'targeting', name:'Targeting AI', giver:'ILYA', cost:3, desc:'+10% bolt damage. Sen’s penance, weaponised.'}
+];
+var ownedTechs = {};
+function research(id){
+  for (var i=0;i<TECHS.length;i++){
+    var t = TECHS[i];
+    if (t.id===id){
+      if (!ownedTechs[id] && researchPoints>=t.cost){ researchPoints-=t.cost; ownedTechs[id]=true; sfx.power(); }
+      else sfx.denied();
+      renderDeck(); return;
+    }
+  }
+}
+/* ---------- Colony investment (Captain Juna’s ledger) ---------- */
+var colonyInvest = {}; /* mission id -> level 0..3 */
+function colonyInvestTotal(){ var t=0; for (var k in colonyInvest) t+=colonyInvest[k]; return t; }
+function investCost(mid){ var lv=colonyInvest[mid]||0; return 150*(lv+1); }
+function investColony(mid){
+  var lv = colonyInvest[mid]||0;
+  if (lv>=3) { sfx.denied(); return; }
+  var c = investCost(mid);
+  if (wallet>=c){ wallet-=c; colonyInvest[mid]=lv+1; sfx.buy(); }
+  else sfx.denied();
+  renderDeck();
+}
+/* ---------- Side quests (characters & colonies) ---------- */
+function sqProgress(q){
+  if (q.kind==='kills') return totalKills;
+  if (q.kind==='type') return killsByType[q.type]||0;
+  if (q.kind==='bosses') return bossesKilled;
+  if (q.kind==='nodmg') return noDamageClears;
+  if (q.kind==='missions') return Object.keys(clearedMissions).length;
+  if (q.kind==='invest') return colonyInvestTotal();
+  if (q.kind==='loot') return lootDropsSeen;
+  if (q.kind==='salvage') return salvageTotalEarned;
+  if (q.kind==='contracts') return contractsCompleted;
+  return 0;
+}
+var contractsCompleted = 0;
+var SIDE_QUESTS = [
+ {id:'tam1', giver:'TAM', title:'Tam’s Tithe', text:'Old Tam: “Miners eat last when the lane closes. Clear it — 60 Swarm kills, any kind.”', kind:'kills', target:60, reward:{credits:350}},
+ {id:'tam2', giver:'TAM', title:'Salvage Rights', text:'Old Tam: “Bring the Miners 25 salvage ⚙ from the wrecks and we’ll call you family.”', kind:'salvage', target:25, reward:{credits:300, xp:60}},
+ {id:'juna1', giver:'JUNA', title:'Twenty Thousand Heartbeats', text:'Captain Juna: “Finish 2 flawless missions. My passengers deserve a pilot the dark can’t touch.”', kind:'nodmg', target:2, reward:{credits:400, xp:80}},
+ {id:'kael1', giver:'KAEL', title:'Keep Up', text:'Kael: “120 total kills, Ace. I’m counting. Loser polishes the winner’s canopy.”', kind:'kills', target:120, reward:{xp:120}},
+ {id:'ilya1', giver:'ILYA', title:'Penitent Engineer', text:'Dr. Sen: “Destroy 10 Swarm Carriers — my oldest children. I will log every one.”', kind:'type', type:'carrier', target:10, reward:{rp:2, credits:200}},
+ {id:'nyx1', giver:'NYX', title:'Candles for the Dark', text:'Sister Nyx: “Find 5 loot drops in the dark. The Cult rewards those it provides for.”', kind:'loot', target:5, reward:{credits:450}},
+ {id:'rook1', giver:'ROOK', title:'Rook’s Shopping List', text:'Rook: “6 Railgun Frigates, scrapped. Their cores are worth a fortune to exactly one buyer: me.”', kind:'type', type:'railgun', target:6, reward:{credits:650}},
+ {id:'voss1', giver:'VOSS', title:'Boss Hunter’s Oath', text:'Voss: “Three boss kills across the campaign. Make the Belt believe again.”', kind:'bosses', target:3, reward:{rp:1, credits:500}},
+ {id:'juna2', giver:'JUNA', title:'Foundations', text:'Captain Juna: “Invest in the colonies — 4 investment levels total. Roots before wings.”', kind:'invest', target:4, reward:{credits:550, xp:80}},
+ {id:'mira1', giver:'MIRA', title:'Paperwork, But Violent', text:'Mira: “Complete 5 rotating contracts so my hangar budget survives audit season.”', kind:'contracts', target:5, reward:{credits:400, rp:1}}
+];
+var claimedSide = {};
+function claimSide(id){
+  for (var i=0;i<SIDE_QUESTS.length;i++){
+    var q = SIDE_QUESTS[i];
+    if (q.id===id && !claimedSide[id] && sqProgress(q)>=q.target){
+      claimedSide[id]=true;
+      if (q.reward.credits) wallet += q.reward.credits;
+      if (q.reward.xp) gainXP(q.reward.xp);
+      if (q.reward.rp) researchPoints += q.reward.rp;
+      sfx.buy(); renderDeck(); return;
+    }
+  }
+  sfx.denied();
+}
+/* ---------- Wingman: Kael ---------- */
+var wing = { x:0, y:0, fireCd:0.5, tx:0, ty:0 };
+function wingUnlocked(){ return !!clearedMissions[2]; }
+function wingLevel(){ return Math.min(10, 1 + Math.floor(Object.keys(clearedMissions).length/2)); }
+/* ---------- Wrappers: XP / stats / kills / missions / deck ---------- */
+var _gainXP = gainXP;
+gainXP = function(amount, silent){
+  var before = pilotLevel;
+  var boosted = Math.round(amount * (1 + attrs.command*0.05));
+  var r = _gainXP(boosted, silent);
+  if (pilotLevel > before){
+    var lvls = pilotLevel - before;
+    attrPoints += 2*lvls;
+    researchPoints += 1*lvls;
+  }
+  return r;
+};
+var _getStats = getStats;
+getStats = function(){
+  var st = _getStats();
+  st.dmg *= 1 + attrs.gunnery*0.03;
+  st.speed *= 1 + attrs.piloting*0.02;
+  st.maxHull += attrs.engineering*5;
+  st.coinMult *= 1 + attrs.command*0.05;
+  if (classSpec==='ace'){ st.fireRate *= 1.15; st.speed *= 1.05; }
+  if (classSpec==='engineer'){ st.maxHull = Math.round(st.maxHull*1.12); st.regen += 1.0; }
+  if (classSpec==='commander'){ st.coinMult *= 1.20; }
+  if (equipment.cannon) st.dmg *= equipment.cannon.mult;
+  if (equipment.engine) st.speed *= equipment.engine.mult;
+  if (equipment.plating) st.maxHull = Math.round(st.maxHull * equipment.plating.mult);
+  if (equipment.shield) st.startShield += equipment.shield.shield;
+  if (ownedTechs.aegis) st.startShield += 15;
+  if (ownedTechs.frame) st.maxHull = Math.round(st.maxHull*1.10);
+  if (ownedTechs.targeting) st.dmg *= 1.10;
+  st.luckCrit = attrs.luck*0.01;
+  return st;
+};
+var _killEnemy = killEnemy;
+killEnemy = function(e, idx){
+  var wasBoss = e.type==='boss';
+  _killEnemy(e, idx);
+  /* salvage ⚙ from the wreck */
+  var sv = wasBoss ? 8 : e.elite ? 2 : (Math.random()<0.45 ? 1 : 0);
+  if (sv>0){ salvageParts += sv; salvageTotalEarned += sv; }
+  if (wasBoss){ researchPoints += 1; addFloater(player?player.x:W/2, player?player.y-110:170, '+1 RESEARCH POINT (boss core)', '#3fe3c8'); }
+  if (!wasBoss && Math.random() < 0.07 + attrs.luck*0.004) rollLoot();
+};
+var _checkMissions = checkMissions;
+checkMissions = function(){
+  var before = activeMissions.map(function(m){ return m.def.label; }).join('|');
+  _checkMissions();
+  var after = activeMissions.map(function(m){ return m.def.label; }).join('|');
+  if (before !== after) contractsCompleted++;
+};
+var _resetGame = resetGame;
+resetGame = function(){
+  _resetGame();
+  if (pendingShield>0 && player){ player.shield = Math.max(player.shield, pendingShield); }
+  if (pendingHull>0 && player){ player.maxHull += pendingHull; player.hull += pendingHull; }
+  if (pendingNovas>0){ var take = Math.min(2, pendingNovas); novaBombs = take; pendingNovas -= take; }
+  pendingShield = 0; pendingHull = 0;
+  if (wingUnlocked()){ wing.x = player.x-52; wing.y = player.y+16; }
+  updateHUD();
+};
+var _levelComplete = levelComplete;
+levelComplete = function(){
+  var wasPlaying = (state==='playing');
+  _levelComplete();
+  if (wasPlaying && state==='clear' && !endlessMode){
+    /* colony income + invested-colony defence bonus */
+    var income = colonyInvestTotal()*15;
+    var def = storyMission(currentMission);
+    var defBonus = 0;
+    if ((def.type==='defend'||def.type==='escort') && (colonyInvest[currentMission]||0)>=1) defBonus = Math.round(def.reward*0.25);
+    if (income>0 || defBonus>0){
+      wallet += income + defBonus;
+      var lc = document.getElementById('lcSub');
+      if (lc) lc.textContent += ' Colony income +' + income + ' ◉' + (defBonus ? ' · colony defence bonus +' + defBonus + ' ◉.' : '.');
+      var lcC = document.getElementById('lcCoins');
+      if (lcC) lcC.textContent = (parseInt(lcC.textContent.replace(/[^\d]/g,''),10) + income + defBonus).toLocaleString('en-IN');
+    }
+    renderDeck();
+  }
+  if (typeof renderFleetBar==='function') renderFleetBar();
+};
+/* ---------- Rendering: destination tree + pilot panel + quest log ---------- */
+function renderDestTree(){
+  var wrap = document.getElementById('destTree'); if (!wrap) return;
+  var Wd = 720, Hd = 300, pts = [];
+  for (var i=0;i<18;i++){
+    var fx = 40 + (Wd-80)*(i/17);
+    var fy = Hd/2 + Math.sin(i*0.85)*78 + ((i%3)-1)*14;
+    pts.push({x:fx, y:fy});
+  }
+  var path = '';
+  for (var j=0;j<pts.length;j++) path += (j===0?'M':'L') + pts[j].x.toFixed(1) + ' ' + pts[j].y.toFixed(1) + ' ';
+  var html = '<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" role="img" aria-label="Destination path tree of the Aegis Belt">';
+  html += '<path d="' + path + '" fill="none" stroke="rgba(120,200,255,.35)" stroke-width="2.5" stroke-dasharray="7 6"/>';
+  for (var k=0;k<pts.length;k++){
+    (function(idx, pt){
+      var mid = idx+1, locked = mid>unlockedMission, done = !!clearedMissions[mid], sel = mid===selectedMission;
+      var col = done ? '#51ffa8' : sel ? '#ffd23f' : locked ? '#5b6b8c' : '#3fe3ff';
+      html += '<g class="dt-node' + (locked?' locked':'') + '" data-dest="' + mid + '" transform="translate(' + pt.x + ',' + pt.y + ')">' +
+        '<circle class="core" r="' + (sel?13:10) + '" fill="rgba(3,8,20,.9)" stroke="' + col + '"/>' +
+        '<text text-anchor="middle" dy="3.5" font-size="9.5" font-weight="800" fill="' + col + '">' + (done?'✓':mid) + '</text>' +
+        '<text text-anchor="middle" y="26" font-size="8.6">' + esc(destOf(mid).name.split('—')[0].split('·')[0].trim().slice(0,16)) + '</text></g>';
+    })(k, pts[k]);
+  }
+  html += '</svg>';
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.dt-node').forEach(function(g){
+    g.addEventListener('click', function(){
+      var mid = parseInt(g.getAttribute('data-dest'),10);
+      if (mid>unlockedMission){ sfx.denied(); return; }
+      selectedMission = mid; sfx.click(); renderDeck();
+      document.getElementById('stage').scrollIntoView({behavior:'smooth'});
+      openBriefing(mid);
+    });
+  });
+  /* destination info card for the selected mission */
+  var info = document.getElementById('destInfo');
+  if (info){
+    var def = storyMission(selectedMission), d = destOf(selectedMission);
+    var lv = colonyInvest[selectedMission]||0;
+    info.innerHTML = '<div class="m-num" style="font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.16em;color:var(--faint)">DESTINATION · MISSION ' + def.id + ' · ' + esc(d.faction).toUpperCase() + '</div>' +
+      '<h3 style="margin:4px 0 6px;font-size:17px">' + esc(d.name) + ' — “' + esc(def.title) + '”</h3>' +
+      '<p class="small muted">' + esc(d.desc) + '</p>' +
+      '<p class="small muted"><b>Local flavour:</b> ' + esc(d.shop) + '</p>' +
+      '<p class="small muted"><b>Quest here:</b> ' + esc(def.obj) + ' · Reward ' + def.reward + ' ◉ + ' + def.xp + ' XP' + (clearedMissions[def.id] ? ' · <span style="color:#51ffa8">✓ Completed — replayable</span>' : '') + '</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">' +
+      '<button class="chip-btn" type="button" id="destTravelBtn">✦ Travel &amp; Briefing</button>' +
+      '<button class="chip-btn" type="button" id="destInvestBtn">' + (lv>=3 ? '🏛 Colony Investment — MAX (Lv 3)' : '🏛 Invest in colony — ' + investCost(def.id) + ' ◉ (Lv ' + lv + ' → ' + (lv+1) + ')') + '</button>' +
+      '<span class="small muted">Investment pays <b>+15 ◉ per level</b> after every mission; Lv 1+ at a defend/escort colony adds a <b>+25% defence bonus</b> when you replay its mission.</span></div>';
+    document.getElementById('destTravelBtn').addEventListener('click', function(){ document.getElementById('stage').scrollIntoView({behavior:'smooth'}); openBriefing(selectedMission); });
+    document.getElementById('destInvestBtn').addEventListener('click', function(){ investColony(selectedMission); });
+  }
+}
+function questCardHTML(tag, col, title, text, prog, target, rewardTxt, done, claimId){
+  var pct = Math.min(100, Math.round(prog/target*100));
+  return '<span class="q-tag" style="color:' + col + '">' + tag + '</span>' +
+    '<h3 style="margin-top:4px">' + esc(title) + '</h3><p class="small muted">' + esc(text) + '</p>' +
+    '<div class="stat-line"><span>Progress</span><b>' + Math.min(prog,target).toLocaleString('en-IN') + ' / ' + target.toLocaleString('en-IN') + '</b></div>' +
+    '<div class="stat-line"><span>Reward</span><b style="color:var(--amber)">' + esc(rewardTxt) + '</b></div>' +
+    '<div class="mprog"><i style="width:' + pct + '%"></i></div>' +
+    (claimId ? '<button class="buy-btn" type="button" data-claim="' + claimId + '"' + (done?'':' disabled') + '>' + (done?'Claim reward':'In progress…') + '</button>' : '');
+}
+function renderPilotPanel(){
+  /* quest log — main */
+  var qm = document.getElementById('questMain');
+  if (qm){
+    qm.innerHTML='';
+    var doneCount = Object.keys(clearedMissions).length;
+    var nextDef = doneCount>=18 ? null : storyMission(unlockedMission);
+    var card = document.createElement('div'); card.className='quest-card' + (doneCount>=18?' done':'');
+    card.innerHTML = questCardHTML('Main Quest · Commander Voss', '#ffd23f',
+      doneCount>=18 ? 'The Shattered Belt — COMPLETE ★' : ('The Shattered Belt — Mission ' + unlockedMission + ': ' + nextDef.title),
+      doneCount>=18 ? 'Voss: “The Belt is ours again, Ace. Every colony lit. Fly the victory lap — replay anything, chase S-ranks, or take Endless.”' : ('Voss: “' + nextDef.obj + ' — at ' + destOf(unlockedMission).name + '. The Belt is counting on you, Ace.”'),
+      doneCount, 18, 'The Belt itself · story completion', false, null);
+    qm.appendChild(card);
+    var acts = document.createElement('div'); acts.className='quest-card';
+    acts.innerHTML = questCardHTML('Campaign Record', '#8fd8ff', 'Acts of the Belt', 'Act I First Contact · Act II The Long Dark (the Swarm was built by humans — Dr. Sen’s confession) · Act III Star Eater.', doneCount, 18, 'S/A/B/C ranks per mission on the star map', false, null);
+    qm.appendChild(acts);
+  }
+  /* quest log — side */
+  var qs = document.getElementById('questSide');
+  if (qs){
+    qs.innerHTML='';
+    SIDE_QUESTS.forEach(function(q){
+      var prog = sqProgress(q), done = prog>=q.target, claimed = !!claimedSide[q.id];
+      var rw = [];
+      if (q.reward.credits) rw.push(q.reward.credits + ' ◉');
+      if (q.reward.xp) rw.push(q.reward.xp + ' XP');
+      if (q.reward.rp) rw.push(q.reward.rp + ' RP');
+      var card = document.createElement('div'); card.className='quest-card' + ((done||claimed)?' done':'');
+      card.innerHTML = questCardHTML('Side Quest · ' + speakerName(q.giver), '#3fe3c8', q.title + (claimed?' — ✓ Claimed':''), q.text, prog, q.target, rw.join(' · '), done && !claimed, claimed?null:q.id);
+      qs.appendChild(card);
+    });
+    qs.querySelectorAll('[data-claim]').forEach(function(b){ b.addEventListener('click', function(){ claimSide(b.getAttribute('data-claim')); }); });
+  }
+  /* quest log — contracts mirror */
+  var qc = document.getElementById('questContracts');
+  if (qc){
+    qc.innerHTML='';
+    activeMissions.forEach(function(m){
+      var prog = missionProgress(m);
+      var card = document.createElement('div'); card.className='quest-card';
+      card.innerHTML = questCardHTML('Contract · Rotating', '#51ffa8', m.def.label, 'Tracked automatically across story missions and Endless. Pays out the moment it completes, then a fresh contract rotates in.', prog, m.def.target, m.def.reward + ' ◉', false, null);
+      qc.appendChild(card);
+    });
+  }
+  /* attributes */
+  var ag = document.getElementById('attrGrid');
+  if (ag){
+    var note = document.getElementById('attrPointsNote');
+    if (note) note.textContent = '— ' + attrPoints + ' point' + (attrPoints===1?'':'s') + ' available';
+    ag.innerHTML='';
+    [['gunnery','Gunnery','+3% bolt damage'],['piloting','Piloting','+2% speed'],['engineering','Engineering','+5 max hull'],['command','Command','+5% credits & XP'],['luck','Luck','+1% crit, better loot']].forEach(function(a){
+      var row = document.createElement('div'); row.className='attr-row';
+      row.innerHTML = '<span class="a-name">' + a[1] + ' <span class="small muted">(' + a[2] + ')</span></span><span class="a-val">' + attrs[a[0]] + '</span>';
+      var b = document.createElement('button'); b.type='button'; b.className='mini-btn'; b.textContent='+';
+      b.disabled = attrPoints<=0;
+      b.setAttribute('aria-label','Raise ' + a[1]);
+      b.addEventListener('click', function(){ if (attrPoints>0){ attrPoints--; attrs[a[0]]++; sfx.click(); renderDeck(); } });
+      row.appendChild(b); ag.appendChild(row);
+    });
+  }
+  /* class specialization */
+  var cg = document.getElementById('classGrid');
+  if (cg){
+    cg.innerHTML='';
+    CLASSES.forEach(function(c){
+      var card = document.createElement('div'); card.className='quest-card' + (classSpec===c.id?' done':'');
+      card.innerHTML = '<span class="q-tag" style="color:' + c.col + '">Specialization</span><h3 style="margin-top:4px">' + c.name + '</h3><p class="small muted">' + c.desc + '</p>';
+      var b = document.createElement('button'); b.type='button'; b.className='buy-btn' + (classSpec===c.id?' ghost2':'');
+      if (classSpec===c.id){ b.textContent='✓ Your specialization'; b.disabled=true; }
+      else if (classSpec){ b.textContent='Locked — specialization chosen'; b.disabled=true; }
+      else if (pilotLevel<3){ b.textContent='Unlocks at Pilot Lv 3 (now Lv ' + pilotLevel + ')'; b.disabled=true; }
+      else { b.textContent='Specialize as ' + c.name; b.addEventListener('click', function(){ classSpec=c.id; sfx.power(); renderDeck(); }); }
+      card.appendChild(b); cg.appendChild(card);
+    });
+  }
+  /* wingman */
+  var wm = document.getElementById('wingmanCard');
+  if (wm){
+    wm.innerHTML = wingUnlocked()
+      ? '<p><b>Kael</b> — rival ace turned wingman. Flies your left wing in every mission, auto-firing on the Swarm.</p><div class="stat-line"><span>Wingman level</span><b>Lv ' + wingLevel() + '</b></div><div class="stat-line"><span>Firepower</span><b>' + (0.6 + wingLevel()*0.15).toFixed(2) + ' per bolt' + (ownedTechs.drones?' · + drone escort (tech)':'') + '</b></div><p class="small muted">Kael levels up as you clear missions (every 2 missions = +1 level, max Lv 10). Research “Combat Drones” to boost his fire by 60%.</p>'
+      : '<p class="muted"><b>Kael</b> — the Belt’s other ace — is still deciding if you’re worth flying with. Clear <b>Mission 2 (Belt Patrol)</b> to recruit him as your wingman.</p>';
+  }
+  /* factions */
+  var fg = document.getElementById('factionGrid');
+  if (fg){
+    var fr = fleetRep(), mr = minersRep();
+    fg.innerHTML =
+      '<div class="stat-line"><span>⚑ Aegis Fleet (Voss · Juna)</span><b>' + REP_NAMES[repTier(fr)] + ' · ' + fr + ' rep</b></div><div class="repbar"><i style="width:' + Math.min(100, fr/3) + '%;background:#3fe3ff"></i></div>' +
+      '<p class="small muted">Earned by clearing missions, boss kills and flawless flights. Respected (150+): Fleet side quests pay +trust — Voss’s “Boss Hunter’s Oath” is in your quest log.</p>' +
+      '<div class="stat-line" style="margin-top:10px"><span>⛏ Belt Miners (Old Tam)</span><b>' + REP_NAMES[repTier(mr)] + ' · ' + mr + ' rep</b></div><div class="repbar"><i style="width:' + Math.min(100, mr/3) + '%;background:#ffd23f"></i></div>' +
+      '<p class="small muted">Earned by earning credits in flight, gathering salvage ⚙ and investing in colonies. Honoured miners open Tam’s best salvage prices — see his quests and Mira’s bench.</p>' +
+      '<p class="small muted" style="margin-top:8px">Also in the Belt: <b>Sister Nyx’s Void Cult</b> (rare gear, morally grey quests) and <b>Rook’s black market</b> (legendary loot &amp; data cores) — both in the quest log.</p>';
+  }
+  /* equipment */
+  var eg = document.getElementById('equipGrid');
+  if (eg){
+    eg.innerHTML='';
+    [['cannon','Cannon','bolt damage ×'],['shield','Shield','starting shield +'],['engine','Engine','speed ×'],['plating','Plating','max hull ×']].forEach(function(sl){
+      var it = equipment[sl[0]];
+      var d = document.createElement('div'); d.className='equip-slot';
+      d.innerHTML = it
+        ? '<span class="q-tag rar-' + RARITIES[it.rarity].id + '">' + sl[1] + ' · ' + RARITIES[it.rarity].name + '</span><div style="font-weight:800;margin-top:3px">' + esc(it.name) + '</div><div class="small muted">' + (sl[0]==='shield' ? ('+' + it.shield + ' starting shield') : (sl[2] + it.mult.toFixed(2))) + '</div>'
+        : '<span class="q-tag" style="color:var(--faint)">' + sl[1] + ' · Empty</span><div class="small muted" style="margin-top:3px">No loot yet — kills have a chance to drop a crate.</div>';
+      eg.appendChild(d);
+    });
+  }
+  /* crafting */
+  var cr = document.getElementById('craftGrid');
+  if (cr){
+    cr.innerHTML='';
+    RECIPES.forEach(function(r){
+      var card = document.createElement('div'); card.className='quest-card';
+      card.innerHTML = '<span class="q-tag" style="color:#bfe9ff">Craft · ' + speakerName(r.giver).split('·')[0].trim() + '</span><h3 style="margin-top:4px">' + r.name + '</h3><p class="small muted">' + r.desc + '</p><div class="stat-line"><span>Cost</span><b>' + r.cost + ' salvage ⚙ (you have ' + salvageParts + ')</b></div>';
+      var b = document.createElement('button'); b.type='button'; b.className='buy-btn';
+      b.textContent = 'Craft — ' + r.cost + ' ⚙';
+      b.disabled = salvageParts<r.cost || !r.can();
+      if (!r.can()) b.textContent = 'Stocked up — use them in flight first';
+      b.addEventListener('click', function(){ craft(r.id); });
+      card.appendChild(b); cr.appendChild(card);
+    });
+  }
+  /* research */
+  var tg = document.getElementById('techGrid');
+  if (tg){
+    tg.innerHTML='';
+    TECHS.forEach(function(t){
+      var owned = !!ownedTechs[t.id];
+      var card = document.createElement('div'); card.className='quest-card' + (owned?' done':'');
+      card.innerHTML = '<span class="q-tag" style="color:#3fe3c8">Tech · ' + speakerName(t.giver).split('·')[0].trim() + '</span><h3 style="margin-top:4px">' + t.name + '</h3><p class="small muted">' + t.desc + '</p><div class="stat-line"><span>Cost</span><b>' + t.cost + ' RP (you have ' + researchPoints + ')</b></div>';
+      var b = document.createElement('button'); b.type='button'; b.className='buy-btn' + (owned?' ghost2':'');
+      if (owned){ b.textContent='✓ Researched'; b.disabled=true; }
+      else { b.textContent='Research — ' + t.cost + ' RP'; b.disabled = researchPoints<t.cost; b.addEventListener('click', function(){ research(t.id); }); }
+      card.appendChild(b); tg.appendChild(card);
+    });
+  }
+  /* wallet extras */
+  var ws2 = document.getElementById('walletSalvage'); if (ws2) ws2.textContent = salvageParts;
+  var wr2 = document.getElementById('walletRP'); if (wr2) wr2.textContent = researchPoints + ' RP';
+}
+var _renderDeck = renderDeck;
+renderDeck = function(){
+  _renderDeck();
+  renderDestTree();
+  renderPilotPanel();
+};
+
+/* ============================================================
+   v4.0 — FLEET COMMAND “PFC” (Player Fleet Control)
+   Allied squadrons / frigates / capital ship in fleet missions.
+   ============================================================ */
+storyMission(7).briefing.push(['VOSS','Tutorial — FLEET COMMAND. From today you do not fly alone, Ace. Your allied fleet is on the PFC bar (bottom-left). Tap a ship’s chip to select it, tap a stance — Attack, Defend, Hold, Follow — or arm ⌖ Move / ⚔ Focus and tap the battlefield. Fleet abilities: Barrage, Shield Wall, Repair Drones. Keep the Ark alive. That is the mission.']);
+storyMission(7).briefing.push(['JUNA','Juna here. My ark is slow and full of families. Your fleet is my wall, Commander Ace.']);
+storyMission(11).briefing.push(['VOSS','Fleet battle, Ace. The capital ship AEGIS PRIDE flies with you — if she falls, the Gate falls. Command her well.']);
+storyMission(13).briefing.push(['VOSS','Full fleet push into the core. Aegis Pride, two frigates, Kael’s squadron — all under your PFC, Ace.']);
+var FLEET_MISSIONS = {
+  7:  [ {kind:'frigate', name:'VF Shieldbearer'}, {kind:'fighter', name:'Kael Squadron', leader:'KAEL'}, {kind:'fighter', name:'Squadron Two'} ],
+  11: [ {kind:'capital', name:'AEGIS PRIDE', key:true}, {kind:'frigate', name:'VF Shieldbearer'}, {kind:'fighter', name:'Kael Squadron', leader:'KAEL'}, {kind:'fighter', name:'Squadron Two'} ],
+  13: [ {kind:'capital', name:'AEGIS PRIDE', key:true}, {kind:'frigate', name:'VF Shieldbearer'}, {kind:'frigate', name:'VF Wallkeeper'}, {kind:'fighter', name:'Kael Squadron', leader:'KAEL'}, {kind:'fighter', name:'Squadron Two'} ],
+  17: [ {kind:'frigate', name:'VF Shieldbearer'}, {kind:'fighter', name:'Kael Squadron', leader:'KAEL'}, {kind:'fighter', name:'Squadron Two'} ]
+};
+var FLEET_STATS = {
+  fighter: { hp:60,  speed:155, dmg:0.8, fireInt:0.5,  r:14, range:300 },
+  frigate: { hp:150, speed:88,  dmg:1.7, fireInt:0.7,  r:23, range:330 },
+  capital: { hp:430, speed:44,  dmg:3.0, fireInt:0.9,  r:40, range:390 }
+};
+var fleet = [], selectedFleet = -1, commandArm = null;
+var fleetShieldUntil = 0, barrageCdUntil = 0, shieldCdUntil = 0, repairCdUntil = 0;
+var fleetRadioFlags = {}, fleetBarTick = 0;
+function spawnFleet(){
+  fleet = [];
+  var comp = FLEET_MISSIONS[currentMission] || [];
+  for (var i=0;i<comp.length;i++){
+    var st = FLEET_STATS[comp[i].kind];
+    var fx = W*(0.22 + 0.56*(comp.length===1?0.5:i/(comp.length-1||1)));
+    var fy = comp[i].kind==='capital' ? 190 : 150 + (i%2)*46;
+    fleet.push({ kind:comp[i].kind, name:comp[i].name, leader:comp[i].leader||null, key:!!comp[i].key,
+      x:fx, y:fy, homeX:fx, homeY:fy, hp:st.hp, maxHp:st.hp, speed:st.speed, dmg:st.dmg,
+      fireInt:st.fireInt, fireCd:0.6+i*0.2, r:st.r, range:st.range,
+      stance: comp[i].kind==='capital' ? 'hold' : 'defend', focus:null, moveX:null, moveY:null, hurtCd:0 });
+  }
+  selectedFleet = fleet.length ? 0 : -1;
+  var def = storyMission(currentMission);
+  setTimeout(function(){ if (state==='playing') showRadio('VOSS', currentMission===7 ? 'PFC online. Your fleet awaits orders, Ace — keep the Ark alive.' : 'Fleet is yours, Ace. AEGIS PRIDE must survive.', 5); }, 2600);
+  if (currentMission===7 || currentMission===17) setTimeout(function(){ if (state==='playing') showRadio('JUNA', 'Ark Hope copies. We are trusting your fleet, Ace.', 4.5); }, 8200);
+}
+function selectedUnit(){ return (selectedFleet>=0 && fleet[selectedFleet]) ? fleet[selectedFleet] : null; }
+function nearestEnemy(x, y, maxD){
+  var best=null, bd=maxD||1e9;
+  for (var i=0;i<enemies.length;i++){ var d=Math.hypot(enemies[i].x-x, enemies[i].y-y); if (d<bd){ bd=d; best=enemies[i]; } }
+  return best;
+}
+function fleetGoal(u, idx){
+  if (u.moveX!==null && u.moveY!==null){
+    if (Math.hypot(u.moveX-u.x, u.moveY-u.y) < 24){ u.moveX=null; u.moveY=null; }
+    else return {x:u.moveX, y:u.moveY};
+  }
+  if (u.stance==='follow' && player){
+    var offs = [[-76,54],[76,54],[-118,96],[118,96],[0,120],[-40,110]];
+    var o = offs[idx % offs.length];
+    return {x:player.x+o[0], y:player.y+o[1]};
+  }
+  if (u.stance==='defend'){
+    if (defendTarget) return {x:(W/2 + Math.sin(timeNow*0.22)*W*0.16) + (idx-1)*54, y:168 + (idx%2)*30};
+    if (player) return {x:player.x + (idx-1)*54, y:player.y-70};
+    return {x:u.homeX, y:u.homeY};
+  }
+  if (u.stance==='attack'){
+    var t = (u.focus && enemies.indexOf(u.focus)>=0) ? u.focus : nearestEnemy(u.x, u.y);
+    if (t) return {x:t.x, y:Math.max(70, t.y - u.range*0.55)};
+    return {x:u.homeX, y:u.homeY};
+  }
+  return {x:u.homeX, y:u.homeY}; /* hold */
+}
+function damageFleet(u, dmg){
+  if (state!=='playing') return;
+  if (timeNow < fleetShieldUntil) { spawnSparks(u.x, u.y, 3, -Math.PI/2, 2, 0.5); return; }
+  u.hp -= dmg;
+  spawnSparks(u.x, u.y, 6, undefined, 6.283, 0.7);
+  if (u.hp<=0){
+    var idx = fleet.indexOf(u);
+    explode(u.x, u.y, u.kind!=='fighter', ['#3fe3ff','#ffd23f','#ff4d5e','#ffffff']);
+    sfx.boom(u.kind!=='fighter');
+    addFloater(u.x, u.y-20, u.name.toUpperCase() + ' LOST', '#ff8291');
+    showRadio('VOSS', u.name + ' is down! ' + (u.key ? 'The capital ship— no. No!' : 'Mourn later, Ace — keep fighting!'), 4.5);
+    if (selectedFleet===idx) selectedFleet = fleet.length>1 ? 0 : -1;
+    fleet.splice(idx,1);
+    if (u.key){ missionFailed('CAPITAL SHIP “AEGIS PRIDE” LOST'); }
+    renderFleetBar();
+  }
+}
+function updateFleet(dt){
+  if (!fleet.length) return;
+  for (var i=fleet.length-1;i>=0;i--){
+    var u = fleet[i];
+    u.hurtCd -= dt;
+    var goal = fleetGoal(u, i);
+    var dx = goal.x-u.x, dy = goal.y-u.y, dist = Math.hypot(dx,dy);
+    if (dist > 14){
+      var sp = u.speed * Math.min(1, dist/60 + 0.25);
+      u.x += dx/dist*sp*dt; u.y += dy/dist*sp*dt;
+    }
+    u.x = Math.max(24, Math.min(W-24, u.x)); u.y = Math.max(64, Math.min(H-120, u.y));
+    /* fire on nearest enemy in range (focus target first) */
+    u.fireCd -= dt;
+    var tgt = (u.focus && enemies.indexOf(u.focus)>=0) ? u.focus : nearestEnemy(u.x, u.y, u.range);
+    if (u.fireCd<=0 && tgt){
+      bullets.push({x:u.x, y:u.y-10, vx:(tgt.x-u.x)*0.6, vy:-560, r:3, dmg:u.dmg, fleet:true});
+      if (u.kind==='capital') bullets.push({x:u.x-14, y:u.y-6, vx:(tgt.x-u.x)*0.6-30, vy:-560, r:3, dmg:u.dmg*0.7, fleet:true});
+      u.fireCd = u.fireInt;
+    }
+    /* ramming / swarm contact */
+    if (u.hurtCd<=0){
+      for (var e=0;e<enemies.length;e++){
+        if (Math.hypot(enemies[e].x-u.x, enemies[e].y-u.y) < u.r + enemies[e].r - 4){ damageFleet(u, 11); u.hurtCd = 0.8; break; }
+      }
+    }
+    /* capital distress call */
+    if (u.key && !fleetRadioFlags.capLow && u.hp/u.maxHp < 0.5){
+      fleetRadioFlags.capLow = true;
+      showRadio('JUNA', 'Aegis Pride is at half hull, Ace! Shield her or finish this fast!', 5);
+    }
+  }
+  /* fleet bar cooldown labels, throttled */
+  fleetBarTick += dt;
+  if (fleetBarTick > 0.25){ fleetBarTick = 0; renderFleetBar(); }
+}
+function drawFleetUnit(u, idx){
+  var sel = idx===selectedFleet;
+  ctx.save(); ctx.translate(u.x, u.y);
+  if (sel){
+    ctx.strokeStyle = 'rgba(255,210,63,' + (0.7+Math.sin(timeNow*6)*0.3) + ')'; ctx.lineWidth = 2; ctx.shadowColor='#ffd23f'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(0, 0, u.r+9, 0, 6.283); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  if (timeNow < fleetShieldUntil){
+    ctx.strokeStyle = 'rgba(63,227,255,.55)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, u.r+5, 0, 6.283); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(2, 6, u.r, u.r*0.55, 0, 0, 6.283); ctx.fill();
+  var sc = u.kind==='capital' ? 1.55 : u.kind==='frigate' ? 1.0 : 0.55;
+  ctx.scale(sc, sc);
+  var hull = ctx.createLinearGradient(0,-22,0,18);
+  hull.addColorStop(0,'#ffffff'); hull.addColorStop(0.45, u.leader==='KAEL' ? '#ffd98a' : '#a9c8e8'); hull.addColorStop(1,'#33517a');
+  ctx.fillStyle = hull;
+  if (u.kind==='capital'){
+    ctx.beginPath(); ctx.moveTo(-34,8); ctx.lineTo(-22,-12); ctx.lineTo(22,-12); ctx.lineTo(34,8); ctx.lineTo(18,15); ctx.lineTo(-18,15); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#22344f'; ctx.fillRect(-9,-20,18,9);
+    ctx.fillStyle = '#3fe3ff'; for (var wnd=0;wnd<5;wnd++) ctx.fillRect(-24+wnd*11, 2, 5, 3.4);
+  } else if (u.kind==='frigate'){
+    ctx.beginPath(); ctx.moveTo(-20,10); ctx.lineTo(-12,-15); ctx.lineTo(12,-15); ctx.lineTo(20,10); ctx.lineTo(8,15); ctx.lineTo(-8,15); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3fe3ff'; ctx.fillRect(-7,-9,14,5);
+  } else {
+    ctx.beginPath(); ctx.moveTo(0,-20); ctx.lineTo(5,-6); ctx.lineTo(20,12); ctx.lineTo(6,10); ctx.lineTo(0,15); ctx.lineTo(-6,10); ctx.lineTo(-20,12); ctx.lineTo(-5,-6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#083a52'; ctx.beginPath(); ctx.ellipse(0,-7,3,5.4,0,0,6.283); ctx.fill();
+  }
+  /* engine flame */
+  var fl = 8 + Math.sin(timeNow*30+idx*2)*3;
+  var fg = ctx.createLinearGradient(0,14,0,14+fl+8);
+  fg.addColorStop(0,'rgba(180,245,255,.9)'); fg.addColorStop(1,'rgba(255,140,40,0)');
+  ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(-3.4,14); ctx.lineTo(0,14+fl+8); ctx.lineTo(3.4,14); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  /* HP bar + name */
+  var pct = Math.max(0, u.hp/u.maxHp);
+  ctx.save();
+  ctx.fillStyle = 'rgba(3,8,20,.72)'; ctx.fillRect(u.x-26, u.y-u.r-20, 52, 7);
+  ctx.fillStyle = pct<0.3 ? '#ff4d5e' : '#51ffa8'; ctx.fillRect(u.x-25, u.y-u.r-19, 50*pct, 5);
+  ctx.font = '700 8.5px Orbitron, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = sel ? '#ffd23f' : '#bfe9ff';
+  ctx.fillText((u.leader==='KAEL'?'KAEL · ':'') + u.name.toUpperCase().slice(0,18), u.x, u.y-u.r-25);
+  ctx.restore();
+}
+/* ---------- Fleet abilities ---------- */
+function fleetAbility(kind){
+  if (state!=='playing' || !fleet.length) return;
+  if (kind==='barrage'){
+    if (timeNow < barrageCdUntil){ sfx.denied(); return; }
+    var cap = null;
+    for (var i=0;i<fleet.length;i++) if (fleet[i].kind==='capital') cap = fleet[i];
+    if (!cap){ sfx.denied(); addFloater(player.x, player.y-70, 'BARRAGE NEEDS THE CAPITAL SHIP', '#8fd8ff'); return; }
+    var targets = enemies.slice().sort(function(a,b){ return Math.hypot(a.x-cap.x,a.y-cap.y)-Math.hypot(b.x-cap.x,b.y-cap.y); }).slice(0,5);
+    if (!targets.length){ sfx.denied(); return; }
+    barrageCdUntil = timeNow + 25;
+    sfx.railFire(); shake = Math.min(26, shake+6);
+    showRadio('VOSS', 'Aegis Pride — BARRAGE. Fire for effect!', 3.4);
+    for (var j=targets.length-1;j>=0;j--){
+      var en = targets[j];
+      beams.push({x1:cap.x, y1:cap.y-8, x2:en.x, y2:en.y, life:0, max:0.3});
+      addLight(en.x, en.y, 120, '#ffd23f', 0.3);
+      en.hp -= 14;
+      spawnSparks(en.x, en.y, 12, undefined, 6.283, 1);
+      if (en.hp<=0){ var ix = enemies.indexOf(en); if (ix>=0) killEnemy(en, ix); }
+    }
+  }
+  if (kind==='shield'){
+    if (timeNow < shieldCdUntil){ sfx.denied(); return; }
+    shieldCdUntil = timeNow + 30; fleetShieldUntil = timeNow + 6;
+    sfx.power(); showRadio('MIRA', 'Shield Wall up — fleet is untouchable for six seconds. Use them!', 3.6);
+    for (var k=0;k<fleet.length;k++) spawnSparks(fleet[k].x, fleet[k].y, 8, -Math.PI/2, 2.4, 0.8);
+  }
+  if (kind==='repair'){
+    if (timeNow < repairCdUntil){ sfx.denied(); return; }
+    repairCdUntil = timeNow + 35;
+    sfx.power(); showRadio('MIRA', 'Repair drones out. Patching the fleet, Ace.', 3.6);
+    for (var m=0;m<fleet.length;m++){ fleet[m].hp = Math.min(fleet[m].maxHp, fleet[m].hp + fleet[m].maxHp*0.3); spawnSparks(fleet[m].x, fleet[m].y, 8, -Math.PI/2, 2.4, 0.8); }
+    if (defendTarget) defendTarget.hp = Math.min(defendTarget.maxHp, defendTarget.hp + defendTarget.maxHp*0.08);
+  }
+  renderFleetBar();
+}
+/* ---------- Fleet command bar rendering ---------- */
+function cdLabel(until){ var left = Math.ceil(until - timeNow); return left>0 ? ' · ' + left + 's' : ''; }
+function renderFleetBar(){
+  var bar = document.getElementById('fleetBar'); if (!bar) return;
+  var active = state==='playing' && fleet.length>0;
+  bar.hidden = !active;
+  stageEl.classList.toggle('fleet-on', active);
+  if (!active) return;
+  var chips = document.getElementById('fleetChips'); chips.innerHTML='';
+  fleet.forEach(function(u, i){
+    var b = document.createElement('button'); b.type='button';
+    b.className = 'fleet-chip' + (i===selectedFleet?' sel':'');
+    b.innerHTML = (u.kind==='capital'?'♛ ':u.kind==='frigate'?'⬢ ':'➤ ') + esc(u.name) + ' <span>' + Math.max(0,Math.ceil(u.hp)) + ' HP</span>';
+    b.addEventListener('click', function(){ selectedFleet = i; sfx.click(); renderFleetBar(); });
+    chips.appendChild(b);
+  });
+  var u = selectedUnit();
+  var sel = document.getElementById('fleetSelName');
+  if (sel) sel.textContent = u ? ('Selected: ' + u.name + ' — stance: ' + u.stance.toUpperCase() + (u.focus && enemies.indexOf(u.focus)>=0 ? ' · focus fire!' : '')) : 'No unit selected';
+  document.querySelectorAll('[data-stance]').forEach(function(b){
+    b.classList.toggle('on', !!u && u.stance===b.getAttribute('data-stance'));
+  });
+  document.querySelectorAll('[data-arm]').forEach(function(b){
+    b.classList.toggle('on', commandArm===b.getAttribute('data-arm'));
+  });
+  var ab = document.getElementById('abBarrage'); if (ab){ ab.disabled = timeNow<barrageCdUntil; ab.textContent = '💥 Barrage' + cdLabel(barrageCdUntil); }
+  var as = document.getElementById('abShield'); if (as){ as.disabled = timeNow<shieldCdUntil; as.textContent = '🛡 Shield Wall' + cdLabel(shieldCdUntil); }
+  var ar = document.getElementById('abRepair'); if (ar){ ar.disabled = timeNow<repairCdUntil; ar.textContent = '🔧 Repair' + cdLabel(repairCdUntil); }
+}
+/* tap-to-command: capture taps on the stage while a command is armed */
+stageEl.addEventListener('pointerdown', function(ev){
+  if (state!=='playing' || !fleet.length) return;
+  if (ev.target !== canvas) return; /* UI taps (fleet bar, buttons) are not map taps */
+  var r = canvas.getBoundingClientRect();
+  var px = ev.clientX - r.left, py = ev.clientY - r.top;
+  /* tapping a fleet unit selects it (steering continues) */
+  for (var i=0;i<fleet.length;i++){
+    if (Math.hypot(fleet[i].x-px, fleet[i].y-py) < 42){ if (selectedFleet!==i){ selectedFleet=i; renderFleetBar(); } break; }
+  }
+  if (!commandArm) return;
+  var u = selectedUnit(); if (!u) { commandArm=null; return; }
+  if (commandArm==='move'){
+    u.moveX = px; u.moveY = py; u.focus = null;
+    addFloater(px, py, '⌖ MOVE', '#ffd23f'); sfx.click();
+  } else if (commandArm==='focus'){
+    var best=null, bd=70;
+    for (var j=0;j<enemies.length;j++){ var d=Math.hypot(enemies[j].x-px, enemies[j].y-py); if (d<bd){ bd=d; best=enemies[j]; } }
+    if (best){ u.focus = best; u.stance='attack'; u.moveX=null; u.moveY=null; addFloater(best.x, best.y-24, '⚔ FOCUS FIRE', '#ff8291'); sfx.click(); }
+    else { addFloater(px, py, 'NO TARGET THERE', '#8fd8ff'); }
+  }
+  commandArm = null;
+  renderFleetBar();
+  ev.stopPropagation(); ev.preventDefault();
+}, true);
+
+/* PFC bar button wiring */
+document.querySelectorAll('[data-stance]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var u = selectedUnit(); if (!u){ sfx.denied(); return; }
+    u.stance = b.getAttribute('data-stance'); u.moveX=null; u.moveY=null;
+    if (u.stance!=='attack') u.focus=null;
+    sfx.click(); renderFleetBar();
+  });
+});
+document.querySelectorAll('[data-arm]').forEach(function(b){
+  b.addEventListener('click', function(){
+    if (!selectedUnit()){ sfx.denied(); return; }
+    commandArm = (commandArm===b.getAttribute('data-arm')) ? null : b.getAttribute('data-arm');
+    sfx.click(); renderFleetBar();
+  });
+});
+['abBarrage','abShield','abRepair'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('click', function(){ fleetAbility(id==='abBarrage'?'barrage':id==='abShield'?'shield':'repair'); });
 });
 
 /* ---------- Boot ---------- */
@@ -3377,5 +4723,166 @@ renderDeck();
 resize();
 requestAnimationFrame(function(ts){ lastTs=ts; requestAnimationFrame(loop); });
 </script>
+<script>
+"use strict";
+/* ============================================================
+   v4.0 — 3D CINEMATIC INTRO (canvas perspective projection)
+   Camera flies through a 3D starfield toward the colony fleet;
+   the ARC-1 launches past the camera; title reveal. Skippable.
+   ============================================================ */
+(function(){
+  var cv = document.getElementById('cineCanvas');
+  var stage = document.getElementById('cineStage');
+  var intro = document.getElementById('intro');
+  var title = document.getElementById('cineTitle');
+  var cap = document.getElementById('cineCap');
+  if (!cv || !stage || !intro) return;
+  var g = cv.getContext('2d');
+  var CW = 0, CH = 0;
+  function size(){
+    var r = stage.getBoundingClientRect();
+    CW = Math.max(300, r.width); CH = Math.max(240, r.height);
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = Math.round(CW*dpr); cv.height = Math.round(CH*dpr);
+    g.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('resize', size); size();
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 3D starfield */
+  var stars = [];
+  for (var i=0;i<240;i++) stars.push({x:(Math.random()-0.5)*1400, y:(Math.random()-0.5)*1000, z:20+Math.random()*480});
+  /* colony fleet: capital ships at world positions */
+  var fleet = [
+    {x:-260, y:-70, z:300, s:120, name:'ARK HOPE'},
+    {x:230, y:-110, z:360, s:90, name:'AEGIS PRIDE'},
+    {x:-90, y:60, z:420, s:64, name:'VF SHIELDBEARER'},
+    {x:330, y:70, z:470, s:56, name:''},
+    {x:-380, y:90, z:520, s:48, name:''},
+    {x:60, y:-190, z:560, s:52, name:''}
+  ];
+  var caps = [
+    [0.0, 'Deep in the Aegis Belt, the stars are going out…'],
+    [3.2, 'The Void Swarm has eaten eleven of them. The colony fleet is all that is left.'],
+    [6.4, 'One prototype interceptor. One pilot. Launch, Ace — the Belt is watching.'],
+    [9.6, '']
+  ];
+  var t = 0, last = 0, titleShown = false, capIdx = -1;
+  function project(x, y, z){
+    var f = 380, sc = f / Math.max(18, z);
+    return { x: CW/2 + x*sc, y: CH/2 + y*sc, sc: sc };
+  }
+  function drawShipShape(cx, cy, sc, colMain, colGlow, flip){
+    g.save(); g.translate(cx, cy); g.scale(sc*(flip?-1:1), sc);
+    g.fillStyle = colMain;
+    g.beginPath(); g.moveTo(0,-26); g.lineTo(4,-12); g.lineTo(26,14); g.lineTo(24,20); g.lineTo(6,15); g.lineTo(-6,15); g.lineTo(-24,20); g.lineTo(-26,14); g.lineTo(-4,-12); g.closePath(); g.fill();
+    var grd = g.createLinearGradient(0,-24,0,16); grd.addColorStop(0,'rgba(255,255,255,.85)'); grd.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.beginPath(); g.moveTo(0,-24); g.lineTo(3,-8); g.lineTo(0,12); g.lineTo(-3,-8); g.closePath(); g.fill();
+    g.fillStyle = colGlow; g.shadowColor = colGlow; g.shadowBlur = 12;
+    g.beginPath(); g.ellipse(0,-8,3.4,6,0,0,6.283); g.fill();
+    g.shadowBlur = 0;
+    /* engine flame */
+    var fl = 12 + Math.random()*7;
+    var fg = g.createLinearGradient(0,14,0,14+fl+12);
+    fg.addColorStop(0,'rgba(255,255,255,.95)'); fg.addColorStop(.4,'rgba(120,230,255,.8)'); fg.addColorStop(1,'rgba(255,140,40,0)');
+    g.fillStyle = fg; g.beginPath(); g.moveTo(-4,14); g.lineTo(0,14+fl+12); g.lineTo(4,14); g.closePath(); g.fill();
+    g.restore();
+  }
+  function drawCapital(sh, camZ){
+    var z = sh.z - camZ*0.35; if (z < 60) z = 60;
+    var pr = project(sh.x, sh.y + Math.sin(t*0.5 + sh.x)*4, z);
+    var s = sh.s * pr.sc / 60;
+    if (pr.x < -220 || pr.x > CW+220 || pr.y < -160 || pr.y > CH+160) return;
+    g.save(); g.translate(pr.x, pr.y);
+    /* hull: long capital silhouette with lit windows */
+    var hullG = g.createLinearGradient(0,-s*0.22,0,s*0.3);
+    hullG.addColorStop(0,'#aebfe0'); hullG.addColorStop(0.5,'#5b6f96'); hullG.addColorStop(1,'#131c30');
+    g.fillStyle = hullG;
+    g.beginPath(); g.moveTo(-s, s*0.08); g.lineTo(-s*0.72, -s*0.2); g.lineTo(s*0.55, -s*0.24); g.lineTo(s, s*0.02); g.lineTo(s*0.7, s*0.26); g.lineTo(-s*0.6, s*0.28); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(10,20,40,.55)'; g.fillRect(-s*0.2, -s*0.42, s*0.34, s*0.2);
+    g.fillStyle = '#8fd8ff'; g.shadowColor = '#8fd8ff'; g.shadowBlur = 8;
+    for (var wnd=0; wnd<9; wnd++){ if ((wnd*37 + Math.floor(sh.x)) % 3 !== 0) g.fillRect(-s*0.8 + wnd*s*0.18, s*0.02, s*0.055, s*0.05); }
+    g.shadowBlur = 0;
+    /* engine glow */
+    var eg = g.createRadialGradient(-s*1.02, s*0.1, 1, -s*1.02, s*0.1, s*0.34);
+    eg.addColorStop(0,'rgba(160,240,255,.85)'); eg.addColorStop(1,'rgba(80,160,255,0)');
+    g.fillStyle = eg; g.beginPath(); g.arc(-s*1.02, s*0.1, s*0.34, 0, 6.283); g.fill();
+    if (sh.name){
+      g.fillStyle = 'rgba(207,234,255,.85)'; g.font = '700 ' + Math.max(9, s*0.13) + 'px Orbitron, sans-serif'; g.textAlign = 'center';
+      g.fillText(sh.name, 0, s*0.52);
+    }
+    g.restore();
+  }
+  function frame(ts){
+    requestAnimationFrame(frame);
+    if (intro.classList.contains('hidden')) { last = ts; return; }
+    var dt = Math.min(0.05, ((ts - last)/1000) || 0.016); last = ts;
+    if (!reduced) t += dt;
+    /* background */
+    g.fillStyle = '#010208'; g.fillRect(0,0,CW,CH);
+    var bg = g.createRadialGradient(CW*0.7, CH*0.3, 10, CW*0.7, CH*0.3, Math.max(CW,CH)*0.75);
+    bg.addColorStop(0,'rgba(28,70,140,.5)'); bg.addColorStop(0.55,'rgba(10,24,60,.22)'); bg.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle = bg; g.fillRect(0,0,CW,CH);
+    /* the threatened star */
+    var starPulse = 0.75 + Math.sin(t*0.7)*0.08 - Math.min(0.35, t*0.012);
+    var sg = g.createRadialGradient(CW*0.78, CH*0.24, 2, CW*0.78, CH*0.24, 120);
+    sg.addColorStop(0,'rgba(255,246,200,' + (0.95*starPulse) + ')'); sg.addColorStop(0.25,'rgba(255,200,90,' + (0.5*starPulse) + ')'); sg.addColorStop(1,'rgba(255,150,40,0)');
+    g.fillStyle = sg; g.beginPath(); g.arc(CW*0.78, CH*0.24, 120, 0, 6.283); g.fill();
+    /* swarm shadow creeping over the star */
+    g.save(); g.globalAlpha = Math.min(0.55, t*0.045); g.fillStyle = '#05030d';
+    g.beginPath(); g.arc(CW*0.78 - 26 + t*1.1, CH*0.24 - 8, 34 + t*1.4, 0, 6.283); g.fill(); g.restore();
+    /* 3D starfield flight */
+    var camZ = t * 26;
+    for (var i=0;i<stars.length;i++){
+      var st = stars[i];
+      var z = st.z - (camZ % 480); if (z < 16) z += 480;
+      var pr = project(st.x, st.y, z);
+      if (pr.x<-6||pr.x>CW+6||pr.y<-6||pr.y>CH+6) continue;
+      var sz = Math.max(0.5, Math.min(3.2, pr.sc*1.35));
+      g.save(); g.globalAlpha = Math.max(0.1, Math.min(1, 1.2 - z/460));
+      g.fillStyle = z<110 ? '#ffffff' : '#a9c8ff';
+      if (z<130){ g.shadowColor='#bfe9ff'; g.shadowBlur=5; g.fillRect(pr.x-sz/2, pr.y-sz*2.4, sz, sz*4.8); }
+      else g.fillRect(pr.x-sz/2, pr.y-sz/2, sz, sz);
+      g.restore();
+    }
+    /* colony fleet (far to near) */
+    var sorted = fleet.slice().sort(function(a,b){ return b.z-a.z; });
+    for (var j=0;j<sorted.length;j++) drawCapital(sorted[j], camZ);
+    /* ARC-1 launch: rises from the fleet and streaks past the camera */
+    if (t > 5.2 && t < 10.4){
+      var lt = (t - 5.2) / 5.2; /* 0..1 */
+      var ax = CW*0.40 - lt*CW*0.22 + Math.sin(lt*5)*8;
+      var ay = CH*0.78 - lt*CH*0.5;
+      var asc = 0.5 + lt*lt*3.4;
+      /* trail */
+      for (var tr=0; tr<14; tr++){
+        var tp = tr/14;
+        g.save(); g.globalAlpha = (1-tp)*0.5*lt;
+        g.fillStyle = tp<0.4 ? '#aef4ff' : '#ffb03f';
+        g.beginPath(); g.arc(ax + tp*30*asc*0.4, ay + tp*44*asc, (1-tp)*3.4*asc*0.5 + 0.6, 0, 6.283); g.fill(); g.restore();
+      }
+      drawShipShape(ax, ay, asc, '#cfe4ff', '#3fe3ff', false);
+    } else if (t >= 10.4){
+      /* hero ship holding, small, above the title */
+      drawShipShape(CW/2, CH*0.66 + Math.sin(t*1.3)*5, 0.85, '#cfe4ff', '#3fe3ff', false);
+    }
+    /* captions + title reveal */
+    var idx = 0;
+    for (var c=0;c<caps.length;c++) if (t >= caps[c][0]) idx = c;
+    if (idx !== capIdx){ capIdx = idx; if (cap) cap.textContent = caps[idx][1]; }
+    if (t >= 9.6 && !titleShown){ titleShown = true; if (title) title.classList.add('show'); }
+    if (reduced && !titleShown){ titleShown = true; if (title) title.classList.add('show'); if (cap) cap.textContent=''; }
+  }
+  requestAnimationFrame(frame);
+  /* skip: jump straight to the title reveal */
+  function skipCine(){ t = Math.max(t, 10.6); titleShown = true; if (title) title.classList.add('show'); if (cap) cap.textContent=''; }
+  var sb = document.getElementById('skipBtn');
+  if (sb) sb.addEventListener('click', skipCine);
+  var ib = document.getElementById('introBtn');
+  if (ib) ib.addEventListener('click', function(){ t = 0; titleShown = false; capIdx = -1; if (title) title.classList.remove('show'); });
+  var rb = document.getElementById('replayIntroBtn');
+  if (rb) rb.addEventListener('click', function(){ t = 0; titleShown = false; capIdx = -1; if (title) title.classList.remove('show'); });
+})();
+</script>
+
 </body>
 </html>
