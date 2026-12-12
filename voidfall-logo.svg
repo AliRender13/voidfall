@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFD98A"/><stop offset=".55" stop-color="#F5B544"/>
+    <stop offset="1" stop-color="#FF8A2A"/>
+  </linearGradient>
+  <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EAF2FF"/>
+    <stop offset="1" stop-color="#9FC7E8"/>
+  </linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B8F2FF"/><stop offset="1" stop-color="#37D6F5"/>
+  </linearGradient>
+  <radialGradient id="space" cx=".5" cy=".42" r=".85">
+    <stop offset="0" stop-color="#10224D"/><stop offset=".55" stop-color="#0A1633"/>
+    <stop offset="1" stop-color="#050A18"/>
+  </radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#F5B544" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#F5B544" stop-opacity="0"/>
+  </radialGradient>
+</defs><g transform="translate(390,30) scale(1.05)">
+    
+    <!-- falling trail -->
+    <path d="M200,18 L200,86" stroke="#37D6F5" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M176,34 L184,84 M224,34 L216,84" stroke="#37D6F5" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <!-- left arm (intact) -->
+    <path d="M48,58 L132,58 L196,296 L158,344 Z" fill="url(#ice)"/>
+    <path d="M48,58 L132,58 L148,118 L84,118 Z" fill="#37D6F5" opacity=".35"/>
+    <!-- right arm, upper shard (tilted away) -->
+    <path d="M272,44 L356,58 L300,196 L246,176 Z" fill="url(#gold)"/>
+    <!-- right arm, lower fragment (dropped) -->
+    <path d="M238,216 L292,236 L244,344 L206,300 Z" fill="url(#gold)" opacity=".92"/>
+    <!-- crack debris -->
+    <path d="M214,190 L232,202 L216,214 Z" fill="#F5B544"/>
+    <path d="M196,238 L210,246 L198,256 Z" fill="#FF8A2A"/>
+    <path d="M300,262 L314,272 L300,282 Z" fill="#F5B544" opacity=".8"/>
+    <!-- falling star shard -->
+    <path d="M200,92 L218,128 L200,172 L182,128 Z" fill="url(#gold)"/>
+    <path d="M200,92 L218,128 L200,132 Z" fill="#FFF3D6"/>
+    </g><path d="M6,2 L30,98 L54,2" transform="translate(143.2,540.0) scale(1.380)" fill="none" stroke="#EAF2FF" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M16,2 L44,2 L58,20 L58,80 L44,98 L16,98 L2,80 L2,20 Z" transform="translate(261.9,540.0) scale(1.380)" fill="none" stroke="#EAF2FF" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M12,2 L48,2 M30,2 L30,98 M12,98 L48,98" transform="translate(380.6,540.0) scale(1.380)" fill="none" stroke="#EAF2FF" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M10,2 L10,98 M10,2 L34,2 L56,26 L56,74 L34,98 L10,98" transform="translate(499.3,540.0) scale(1.380)" fill="none" stroke="#EAF2FF" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52,2 L10,2 L10,98 M10,50 L42,50" transform="translate(617.9,540.0) scale(1.380)" fill="none" stroke="#F5B544" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M2,98 L30,2 L58,98 M15,66 L45,66" transform="translate(736.6,540.0) scale(1.380)" fill="none" stroke="#F5B544" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M10,2 L10,98 L52,98" transform="translate(855.3,540.0) scale(1.380)" fill="none" stroke="#F5B544" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M10,2 L10,98 L52,98" transform="translate(974.0,540.0) scale(1.380)" fill="none" stroke="#F5B544" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M73.72000000000003,756.0 L117.72000000000003,756.0" stroke="#F5B544" stroke-width="3"/><path d="M1082.28,756.0 L1126.28,756.0" stroke="#F5B544" stroke-width="3"/><path d="M130.72000000000003,747.0 L143.72000000000003,756.0 L130.72000000000003,765.0 L117.72000000000003,756.0 Z" fill="#F5B544"/><path d="M1069.28,747.0 L1082.28,756.0 L1069.28,765.0 L1056.28,756.0 Z" fill="#F5B544"/><path d="M4,2 L56,2 M30,2 L30,98" transform="translate(198.7,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M8,2 L8,98 M52,2 L52,98 M8,50 L52,50" transform="translate(231.4,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52,2 L10,2 L10,98 L52,98 M10,50 L42,50" transform="translate(264.0,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52,2 L10,2 L10,98 M10,50 L42,50" transform="translate(329.3,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M2,98 L30,2 L58,98 M15,66 L45,66" transform="translate(361.9,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M10,2 L10,98 L52,98" transform="translate(394.6,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M10,2 L10,98 L52,98" transform="translate(427.2,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M12,2 L48,2 M30,2 L30,98 M12,98 L48,98" transform="translate(459.8,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M8,98 L8,2 L52,98 L52,2" transform="translate(492.5,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M54,22 L40,4 L18,4 L4,24 L4,78 L18,96 L42,96 L56,80 L56,56 L34,56" transform="translate(525.1,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M54,20 L40,4 L18,4 L4,24 L4,78 L18,96 L40,96 L54,80" transform="translate(590.4,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M12,2 L48,2 M30,2 L30,98 M12,98 L48,98" transform="translate(623.0,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M6,2 L30,98 L54,2" transform="translate(655.7,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M12,2 L48,2 M30,2 L30,98 M12,98 L48,98" transform="translate(688.3,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M10,2 L10,98 L52,98" transform="translate(721.0,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M12,2 L48,2 M30,2 L30,98 M12,98 L48,98" transform="translate(753.6,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M6,2 L54,2 L6,98 L54,98" transform="translate(786.2,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M2,98 L30,2 L58,98 M15,66 L45,66" transform="translate(818.9,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M4,2 L56,2 M30,2 L30,98" transform="translate(851.5,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M12,2 L48,2 M30,2 L30,98 M12,98 L48,98" transform="translate(884.2,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M16,2 L44,2 L58,20 L58,80 L44,98 L16,98 L2,80 L2,20 Z" transform="translate(916.8,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M8,98 L8,2 L52,98 L52,2" transform="translate(949.4,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52,18 L38,4 L18,4 L6,18 L6,38 L18,50 L42,50 L54,62 L54,82 L40,96 L16,96 L4,82" transform="translate(982.1,740.0) scale(0.320)" fill="none" stroke="#8FB4D8" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt"/></svg>
