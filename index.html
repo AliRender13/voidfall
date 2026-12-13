@@ -513,6 +513,33 @@
   .obj-bar{position:absolute;top:98px;left:50%;transform:translateX(-50%);z-index:5;max-width:92%;background:rgba(3,8,20,.66);border:1px solid rgba(255,210,63,.45);border-radius:99px;padding:5px 16px;color:#ffe9a3;font-family:"Orbitron",sans-serif;font-size:12px;letter-spacing:.08em;text-align:center;pointer-events:none}
   .obj-bar[hidden]{display:none}
   @media (max-width:640px){ .obj-bar{top:196px;font-size:11px} }
+
+  /* v5.3.4 boss enrage telegraph: full-width warning strip pinned below
+     the HUD (and below the objective bar when it shows) by
+     placeEnrageBar(); never covers a HUD chip, never takes input */
+  .enrage-banner{
+    position:absolute;left:0;right:0;top:150px;z-index:6;pointer-events:none;
+    padding:9px 12px;text-align:center;
+    font-family:"Orbitron",sans-serif;font-weight:900;
+    font-size:clamp(15px,4.4vw,24px);letter-spacing:.1em;
+    color:#ffd23f;text-shadow:0 0 14px rgba(255,77,94,.95),0 2px 6px rgba(0,0,0,.8);
+    background:linear-gradient(90deg, rgba(120,4,18,0), rgba(150,8,24,.88) 18%, rgba(190,16,32,.92) 50%, rgba(150,8,24,.88) 82%, rgba(120,4,18,0));
+    border-top:2px solid rgba(255,210,63,.85);border-bottom:2px solid rgba(255,210,63,.85);
+    opacity:0;
+  }
+  .enrage-banner.show{animation:enrageIn 2.5s ease forwards}
+  @keyframes enrageIn{
+    0%{opacity:0;transform:translateY(-8px) scale(.98)}
+    8%{opacity:1;transform:translateY(0) scale(1)}
+    16%{opacity:.82}
+    24%{opacity:1}
+    78%{opacity:1}
+    100%{opacity:0;transform:translateY(0) scale(1)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .enrage-banner.show{animation-name:enrageFade}
+    @keyframes enrageFade{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
+  }
   .act-head{font-family:"Orbitron",sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 8px;color:var(--ink)}
   .act-head span{color:var(--faint);font-size:12px}
   .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -612,6 +639,7 @@
       </div>
 
       <div class="obj-bar" id="objBar" hidden>Objective</div>
+      <div class="enrage-banner" id="enrageBanner" role="status" aria-live="polite">⚠ BOSS ENRAGED — attacks intensify</div>
       <div class="fleet-bar" id="fleetBar" hidden>
         <div class="fb-head">⚑ Fleet Command — PFC</div>
         <div class="fb-hint" id="fleetHint" hidden>
@@ -679,7 +707,7 @@
         </div>
         <div class="launch-panel">
           <div class="vf-logo vf-logo--title" aria-hidden="true"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VoidFall Fractured V logo"><defs><linearGradient id="fvtGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset=".55" stop-color="#F5B544"/><stop offset="1" stop-color="#FF8A2A"/></linearGradient><linearGradient id="fvtIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EAF2FF"/><stop offset="1" stop-color="#9FC7E8"/></linearGradient></defs><path d="M200,18 L200,86" stroke="#37D6F5" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M176,34 L184,84 M224,34 L216,84" stroke="#37D6F5" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M48,58 L132,58 L196,296 L158,344 Z" fill="url(#fvtIce)"/><path d="M48,58 L132,58 L148,118 L84,118 Z" fill="#37D6F5" opacity=".35"/><path d="M272,44 L356,58 L300,196 L246,176 Z" fill="url(#fvtGold)"/><path d="M238,216 L292,236 L244,344 L206,300 Z" fill="url(#fvtGold)" opacity=".92"/><path d="M214,190 L232,202 L216,214 Z" fill="#F5B544"/><path d="M196,238 L210,246 L198,256 Z" fill="#FF8A2A"/><path d="M300,262 L314,272 L300,282 Z" fill="#F5B544" opacity=".8"/><path d="M200,92 L218,128 L200,172 L182,128 Z" fill="url(#fvtGold)"/><path d="M200,92 L218,128 L200,132 Z" fill="#FFF3D6"/></svg></div>
-          <div class="tag">VOIDFALL — The Falling Civilizations · v5.3.2 · Real 3D · 18 Story Missions · ArcHorizon</div>
+          <div class="tag">VOIDFALL — The Falling Civilizations · v5.3.4 · Real 3D · 18 Story Missions · ArcHorizon</div>
           <div class="btn-row">
             <button class="btn" id="launchBtn" type="button">▶ Mission Briefing</button>
             <button class="btn ghost" id="skipBtn" type="button">Skip Cinematic ⏭</button>
@@ -964,8 +992,16 @@
 
   <!-- ================= REFINE LOG ================= -->
   <section class="block" aria-labelledby="logH">
-    <div class="sec-head"><h2 id="logH">Daily Refine Log</h2><div class="rule"></div><div class="date">Build v5.3.2 · Sat 12 Dec 2026</div></div>
+    <div class="sec-head"><h2 id="logH">Daily Refine Log</h2><div class="rule"></div><div class="date">Build v5.3.4 · Sun 13 Dec 2026</div></div>
     <div class="card">
+      <div class="log-item">
+        <span class="log-badge b-ship">Shipped</span>
+        <div><p><b>v5.3.4 — Boss enrage telegraph (Sun 13 Dec 2026).</b> Boss enrage now telegraphed: warning banner, red pulse aura, screen shake + alarm on trigger, ENRAGED tag on the boss HP bar. When a boss drops to 33% HP and enrages, a full-width red-and-gold “⚠ BOSS ENRAGED — attacks intensify” strip flashes below the HUD for ~2.5 seconds with an alarm cue and a short screen shake, the boss burns inside a pulsing red/orange aura ring for the rest of the fight, and a permanent ENRAGED tag sits next to its name on the boss HP bar — which now also renders in 3D mode, where it was missing before. Boss HP, damage, attack rates and mission balance are untouched; everything else is exactly as in v5.3.3.</p></div>
+      </div>
+      <div class="log-item">
+        <span class="log-badge b-ship">Shipped</span>
+        <div><p><b>v5.3.3 — Path-tree + cinematic label fixes (Sun 13 Dec 2026).</b> Path-tree labels no longer clipped on desktop; cinematic ship labels no longer overlap the subtitle on phones. On desktop every destination name on the mission path tree now sits in its own wide two-line label box, staggered above and below the path with a leader line to its node, so names like “VOIDHEART’s Maw” and “Kepler Trade Lane” display in full instead of masking each other — the phone path tree is unchanged. In the cinematic intro, the in-scene ship labels (“VF SHIELDBEARER”, “ARK HOPE”, “AEGIS PRIDE”) are hidden on narrow screens so they can no longer strike through the subtitle line; desktop keeps them exactly where they were. Nothing else changed — all 18 missions, every SRPG system, PFC ALL FLEET and the dark-space rendering are exactly as they were in v5.3.2.</p></div>
+      </div>
       <div class="log-item">
         <span class="log-badge b-ship">Shipped</span>
         <div><p><b>v5.3.2 — Dark-space rendering fix (Sat 12 Dec 2026).</b> The washed-out white playfield is gone: the engine-glow sprite that was flooding the screen is fixed, the nebula sky, planet backdrop and lighting are re-tuned to true dark space with readable 3D ships, the objective banner can no longer overlap the HUD chips on phones, and the whole game now stays dark in every OS theme.</p></div>
@@ -1390,7 +1426,7 @@ var sfx = {
   click: function(){ tone(660,520,0.05,'square',0.07); },
   buy: function(){ tone(523,523,0.07,'square',0.11); tone(784,784,0.07,'square',0.11,0.07); tone(1046,1046,0.13,'square',0.11,0.14); },
   denied: function(){ tone(180,120,0.14,'square',0.1); },
-  enrage: function(){ tone(82,82,0.24,'sawtooth',0.32); tone(87,87,0.24,'sawtooth',0.32,0.2); tone(98,65,0.5,'sawtooth',0.34,0.4); noiseHit(0.4,0.2,500); },
+  enrage: function(){ tone(880,660,0.16,'square',0.13); tone(880,660,0.16,'square',0.13,0.2); tone(82,82,0.24,'sawtooth',0.32,0.1); tone(87,87,0.24,'sawtooth',0.32,0.3); tone(98,65,0.5,'sawtooth',0.34,0.5); noiseHit(0.4,0.2,500); },
   mineBeep: function(){ tone(1180,1180,0.05,'square',0.06); },
   wave: function(){ tone(392,392,0.1,'triangle',0.16); tone(587,587,0.16,'triangle',0.16,0.1); },
   boss: function(){ tone(98,98,0.3,'sawtooth',0.3); tone(110,110,0.3,'sawtooth',0.3,0.28); tone(147,147,0.45,'sawtooth',0.3,0.56); },
@@ -1608,6 +1644,22 @@ function placeObjectiveBar(){
   var ob=document.getElementById('objBar'), hud=document.getElementById('hud');
   if(!ob || !hud || hud.hidden) return;
   ob.style.top = (hud.offsetTop + hud.offsetHeight + 8) + 'px';
+  placeEnrageBar();
+}
+/* v5.3.4: the enrage warning strip sits below the HUD chips and below
+   the objective bar when that is showing, so it covers neither */
+function placeEnrageBar(){
+  var eb=document.getElementById('enrageBanner'), hud=document.getElementById('hud');
+  if(!eb || !hud || hud.hidden) return;
+  var top = hud.offsetTop + hud.offsetHeight + 8;
+  var ob=document.getElementById('objBar');
+  if (ob && !ob.hidden) top += ob.offsetHeight + 6;
+  eb.style.top = top + 'px';
+}
+function showEnrageBanner(){
+  var eb=document.getElementById('enrageBanner'); if(!eb) return;
+  placeEnrageBar();
+  eb.classList.remove('show'); void eb.offsetWidth; eb.classList.add('show');
 }
 window.addEventListener('resize', placeObjectiveBar);
 if (window.ResizeObserver){
@@ -2734,13 +2786,15 @@ function applyPowerup(type){
   }
 }
 
-/* ---------- v3.0 BOSS ENRAGE: phase 2 at 33% HP ---------- */
+/* ---------- v3.0 BOSS ENRAGE: phase 2 at 33% HP ----------
+   v5.3.4 telegraph: warning strip under the HUD, alarm + roar,
+   one shake burst, pulsing aura and an ENRAGED tag on the HP bar */
 function checkEnrage(en){
   if (en.type!=='boss' || en.enraged || en.hp<=0) return;
   if (en.hp/en.maxHp <= 0.34){
     en.enraged = true;
     sfx.enrage();
-    showBanner('⚠ Enraged ⚠', (en.bossName||'BOSS') + ' — PHASE 2', 'Faster fire, radial bursts — finish it!');
+    showEnrageBanner();
     addFloater(en.x, en.y+70, '⚠ ENRAGED', '#ff4d5e');
     addLight(en.x, en.y, 300, '#ff4d5e', 0.5);
     shake = Math.min(28, shake+10);
@@ -3336,16 +3390,45 @@ function drawBoss(e){
   /* internal fires at critical */
   if(st>=2){ ctx.fillStyle='rgba(255,110,20,'+(0.5+Math.random()*0.4)+')'; ctx.beginPath(); ctx.ellipse(-38,20,7,4,0.3,0,6.283); ctx.fill(); ctx.beginPath(); ctx.ellipse(30,-18,5,3,-0.4,0,6.283); ctx.fill(); }
   ctx.restore();
-  /* boss HP bar */
+}
+/* boss HP bar — drawn from draw() in both 2D and 3D modes (v5.3.4:
+   it used to live inside drawBoss, so 3D fights had no bar at all).
+   While enraged a pulsing ENRAGED tag sits next to the boss name so
+   the state stays readable after the warning banner fades. */
+function drawBossBar(e){
   var bw=Math.min(440, W*0.72), bx=(W-bw)/2, by=H-26;
+  ctx.save();
   ctx.fillStyle='rgba(2,6,16,0.72)'; ctx.fillRect(bx-8,by-20,bw+16,34);
-  ctx.fillStyle='#ffd9de'; ctx.font='700 10px Orbitron, sans-serif'; ctx.textAlign='center';
-  ctx.fillText((e.bossName||'VOIDHEART').split('').join(' '), W/2, by-8);
+  if (e.enraged){
+    ctx.strokeStyle='rgba(255,77,62,'+(0.55+0.4*Math.sin(timeNow*9))+')';
+    ctx.lineWidth=1.6; ctx.shadowColor='#ff4d3e'; ctx.shadowBlur=10;
+    ctx.strokeRect(bx-8,by-20,bw+16,34); ctx.shadowBlur=0;
+  }
+  var bname=(e.bossName||'VOIDHEART').split('').join(' ');
+  ctx.font='700 10px Orbitron, sans-serif';
+  if (e.enraged){
+    var tagW=82, nameW=ctx.measureText(bname).width;
+    var gx=Math.max(4, (W-(nameW+8+tagW))/2);
+    ctx.fillStyle='#ffd9de'; ctx.textAlign='left';
+    ctx.fillText(bname, gx, by-8);
+    var tx=gx+nameW+8, ta=0.72+0.28*Math.sin(timeNow*9);
+    ctx.fillStyle='rgba(190,16,32,'+ta+')';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(tx,by-19,tagW,15,7); else ctx.rect(tx,by-19,tagW,15);
+    ctx.fill();
+    ctx.strokeStyle='rgba(255,210,63,.9)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='#ffe9a3'; ctx.font='900 9px Orbitron, sans-serif'; ctx.textAlign='center';
+    ctx.fillText('⚠ ENRAGED', tx+tagW/2, by-8.5);
+  } else {
+    ctx.fillStyle='#ffd9de'; ctx.textAlign='center';
+    ctx.fillText(bname, W/2, by-8);
+  }
   ctx.fillStyle='rgba(255,255,255,0.16)'; ctx.fillRect(bx,by,bw,7);
   var pct=Math.max(0,e.hp/e.maxHp);
   var bg2=ctx.createLinearGradient(bx,0,bx+bw,0);
   bg2.addColorStop(0,'#ff4d5e'); bg2.addColorStop(1,'#ffb03f');
   ctx.fillStyle=bg2; ctx.fillRect(bx,by,bw*pct,7);
+  ctx.restore();
 }
 function drawPowerup(pw){
   var cols={shield:'#3fe3ff', rapid:'#ffd23f', dual:'#ff8291', repair:'#51ffa8', nova:'#ffe066'};
@@ -3522,9 +3605,20 @@ function draw(){
       var bs = bigTypes[en.type];
       if (bs) bs *= 0.84 + 0.28*Math.max(0, Math.min(1, en.y/Math.max(1,H))); /* v4.0 depth scale */
       if (en.type==='boss' && en.enraged){
-        ctx.save(); var ea=0.25+Math.sin(timeNow*9)*0.12;
-        var erg=ctx.createRadialGradient(en.x,en.y,20,en.x,en.y,120); erg.addColorStop(0,'rgba(255,40,60,'+ea+')'); erg.addColorStop(1,'rgba(255,40,60,0)');
-        ctx.fillStyle=erg; ctx.beginPath(); ctx.arc(en.x,en.y,120,0,6.283); ctx.fill(); ctx.restore();
+        /* v5.3.4 enrage aura: red/orange radial glow + pulsing ring —
+           drawn on the overlay canvas so it reads in 2D and 3D alike */
+        ctx.save(); var epulse=0.5+0.5*Math.sin(timeNow*9);
+        var ea=0.22+epulse*0.16;
+        var erg=ctx.createRadialGradient(en.x,en.y,20,en.x,en.y,124);
+        erg.addColorStop(0,'rgba(255,60,40,'+ea+')'); erg.addColorStop(0.55,'rgba(255,40,60,'+(ea*0.55)+')'); erg.addColorStop(1,'rgba(255,40,60,0)');
+        ctx.fillStyle=erg; ctx.beginPath(); ctx.arc(en.x,en.y,124,0,6.283); ctx.fill();
+        var ering=(en.r||64)+16+epulse*7;
+        ctx.strokeStyle='rgba(255,'+Math.round(70+epulse*70)+',40,'+(0.55+epulse*0.4)+')';
+        ctx.lineWidth=3+epulse*2; ctx.shadowColor='#ff4d3e'; ctx.shadowBlur=16;
+        ctx.beginPath(); ctx.arc(en.x,en.y,ering,0,6.283); ctx.stroke();
+        ctx.strokeStyle='rgba(255,180,80,'+(0.3+epulse*0.35)+')'; ctx.lineWidth=1.4; ctx.shadowBlur=8;
+        ctx.beginPath(); ctx.arc(en.x,en.y,ering+7+epulse*4,0,6.283); ctx.stroke();
+        ctx.restore();
       }
       if (!GLON){
       if (bs){ ctx.save(); ctx.translate(en.x,en.y); ctx.scale(bs,bs); ctx.translate(-en.x,-en.y); }
@@ -3565,6 +3659,8 @@ function draw(){
         ctx.restore();
       }
     }
+    /* boss HP bar (+ ENRAGED tag) — both render modes */
+    for (var bb=0;bb<enemies.length;bb++) if (enemies[bb].type==='boss') drawBossBar(enemies[bb]);
     /* player bullets — tracer core + halo + motion streak, angled along real velocity (homing bolts curve) */
     for (var b=0;b<bullets.length;b++){
       var bl=bullets[b];
@@ -4438,16 +4534,32 @@ levelComplete = function(){
 /* ---------- Rendering: destination tree + pilot panel + quest log ---------- */
 function renderDestTree(){
   var wrap = document.getElementById('destTree'); if (!wrap) return;
-  var Wd = 720, Hd = 300, pts = [];
+  /* v5.3.3 desktop label fix: at desktop widths the destination names were
+     wider than the node spacing, so neighbouring labels masked each other
+     and read as clipped. Desktop now gets a roomier coordinate box with
+     each name in its own wide two-line label box, staggered across four
+     bands (near/far above and below the path, leader line to its node) so
+     no two labels share a band until they are four nodes apart. The phone
+     layout (<=640px) is byte-for-byte the v5.3.2 geometry — it was fine. */
+  var desktop = window.innerWidth > 640;
+  renderDestTree._desktop = desktop;
+  if (!renderDestTree._resizeBound){
+    renderDestTree._resizeBound = true;
+    window.addEventListener('resize', function(){
+      if ((window.innerWidth > 640) !== renderDestTree._desktop) renderDestTree();
+    });
+  }
+  var Wd = desktop ? 2400 : 720, Hd = desktop ? 1020 : 300, pts = [];
   for (var i=0;i<18;i++){
-    var fx = 40 + (Wd-80)*(i/17);
-    var fy = Hd/2 + Math.sin(i*0.85)*78 + ((i%3)-1)*14;
+    var fx = desktop ? 180 + (Wd-360)*(i/17) : 40 + (Wd-80)*(i/17);
+    var fy = desktop ? Hd/2 + Math.sin(i*0.85)*205 + ((i%3)-1)*34
+                     : Hd/2 + Math.sin(i*0.85)*78 + ((i%3)-1)*14;
     pts.push({x:fx, y:fy});
   }
   var path = '';
   for (var j=0;j<pts.length;j++) path += (j===0?'M':'L') + pts[j].x.toFixed(1) + ' ' + pts[j].y.toFixed(1) + ' ';
   var html = '<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" role="img" aria-label="Destination path tree of the Aegis Belt">';
-  html += '<path d="' + path + '" fill="none" stroke="rgba(120,200,255,.35)" stroke-width="2.5" stroke-dasharray="7 6"/>';
+  html += '<path d="' + path + '" fill="none" stroke="rgba(120,200,255,.35)" stroke-width="' + (desktop?'8':'2.5') + '" stroke-dasharray="' + (desktop?'22 18':'7 6') + '"/>';
   for (var k=0;k<pts.length;k++){
     (function(idx, pt){
       var mid = idx+1, locked = mid>unlockedMission, done = !!clearedMissions[mid], sel = mid===selectedMission;
@@ -4460,6 +4572,26 @@ function renderDestTree(){
            ("The Yard / Warden’s", "The Choir / Herald’s", "Kepler Lane / Trade"). */
         if (!l2 && (!l1 || (l1 + ' ' + words[wi]).length <= 11)) l1 = l1 ? l1 + ' ' + words[wi] : words[wi];
         else l2 = l2 ? l2 + ' ' + words[wi] : words[wi];
+      }
+      if (desktop){
+        /* label box sized to the longest line, centred on the node but
+           clamped inside the viewBox; band cycles near/far so same-band
+           labels sit four nodes (~480 units) apart — wider than any box */
+        var boxW = Math.max(150, Math.max(l1.length, l2.length)*17 + 44);
+        var boxH = l2 ? 96 : 62;
+        var cx = Math.max(boxW/2 + 14, Math.min(Wd - boxW/2 - 14, pt.x));
+        var bandTop = [138, 786, 26, 898][idx % 4];
+        var aboveBand = bandTop < Hd/2;
+        var edgeY = aboveBand ? bandTop + boxH : bandTop;
+        var lblD = 'text-anchor="middle" font-size="27" font-weight="600"';
+        html += '<g class="dt-node' + (locked?' locked':'') + '" data-dest="' + mid + '">' +
+          '<line x1="' + pt.x + '" y1="' + pt.y + '" x2="' + cx + '" y2="' + edgeY + '" stroke="rgba(120,200,255,.30)" stroke-width="2.5" stroke-dasharray="6 7"/>' +
+          '<rect x="' + (cx - boxW/2) + '" y="' + bandTop + '" width="' + boxW + '" height="' + boxH + '" rx="18" fill="rgba(3,8,20,.85)" stroke="' + col + '" stroke-opacity=".45" stroke-width="2.5"/>' +
+          '<text ' + lblD + ' x="' + cx + '" y="' + (bandTop + (l2 ? 38 : 40)) + '">' + esc(l1) + '</text>' +
+          (l2 ? '<text ' + lblD + ' x="' + cx + '" y="' + (bandTop + 72) + '">' + esc(l2) + '</text>' : '') +
+          '<circle class="core" cx="' + pt.x + '" cy="' + pt.y + '" r="' + (sel?43:33) + '" fill="rgba(3,8,20,.9)" stroke="' + col + '" style="stroke-width:6"/>' +
+          '<text text-anchor="middle" x="' + pt.x + '" y="' + (pt.y + 11) + '" font-size="31" font-weight="800" fill="' + col + '">' + (done?'✓':mid) + '</text></g>';
+        return;
       }
       var above = idx%2===1;
       var ly1 = above ? -27 : 25, ly2 = above ? -17 : 35;
@@ -5094,7 +5226,10 @@ requestAnimationFrame(function(ts){ lastTs=ts; requestAnimationFrame(loop); });
     var eg = g.createRadialGradient(-s*1.02, s*0.1, 1, -s*1.02, s*0.1, s*0.34);
     eg.addColorStop(0,'rgba(160,240,255,.85)'); eg.addColorStop(1,'rgba(80,160,255,0)');
     g.fillStyle = eg; g.beginPath(); g.arc(-s*1.02, s*0.1, s*0.34, 0, 6.283); g.fill();
-    if (sh.name){
+    /* v5.3.3: on narrow screens (<=480px stage) the in-scene ship labels
+       sat on top of the cinematic subtitle line — hide the labels there
+       so the subtitle stays clean; desktop positions are unchanged */
+    if (sh.name && CW > 480){
       g.fillStyle = 'rgba(207,234,255,.85)'; g.font = '700 ' + Math.max(9, s*0.13) + 'px Orbitron, sans-serif'; g.textAlign = 'center';
       g.fillText(sh.name, 0, s*0.52);
     }
@@ -5768,7 +5903,22 @@ function glFallback(reason){
         place(h, en.x, en.y, sz, rot, bankX, bankY);
         h.visible = true;
         var egl = h.getObjectByName('glow');
-        if (egl) egl.visible = (en.type !== 'rock' && en.type !== 'mine');
+        if (egl){
+          egl.visible = (en.type !== 'rock' && en.type !== 'mine');
+          /* v5.3.4 enrage aura (3D): the boss glow sprite turns into a
+             centred red/orange pulse; pooled holders are reset for
+             every non-enraged enemy so the tint never leaks */
+          if (en.type === 'boss' && en.enraged){
+            var ep3 = 0.5 + 0.5*Math.sin(t*9);
+            egl.material.color.setRGB(1, 0.16 + 0.2*ep3, 0.05);
+            egl.material.opacity = 0.55 + 0.3*ep3;
+            var gs3 = 1.05 + 0.22*ep3;
+            egl.scale.set(gs3, gs3, 1); egl.position.set(0, 0, 0);
+          } else {
+            egl.material.color.setRGB(1, 1, 1);
+            egl.material.opacity = 0.7;
+          }
+        }
         if (en.elite) h.scale.multiplyScalar(1.12);
       }
     }
@@ -5802,6 +5952,14 @@ function glFallback(reason){
     var cap = window.GLParticleCap || 420;
     if (typeof parts !== 'undefined' && parts.length > cap) parts.splice(0, parts.length - cap);
     if (typeof sparks !== 'undefined' && sparks.length > cap) sparks.splice(0, sparks.length - cap);
+
+    /* v5.3.4: the 3D camera follows the same shake value the 2D
+       canvas uses (world units are pixels), so the enrage trigger
+       shake — and every other shake burst — reads in 3D too.
+       One burst on the trigger, decaying in update(); never continuous. */
+    var shk = (typeof shake !== 'undefined' && shake > 0) ? shake : 0;
+    camera.position.x = shk ? (Math.random()-0.5)*shk : 0;
+    camera.position.y = shk ? (Math.random()-0.5)*shk : 0;
 
     renderer.render(scene, camera);
   }
