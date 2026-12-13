@@ -449,6 +449,24 @@
   .fb-confirm{position:sticky;bottom:0;z-index:2;margin-top:6px;min-height:32px;display:flex;align-items:center;padding:5px 11px;border-radius:9px;border:1px solid rgba(255,210,63,.8);background:linear-gradient(180deg,rgba(74,52,2,.97),rgba(42,29,0,.97));color:#ffe9a3;font-family:"Orbitron",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.06em;word-break:break-word;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .45s ease,transform .45s ease,visibility .45s;pointer-events:none}
   .fb-confirm.show{opacity:1;visibility:visible;transform:none;transition:opacity .15s ease,transform .15s ease}
   @media (prefers-reduced-motion: reduce){ .fb-confirm{transition:none;transform:none} }
+  /* v5.3.5 boss fleet support: the same PFC bar, simplified for boss
+     missions — ALL FLEET chip + Attack/Defend/Follow + Call
+     Reinforcements, compact so ten ships and the boss stay visible
+     on a phone. The full 9-command bar (Missions 7/11/13/17) is
+     untouched: every rule below is scoped to .boss-fleet. */
+  .fb-reinforce{display:none}
+  .fleet-bar.boss-fleet{display:grid;grid-template-columns:1.15fr 1fr;gap:6px;align-items:stretch}
+  .fleet-bar.boss-fleet .fb-head{grid-column:1/-1;order:0;margin-bottom:0}
+  .fleet-bar.boss-fleet .fb-hint,.fleet-bar.boss-fleet .fb-sel,.fleet-bar.boss-fleet .fb-abilities{display:none}
+  .fleet-bar.boss-fleet #fleetChips{order:1;display:block;margin-bottom:0}
+  .fleet-bar.boss-fleet #fleetChips .fleet-chip{width:100%;height:100%}
+  .fleet-bar.boss-fleet .fb-reinforce{display:block;order:2;margin-bottom:0}
+  .fleet-bar.boss-fleet .fb-reinforce .fcmd-btn{width:100%;height:100%;font-weight:800;border-color:rgba(81,255,168,.65);color:#c9ffe2}
+  .fleet-bar.boss-fleet .fb-reinforce .fcmd-btn:not(:disabled){background:rgba(4,42,26,.92);box-shadow:0 0 0 1px rgba(81,255,168,.8),0 0 14px rgba(81,255,168,.45)}
+  .fleet-bar.boss-fleet .fb-stances{order:3;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:0}
+  .fleet-bar.boss-fleet [data-stance="hold"]{display:none}
+  .fleet-bar.boss-fleet .fb-confirm{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin-top:0}
+  @media (max-width:640px){ .fleet-bar.boss-fleet{max-height:none;overflow:visible} }
   .stage.fleet-on .radio-toast{bottom:calc(372px + env(safe-area-inset-bottom, 0px))}
   .stage.fleet-on.pfc-hint-on .radio-toast{bottom:calc(434px + env(safe-area-inset-bottom, 0px))}
   @media (max-width:640px){
@@ -641,7 +659,7 @@
       <div class="obj-bar" id="objBar" hidden>Objective</div>
       <div class="enrage-banner" id="enrageBanner" role="status" aria-live="polite">⚠ BOSS ENRAGED — attacks intensify</div>
       <div class="fleet-bar" id="fleetBar" hidden>
-        <div class="fb-head">⚑ Fleet Command — PFC</div>
+        <div class="fb-head" id="fleetHead">⚑ Fleet Command — PFC</div>
         <div class="fb-hint" id="fleetHint" hidden>
           <span class="fb-hint-txt"><b>How to command:</b> tap a unit chip — or <b>⚑ ALL FLEET</b> to select everyone at once — then tap a command: a stance, ⌖ Move, or an ability.</span>
           <button class="fb-hint-x" id="fleetHintX" type="button" aria-label="Dismiss the fleet command hint">✕</button>
@@ -660,6 +678,11 @@
           <button class="fcmd-btn" type="button" id="abBarrage">💥 Barrage</button>
           <button class="fcmd-btn" type="button" id="abShield">🛡 Shield Wall</button>
           <button class="fcmd-btn" type="button" id="abRepair">🔧 Repair</button>
+        </div>
+        <!-- v5.3.5: boss missions only — respawns the ten-ship escort
+             fleet after a wipe, on a 45s cooldown (see callReinforcements) -->
+        <div class="fb-row fb-reinforce">
+          <button class="fcmd-btn" type="button" id="abReinforce" disabled>✚ Call Reinforcements</button>
         </div>
         <div class="fb-confirm" id="fleetConfirm" role="status" aria-live="polite"></div>
       </div>
@@ -707,7 +730,7 @@
         </div>
         <div class="launch-panel">
           <div class="vf-logo vf-logo--title" aria-hidden="true"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VoidFall Fractured V logo"><defs><linearGradient id="fvtGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset=".55" stop-color="#F5B544"/><stop offset="1" stop-color="#FF8A2A"/></linearGradient><linearGradient id="fvtIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EAF2FF"/><stop offset="1" stop-color="#9FC7E8"/></linearGradient></defs><path d="M200,18 L200,86" stroke="#37D6F5" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M176,34 L184,84 M224,34 L216,84" stroke="#37D6F5" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M48,58 L132,58 L196,296 L158,344 Z" fill="url(#fvtIce)"/><path d="M48,58 L132,58 L148,118 L84,118 Z" fill="#37D6F5" opacity=".35"/><path d="M272,44 L356,58 L300,196 L246,176 Z" fill="url(#fvtGold)"/><path d="M238,216 L292,236 L244,344 L206,300 Z" fill="url(#fvtGold)" opacity=".92"/><path d="M214,190 L232,202 L216,214 Z" fill="#F5B544"/><path d="M196,238 L210,246 L198,256 Z" fill="#FF8A2A"/><path d="M300,262 L314,272 L300,282 Z" fill="#F5B544" opacity=".8"/><path d="M200,92 L218,128 L200,172 L182,128 Z" fill="url(#fvtGold)"/><path d="M200,92 L218,128 L200,132 Z" fill="#FFF3D6"/></svg></div>
-          <div class="tag">VOIDFALL — The Falling Civilizations · v5.3.4 · Real 3D · 18 Story Missions · ArcHorizon</div>
+          <div class="tag">VOIDFALL — The Falling Civilizations · v5.3.5 · Real 3D · 18 Story Missions · ArcHorizon</div>
           <div class="btn-row">
             <button class="btn" id="launchBtn" type="button">▶ Mission Briefing</button>
             <button class="btn ghost" id="skipBtn" type="button">Skip Cinematic ⏭</button>
@@ -992,8 +1015,12 @@
 
   <!-- ================= REFINE LOG ================= -->
   <section class="block" aria-labelledby="logH">
-    <div class="sec-head"><h2 id="logH">Daily Refine Log</h2><div class="rule"></div><div class="date">Build v5.3.4 · Sun 13 Dec 2026</div></div>
+    <div class="sec-head"><h2 id="logH">Daily Refine Log</h2><div class="rule"></div><div class="date">Build v5.3.5 · Sun 13 Dec 2026</div></div>
     <div class="card">
+      <div class="log-item">
+        <span class="log-badge b-ship">Shipped</span>
+        <div><p><b>v5.3.5 — Fleet support in boss fights (Sun 13 Dec 2026).</b> Fleet support in boss fights: Kael + a ten-ship escort fleet join VOIDHEART, PFC orders work in boss missions, Call Reinforcements on cooldown. You no longer duel a boss alone: <b>Kael flies your wing from the first second</b> of every boss fight, and <b>ten friendly ships</b> — two VF Shieldbearer-class frigates and eight escort fighters in formation — fight beside you under a simplified PFC bar (<b>⚑ ALL FLEET · ⚔ Attack · 🛡 Defend · ➤ Follow</b>, one tap orders all ten). The boss answers in kind: <b>VOIDHEART brings its own enemy fleet</b> of gunships, aegis shields and void lancers screening in front of it, so the duel is a real fleet battle. If your escort fleet is wiped out, <b>✚ Call Reinforcements</b> in the fleet bar respawns all ten ships after a visible <b>45-second cooldown</b> — it cannot be spammed and stays locked while any escort still flies. The same fleet support covers The Warden (Mission 12) and the STAR EATER (Mission 18), and the VOIDHEART briefing tells you your fleet is coming before you launch. <b>Boss HP, damage and attack rates are untouched</b> — the fleet is the answer, not a nerf — and the full 9-command PFC in Missions 7/11/13/17, the enrage telegraph, dark space and everything else are exactly as in v5.3.4.</p></div>
+      </div>
       <div class="log-item">
         <span class="log-badge b-ship">Shipped</span>
         <div><p><b>v5.3.4 — Boss enrage telegraph (Sun 13 Dec 2026).</b> Boss enrage now telegraphed: warning banner, red pulse aura, screen shake + alarm on trigger, ENRAGED tag on the boss HP bar. When a boss drops to 33% HP and enrages, a full-width red-and-gold “⚠ BOSS ENRAGED — attacks intensify” strip flashes below the HUD for ~2.5 seconds with an alarm cue and a short screen shake, the boss burns inside a pulsing red/orange aura ring for the rest of the fight, and a permanent ENRAGED tag sits next to its name on the boss HP bar — which now also renders in 3D mode, where it was missing before. Boss HP, damage, attack rates and mission balance are untouched; everything else is exactly as in v5.3.3.</p></div>
@@ -1855,8 +1882,13 @@ function resetGame(){
     if (missionChoiceFx==='repair'){ player.shield = Math.max(player.shield, 30); }
   }
   bossActive=false; shake=0; novaBombs=0; novaCdUntil=0; novaFx=[]; novaFlash=0;
-  fleet=[]; selectedFleet=-1; fleetAllSelected=false; commandArm=null; fleetRadioFlags={}; fleetShieldUntil=0; barrageCdUntil=0; shieldCdUntil=0; repairCdUntil=0;
-  if (!endlessMode && typeof FLEET_MISSIONS!=='undefined' && FLEET_MISSIONS[currentMission]) spawnFleet();
+  fleet=[]; selectedFleet=-1; fleetAllSelected=false; commandArm=null; fleetRadioFlags={}; fleetShieldUntil=0; barrageCdUntil=0; shieldCdUntil=0; repairCdUntil=0; reinforcementsCdUntil=0;
+  /* v5.3.5: boss missions (6 VOIDHEART · 12 Warden · 18 STAR EATER)
+     get the ten-ship escort fleet; fleet missions keep their PFC fleet */
+  if (!endlessMode && typeof FLEET_MISSIONS!=='undefined' && (FLEET_MISSIONS[currentMission] || storyMission(currentMission).type==='boss')) spawnFleet();
+  /* v5.3.5: in a boss mission the player launches above the fleet
+     bar, not hidden behind it (the bar owns the bottom of a phone) */
+  if (!endlessMode && storyMission(currentMission).type==='boss') player.y = Math.max(250, H-290);
   nextWave();
   updateHUD();
   if (typeof renderFleetBar==='function') renderFleetBar();
@@ -2058,6 +2090,38 @@ function spawnBoss(){
   enemies.push({type:'boss', x:W/2, y:-90, vx:0, vy:26, r:64, hp:hp, maxHp:hp, dmgStage:0,
                 t:0, fireCd:1.4, phase:0, score:5000, entered:false, enraged:false,
                 bossName:b.name, bossCol:b.col, pattern:b.pattern, fireMul:waveScale().fire});
+  /* v5.3.5: the boss brings its own fleet — a real fleet battle.
+     Boss HP/damage above are exactly as before; the escorts are
+     extra hulls the player's ten ships have to chew through. */
+  if (!endlessMode && storyMission(currentMission).type==='boss') spawnBossEscorts();
+}
+/* v5.3.5 enemy escort fleet: gunships / aegis / void lancers in two
+   screening rows in front of the boss (holdY = the line each ship
+   settles on). Existing enemy types, so their AI, guns, 3D models
+   and kill rewards all work unchanged. Hulls run at 60% of wave
+   scaling — they are a screen, not extra elites. */
+function spawnBossEscorts(){
+  var ws = waveScale(), spd = ws.spd, hpMul = ws.hp*0.6;
+  var comp = currentMission===18
+    ? ['gunship','aegis','vlancer','gunship','aegis','vlancer','vlancer','aegis','gunship','vlancer']
+    : ['gunship','aegis','vlancer','vlancer','aegis','gunship','vlancer','aegis'];
+  for (var i=0;i<comp.length;i++){
+    var row = i%2, slot = Math.floor(i/2), slots = Math.ceil(comp.length/2);
+    var fx = W*(0.14 + 0.72*(slots===1?0.5:slot/(slots-1))) + (row? W*0.045 : -W*0.045);
+    fx = Math.max(34, Math.min(W-34, fx));
+    var fy = -50 - row*76 - slot*14, holdY = row ? 196 : 138;
+    if (comp[i]==='gunship'){
+      var ghp = Math.max(4, Math.round(6*hpMul));
+      pushEnemy({type:'gunship', x:fx, y:fy, vx:0, vy:34*spd, r:29, hp:ghp, maxHp:ghp, dmgStage:0, t:Math.random()*10, fireCd:1.4+Math.random(), score:300, holdY:holdY, bossEscort:true});
+    } else if (comp[i]==='aegis'){
+      var ahp = Math.max(4, Math.round(5*hpMul));
+      pushEnemy({type:'aegis', x:fx, y:fy, vx:0, vy:32*spd, r:26, hp:ahp, maxHp:ahp, dmgStage:0, shieldHp:Math.round(4*hpMul), maxShield:Math.round(4*hpMul), t:0, fireCd:1.8+Math.random(), score:350, holdY:holdY, bossEscort:true});
+    } else {
+      var vhp = Math.max(3, Math.round(4*hpMul));
+      pushEnemy({type:'vlancer', x:fx, y:fy, vx:0, vy:30*spd, r:21, hp:vhp, maxHp:vhp, dmgStage:0, t:0, fireCd:2.2+Math.random(), charge:0, score:250, holdY:holdY, bossEscort:true});
+    }
+  }
+  showRadio('VOSS', bossForMission(currentMission).name + ' brought its own fleet, Ace — but so did you. Ten ships, your orders. Break their screen!', 5);
 }
 
 /* ---------- FX — v2.1 HYPER-REALISTIC PARTICLE PHYSICS ---------- */
@@ -2408,8 +2472,10 @@ function update(dt){
   var wantFire = pointer.down || keys[' '] || mouseDown;
   var interval = ((timeNow < player.rapidUntil) ? 0.085 : 0.16) / getStats().fireRate;
   if (wantFire && player.fireCd<=0){ firePlayer(); player.fireCd = interval; }
-  /* --- v4.0 PFC: allied fleet AI --- */
-  if (typeof fleet!=='undefined' && fleet.length) updateFleet(dt);
+  /* --- v4.0 PFC: allied fleet AI (v5.3.5: also ticks in boss
+     missions while the escort fleet is wiped, so the Call
+     Reinforcements cooldown counts down in the fleet bar) --- */
+  if (typeof fleet!=='undefined' && (fleet.length || (typeof bossFleetMission==='function' && bossFleetMission()))) updateFleet(dt);
   /* --- v4.0 wingman: Kael flies your left wing (recruited after Mission 2) --- */
   if (typeof wingUnlocked==='function' && wingUnlocked()){
     var wtx = player.x - 54, wty = player.y + 18 + Math.sin(timeNow*2.1)*3;
@@ -2493,7 +2559,7 @@ function update(dt){
       en.x += Math.sin(en.t*3.1+en.phase)*150*dt; en.y += en.vy*ramp*dt;
     } else if (en.type==='gunship'){
       en.y += en.vy*ramp*dt; en.x += Math.sin(en.t*0.9)*26*dt;
-      if (en.y>70) en.vy *= Math.pow(0.4, dt); /* settles and strafes */
+      if (en.y>(en.holdY||70)) en.vy *= Math.pow(0.4, dt); /* settles and strafes (v5.3.5: boss escorts hold their screening line) */
       en.fireCd-=dt*fMul;
       if (en.fireCd<=0 && en.y>0){ var a=Math.atan2(player.y-en.y, player.x-en.x); enemyShoot(en,a,235); en.fireCd=1.7+Math.random()*0.9; }
     } else if (en.type==='lancer'){
@@ -2594,7 +2660,7 @@ function update(dt){
       en.y += en.vy*ramp*dt; en.x += Math.sin(en.t*2)*44*dt;
     } else if (en.type==='vlancer'){
       en.y += en.vy*ramp*dt; en.x += Math.sin(en.t*0.8)*20*dt;
-      if (en.y>64) en.vy *= Math.pow(0.35, dt);
+      if (en.y>(en.holdY||64)) en.vy *= Math.pow(0.35, dt);
       en.fireCd-=dt*fMul;
       if (en.fireCd<=0.7 && en.fireCd>0) en.charge = 0.7-en.fireCd; /* telegraph glow */
       if (en.fireCd<=0 && en.y>0){
@@ -2604,7 +2670,7 @@ function update(dt){
       }
     } else if (en.type==='aegis'){
       en.y += en.vy*ramp*dt; en.x += Math.sin(en.t*0.7)*22*dt;
-      if (en.y>76) en.vy *= Math.pow(0.4, dt);
+      if (en.y>(en.holdY||76)) en.vy *= Math.pow(0.4, dt);
       en.fireCd-=dt*fMul;
       if (en.fireCd<=0 && en.y>0){ var aa=Math.atan2(player.y-en.y, player.x-en.x); enemyShoot(en,aa,225); enemyShoot(en,aa-0.18,225); en.fireCd=2+Math.random(); }
     } else if (en.type==='phantom'){
@@ -4448,7 +4514,13 @@ function claimSide(id){
 }
 /* ---------- Wingman: Kael ---------- */
 var wing = { x:0, y:0, fireCd:0.5, tx:0, ty:0 };
-function wingUnlocked(){ return !!clearedMissions[2]; }
+/* v5.3.5: Kael always flies your wing in a boss fight (VOIDHEART
+   included) from the first second — recruited or not, he is there.
+   Everywhere else he still joins after Mission 2, as before. */
+function wingUnlocked(){
+  if (clearedMissions[2]) return true;
+  return !endlessMode && typeof currentMission!=='undefined' && storyMission(currentMission).type==='boss';
+}
 function wingLevel(){ return Math.min(10, 1 + Math.floor(Object.keys(clearedMissions).length/2)); }
 /* ---------- Wrappers: XP / stats / kills / missions / deck ---------- */
 var _gainXP = gainXP;
@@ -4795,6 +4867,10 @@ storyMission(7).briefing.push(['VOSS','Tutorial — FLEET COMMAND. From today yo
 storyMission(7).briefing.push(['JUNA','Juna here. My ark is slow and full of families. Your fleet is my wall, Commander Ace.']);
 storyMission(11).briefing.push(['VOSS','Fleet battle, Ace. The capital ship AEGIS PRIDE flies with you — if she falls, the Gate falls. Command her well.']);
 storyMission(13).briefing.push(['VOSS','Full fleet push into the core. Aegis Pride, two frigates, Kael’s squadron — all under your PFC, Ace.']);
+/* v5.3.5 fleet support in boss fights: Kael + ten escort ships */
+storyMission(6).briefing.push(['VOSS','You do not duel VOIDHEART alone, Ace. Kael flies your wing and ten escort ships — Shieldbearer frigates and eight fighters — are under your PFC: Attack, Defend or Follow, your call. VOIDHEART brings its own fleet, so use yours. If your escorts are wiped out, call reinforcements from the fleet bar.']);
+storyMission(12).briefing.push(['VOSS','Same as VOIDHEART, Ace: Kael on your wing, ten escort ships under your PFC, and the Warden brings its own fleet. Order them well — reinforcements are on the fleet bar if they fall.']);
+storyMission(18).briefing.push(['VOSS','Everything we have left flies with you, Ace: Kael, ten escort ships under your PFC, reinforcements on call. The STAR EATER brings its fleet. Bring ours home.']);
 var FLEET_MISSIONS = {
   7:  [ {kind:'frigate', name:'VF Shieldbearer'}, {kind:'fighter', name:'Kael Squadron', leader:'KAEL'}, {kind:'fighter', name:'Squadron Two'} ],
   11: [ {kind:'capital', name:'AEGIS PRIDE', key:true}, {kind:'frigate', name:'VF Shieldbearer'}, {kind:'fighter', name:'Kael Squadron', leader:'KAEL'}, {kind:'fighter', name:'Squadron Two'} ],
@@ -4806,27 +4882,86 @@ var FLEET_STATS = {
   frigate: { hp:150, speed:88,  dmg:1.7, fireInt:0.7,  r:23, range:330 },
   capital: { hp:430, speed:44,  dmg:3.0, fireInt:0.9,  r:40, range:390 }
 };
+/* v5.3.5 — FLEET SUPPORT IN BOSS FIGHTS. Every boss mission
+   (6 VOIDHEART · 12 The Warden · 18 STAR EATER) flies with Kael on
+   the wing (see wingUnlocked) plus TEN escort ships under the same
+   PFC: two Shieldbearer-class frigates and eight escort fighters,
+   ordered as one fleet with Attack / Defend / Follow. Escort
+   fighters carry lighter guns (dmg 0.5) and tougher hulls (70) than
+   a PFC squadron — ten ships should win the fleet battle, not melt
+   the boss before it can fight back. Boss HP/damage are untouched. */
+var BOSS_FLEET_COMP = [
+  {kind:'frigate', name:'VF Shieldbearer', stance:'attack'},
+  {kind:'frigate', name:'VF Wallkeeper', stance:'attack'},
+  {kind:'fighter', name:'Escort One',   stance:'attack', hp:70, dmg:0.5},
+  {kind:'fighter', name:'Escort Two',   stance:'attack', hp:70, dmg:0.5},
+  {kind:'fighter', name:'Escort Three', stance:'attack', hp:70, dmg:0.5},
+  {kind:'fighter', name:'Escort Four',  stance:'attack', hp:70, dmg:0.5},
+  {kind:'fighter', name:'Escort Five',  stance:'attack', hp:70, dmg:0.5},
+  {kind:'fighter', name:'Escort Six',   stance:'attack', hp:70, dmg:0.5},
+  {kind:'fighter', name:'Escort Seven', stance:'attack', hp:70, dmg:0.5},
+  {kind:'fighter', name:'Escort Eight', stance:'attack', hp:70, dmg:0.5}
+];
+function bossFleetMission(){
+  return !endlessMode && typeof currentMission!=='undefined' && storyMission(currentMission).type==='boss';
+}
+var REINFORCEMENTS_CD = 45; /* seconds — Call Reinforcements cooldown */
+var reinforcementsCdUntil = 0;
 var fleet = [], selectedFleet = -1, fleetAllSelected = false, commandArm = null; /* v5.3: ALL FLEET selection */
 var pfcHintDismissed = false; /* v5.0.1: first-use PFC hint — session-only, never persisted */
 var fleetShieldUntil = 0, barrageCdUntil = 0, shieldCdUntil = 0, repairCdUntil = 0;
 var fleetRadioFlags = {}, fleetBarTick = 0;
-function spawnFleet(){
+function spawnFleet(isReinforcement){
   fleet = [];
-  var comp = FLEET_MISSIONS[currentMission] || [];
+  var bossMode = bossFleetMission();
+  var comp = FLEET_MISSIONS[currentMission] || (bossMode ? BOSS_FLEET_COMP : []);
   for (var i=0;i<comp.length;i++){
     var st = FLEET_STATS[comp[i].kind];
-    var fx = W*(0.22 + 0.56*(comp.length===1?0.5:i/(comp.length-1||1)));
-    var fy = comp[i].kind==='capital' ? 190 : 150 + (i%2)*46;
-    fleet.push({ kind:comp[i].kind, name:comp[i].name, leader:comp[i].leader||null, key:!!comp[i].key,
-      x:fx, y:fy, homeX:fx, homeY:fy, hp:st.hp, maxHp:st.hp, speed:st.speed, dmg:st.dmg,
+    var fx, fy;
+    if (bossMode){
+      /* ten ships in two rows of five, formed up ahead of the player */
+      var col = (i%5)-2, row = Math.floor(i/5);
+      fx = Math.max(30, Math.min(W-30, W/2 + col*Math.min(64, W*0.16)));
+      fy = Math.max(180, H-236) + row*52;
+    } else {
+      fx = W*(0.22 + 0.56*(comp.length===1?0.5:i/(comp.length-1||1)));
+      fy = comp[i].kind==='capital' ? 190 : 150 + (i%2)*46;
+    }
+    var hp = comp[i].hp || st.hp;
+    fleet.push({ kind:comp[i].kind, name:comp[i].name, leader:comp[i].leader||null, key:!!comp[i].key, slot:i,
+      x:fx, y:fy, homeX:fx, homeY:fy, hp:hp, maxHp:hp, speed:st.speed, dmg:(comp[i].dmg!==undefined?comp[i].dmg:st.dmg),
       fireInt:st.fireInt, fireCd:0.6+i*0.2, r:st.r, range:st.range,
-      stance: comp[i].kind==='capital' ? 'hold' : 'defend', focus:null, moveX:null, moveY:null, hurtCd:0 });
+      stance: comp[i].stance || (comp[i].kind==='capital' ? 'hold' : 'defend'), focus:null, moveX:null, moveY:null, hurtCd:0 });
   }
   selectedFleet = fleet.length ? 0 : -1;
-  fleetAllSelected = false;
-  var def = storyMission(currentMission);
+  /* boss fleet is ordered as one fleet — ALL FLEET from the first tap */
+  fleetAllSelected = bossMode && fleet.length>0;
+  if (bossMode){
+    if (isReinforcement){
+      showRadio('VOSS', 'Reinforcements on station, Ace — ten fresh ships. Give the order!', 4.5);
+    } else {
+      setTimeout(function(){ if (state==='playing' && bossFleetMission()) showRadio('VOSS', 'Fleet support is yours, Ace — Kael on your wing, ten ships on your PFC. Attack, Defend, Follow: your call.', 5); }, 5600);
+    }
+    return;
+  }
   setTimeout(function(){ if (state==='playing') showRadio('VOSS', currentMission===7 ? 'PFC online. Your fleet awaits orders, Ace — keep the Ark alive.' : 'Fleet is yours, Ace. AEGIS PRIDE must survive.', 5); }, 2600);
   if (currentMission===7 || currentMission===17) setTimeout(function(){ if (state==='playing') showRadio('JUNA', 'Ark Hope copies. We are trusting your fleet, Ace.', 4.5); }, 8200);
+}
+/* v5.3.5 Call Reinforcements: only in a boss mission, only when the
+   escort fleet is fully wiped, only off cooldown — never spammable,
+   never while ships are still alive. */
+function callReinforcements(){
+  if (state!=='playing' || !bossFleetMission()) return false;
+  if (fleet.length>0){ sfx.denied(); return false; }
+  if (timeNow < reinforcementsCdUntil){ sfx.denied(); return false; }
+  reinforcementsCdUntil = timeNow + REINFORCEMENTS_CD;
+  spawnFleet(true);
+  for (var i=0;i<fleet.length;i++) spawnSparks(fleet[i].x, fleet[i].y, 10, undefined, 6.283, 0.9);
+  addFloater(player.x, player.y-72, '✚ REINFORCEMENTS — 10 SHIPS', '#51ffa8');
+  sfx.power();
+  showPfcConfirm('Reinforcements → Attack');
+  renderFleetBar();
+  return true;
 }
 function selectedUnit(){ return (selectedFleet>=0 && fleet[selectedFleet]) ? fleet[selectedFleet] : null; }
 /* v5.3 PFC ALL FLEET: commands apply to every living unit when ALL FLEET is
@@ -4851,6 +4986,27 @@ function fleetGoal(u, idx){
   if (u.moveX!==null && u.moveY!==null){
     if (Math.hypot(u.moveX-u.x, u.moveY-u.y) < 24){ u.moveX=null; u.moveY=null; }
     else return {x:u.moveX, y:u.moveY};
+  }
+  /* v5.3.5 boss fleet formation: ten ships keep their slots (two
+     rows of five) instead of stacking on one point — Attack screens
+     below the target at gun range (never ramming the boss hull),
+     Defend walls up in front of the player, Follow forms up behind.
+     Fleet missions (7/11/13/17) keep their original goals below. */
+  if (bossFleetMission()){
+    var slot = (u.slot!==undefined ? u.slot : idx);
+    var col = (slot%5)-2, row = Math.floor(slot/5);
+    var spread = Math.min(62, W*0.155);
+    if (u.stance==='attack'){
+      var bt = (u.focus && enemies.indexOf(u.focus)>=0) ? u.focus : nearestEnemy(u.x, u.y);
+      if (bt) return {x:Math.max(28, Math.min(W-28, bt.x + col*spread)),
+                      y:Math.min(H-180, Math.max(190, bt.y + 142 + row*46))};
+      return {x:u.homeX, y:u.homeY};
+    }
+    if (u.stance==='defend' && player)
+      return {x:Math.max(28, Math.min(W-28, player.x + col*spread)), y:player.y - 82 - row*44};
+    if (u.stance==='follow' && player)
+      return {x:Math.max(28, Math.min(W-28, player.x + col*spread)), y:player.y + 54 + row*42};
+    return {x:u.homeX, y:u.homeY};
   }
   if (u.stance==='follow' && player){
     var offs = [[-76,54],[76,54],[-118,96],[118,96],[0,120],[-40,110]];
@@ -4879,16 +5035,36 @@ function damageFleet(u, dmg){
     explode(u.x, u.y, u.kind!=='fighter', ['#3fe3ff','#ffd23f','#ff4d5e','#ffffff']);
     sfx.boom(u.kind!=='fighter');
     addFloater(u.x, u.y-20, u.name.toUpperCase() + ' LOST', '#ff8291');
-    showRadio('VOSS', u.name + ' is down! ' + (u.key ? 'The capital ship— no. No!' : 'Mourn later, Ace — keep fighting!'), 4.5);
+    var bossMode = bossFleetMission();
+    /* ten-ship fleet: radio only for a frigate or the final loss,
+       or Voss would talk over himself for every fighter */
+    if (!bossMode || u.kind!=='fighter' || fleet.length<=1)
+      showRadio('VOSS', u.name + ' is down! ' + (u.key ? 'The capital ship— no. No!' : 'Mourn later, Ace — keep fighting!'), 4.5);
     if (selectedFleet===idx) selectedFleet = fleet.length>1 ? 0 : -1;
     fleet.splice(idx,1);
-    if (!fleet.length){ fleetAllSelected = false; selectedFleet = -1; }
+    if (!fleet.length){
+      fleetAllSelected = false; selectedFleet = -1;
+      if (bossMode){
+        /* v5.3.5: escort fleet wiped — Call Reinforcements arms
+           after its 45s cooldown; the fleet bar stays up showing it */
+        reinforcementsCdUntil = timeNow + REINFORCEMENTS_CD;
+        showRadio('VOSS', 'Escort fleet is gone, Ace! Reinforcements in ' + REINFORCEMENTS_CD + ' seconds — you and Kael hold the line!', 5);
+        addFloater(player.x, player.y-72, '✚ REINFORCEMENTS IN ' + REINFORCEMENTS_CD + 's', '#51ffa8');
+      }
+    }
     if (u.key){ missionFailed('CAPITAL SHIP “AEGIS PRIDE” LOST'); }
     renderFleetBar();
   }
 }
 function updateFleet(dt){
-  if (!fleet.length) return;
+  if (!fleet.length){
+    /* boss mission, fleet wiped: keep the bar's cooldown counting */
+    if (bossFleetMission()){
+      fleetBarTick += dt;
+      if (fleetBarTick > 0.25){ fleetBarTick = 0; renderFleetBar(); }
+    }
+    return;
+  }
   for (var i=fleet.length-1;i>=0;i--){
     var u = fleet[i];
     u.hurtCd -= dt;
@@ -4903,7 +5079,12 @@ function updateFleet(dt){
     u.fireCd -= dt;
     var tgt = (u.focus && enemies.indexOf(u.focus)>=0) ? u.focus : nearestEnemy(u.x, u.y, u.range);
     if (u.fireCd<=0 && tgt){
-      bullets.push({x:u.x, y:u.y-10, vx:(tgt.x-u.x)*0.6, vy:-560, r:3, dmg:u.dmg, fleet:true});
+      /* boss fleet shoots from formation slots, so its guns lead the
+         target properly; fleet missions keep their original gunnery */
+      var bvx = bossFleetMission()
+        ? Math.max(-320, Math.min(320, (tgt.x-u.x)*560/Math.max(70, Math.abs(u.y-tgt.y))))
+        : (tgt.x-u.x)*0.6;
+      bullets.push({x:u.x, y:u.y-10, vx:bvx, vy:-560, r:3, dmg:u.dmg, fleet:true});
       if (u.kind==='capital') bullets.push({x:u.x-14, y:u.y-6, vx:(tgt.x-u.x)*0.6-30, vy:-560, r:3, dmg:u.dmg*0.7, fleet:true});
       u.fireCd = u.fireInt;
     }
@@ -4925,10 +5106,16 @@ function updateFleet(dt){
 }
 function drawFleetUnit(u, idx){
   var sel = fleetAllSelected || idx===selectedFleet;
+  /* v5.3.5: ten selected ships = ten gold rings + ten name labels
+     burying a phone screen, so the boss fleet draws a quieter ring
+     and labels only its frigates (HP bars stay on every ship) */
+  var bossMode = bossFleetMission();
   ctx.save(); ctx.translate(u.x, u.y);
   if (sel){
-    ctx.strokeStyle = 'rgba(255,210,63,' + (0.7+Math.sin(timeNow*6)*0.3) + ')'; ctx.lineWidth = 2; ctx.shadowColor='#ffd23f'; ctx.shadowBlur = 10;
-    ctx.beginPath(); ctx.arc(0, 0, u.r+9, 0, 6.283); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255,210,63,' + (bossMode ? 0.4 : 0.7+Math.sin(timeNow*6)*0.3) + ')';
+    ctx.lineWidth = bossMode ? 1.2 : 2;
+    if (!bossMode){ ctx.shadowColor='#ffd23f'; ctx.shadowBlur = 10; }
+    ctx.beginPath(); ctx.arc(0, 0, u.r+(bossMode?5:9), 0, 6.283); ctx.stroke(); ctx.shadowBlur = 0;
   }
   if (timeNow < fleetShieldUntil){
     ctx.strokeStyle = 'rgba(63,227,255,.55)'; ctx.lineWidth = 1.6;
@@ -4962,9 +5149,11 @@ function drawFleetUnit(u, idx){
   ctx.save();
   ctx.fillStyle = 'rgba(3,8,20,.72)'; ctx.fillRect(u.x-26, u.y-u.r-20, 52, 7);
   ctx.fillStyle = pct<0.3 ? '#ff4d5e' : '#51ffa8'; ctx.fillRect(u.x-25, u.y-u.r-19, 50*pct, 5);
-  ctx.font = '700 8.5px Orbitron, sans-serif'; ctx.textAlign = 'center';
-  ctx.fillStyle = sel ? '#ffd23f' : '#bfe9ff';
-  ctx.fillText((u.leader==='KAEL'?'KAEL · ':'') + u.name.toUpperCase().slice(0,18), u.x, u.y-u.r-25);
+  if (!bossMode || u.kind!=='fighter'){
+    ctx.font = '700 8.5px Orbitron, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = sel ? '#ffd23f' : '#bfe9ff';
+    ctx.fillText((u.leader==='KAEL'?'KAEL · ':'') + u.name.toUpperCase().slice(0,18), u.x, u.y-u.r-25);
+  }
   ctx.restore();
 }
 /* ---------- Fleet abilities ---------- */
@@ -5009,22 +5198,42 @@ function fleetAbility(kind){
 function cdLabel(until){ var left = Math.ceil(until - timeNow); return left>0 ? ' · ' + left + 's' : ''; }
 function renderFleetBar(){
   var bar = document.getElementById('fleetBar'); if (!bar) return;
-  var active = state==='playing' && fleet.length>0;
+  var bossMode = bossFleetMission();
+  /* v5.3.5: in a boss mission the bar stays up even after the escort
+     fleet is wiped, so Call Reinforcements and its cooldown show */
+  var active = state==='playing' && (fleet.length>0 || bossMode);
   bar.hidden = !active;
+  bar.classList.toggle('boss-fleet', bossMode);
   stageEl.classList.toggle('fleet-on', active);
-  stageEl.classList.toggle('pfc-hint-on', active && !pfcHintDismissed);
+  stageEl.classList.toggle('pfc-hint-on', active && !pfcHintDismissed && !bossMode);
   if (!active) return;
-  var fh = document.getElementById('fleetHint'); if (fh) fh.hidden = pfcHintDismissed;
+  var fh = document.getElementById('fleetHint'); if (fh) fh.hidden = pfcHintDismissed || bossMode;
+  var head = document.getElementById('fleetHead');
+  if (head){
+    if (!bossMode) head.textContent = '⚑ Fleet Command — PFC';
+    else if (fleet.length){
+      var uniformH = fleet.every(function(x){ return x.stance===fleet[0].stance; });
+      head.textContent = '⚑ Fleet Support — ' + fleet.length + '/' + BOSS_FLEET_COMP.length + ' ships · ' + (uniformH ? fleet[0].stance.toUpperCase() : 'MIXED ORDERS');
+    } else {
+      var cdLeftH = Math.ceil(reinforcementsCdUntil - timeNow);
+      head.textContent = '⚑ Fleet Support — fleet down · ' + (cdLeftH>0 ? 'reinforcements in ' + cdLeftH + 's' : 'reinforcements READY');
+    }
+  }
   var chips = document.getElementById('fleetChips'); chips.innerHTML='';
   /* v5.3: ALL FLEET chip — one tap selects every living fleet unit */
   var allB = document.createElement('button'); allB.type='button';
   allB.className = 'fleet-chip all-fleet' + (fleetAllSelected?' sel':'');
   allB.setAttribute('aria-pressed', fleetAllSelected ? 'true' : 'false');
   allB.setAttribute('aria-label', 'Select all ' + fleet.length + ' fleet units' + (fleetAllSelected ? ' (selected)' : ''));
-  allB.innerHTML = '⚑ ALL FLEET <span>' + fleet.length + ' unit' + (fleet.length===1?'':'s') + '</span>';
+  allB.innerHTML = (bossMode && !fleet.length)
+    ? '⚑ FLEET DOWN <span>0/' + BOSS_FLEET_COMP.length + ' ships</span>'
+    : '⚑ ALL FLEET <span>' + fleet.length + ' unit' + (fleet.length===1?'':'s') + '</span>';
+  allB.disabled = bossMode && !fleet.length;
   allB.addEventListener('click', function(){ fleetAllSelected = true; sfx.click(); renderFleetBar(); });
   chips.appendChild(allB);
-  fleet.forEach(function(u, i){
+  /* boss fleet is ordered as one fleet — no ten individual chips
+     burying the playfield on a phone */
+  if (!bossMode) fleet.forEach(function(u, i){
     var isSel = fleetAllSelected || i===selectedFleet;
     var b = document.createElement('button'); b.type='button';
     b.className = 'fleet-chip' + (isSel?' sel':'');
@@ -5049,6 +5258,7 @@ function renderFleetBar(){
     var st = b.getAttribute('data-stance');
     var on = targets.length>0 && targets.every(function(x){ return x.stance===st; });
     b.classList.toggle('on', on);
+    b.disabled = !targets.length;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   document.querySelectorAll('[data-arm]').forEach(function(b){
@@ -5058,6 +5268,25 @@ function renderFleetBar(){
   var ab = document.getElementById('abBarrage'); if (ab){ ab.disabled = timeNow<barrageCdUntil; ab.textContent = '💥 Barrage' + cdLabel(barrageCdUntil); }
   var as = document.getElementById('abShield'); if (as){ as.disabled = timeNow<shieldCdUntil; as.textContent = '🛡 Shield Wall' + cdLabel(shieldCdUntil); }
   var ar = document.getElementById('abRepair'); if (ar){ ar.disabled = timeNow<repairCdUntil; ar.textContent = '🔧 Repair' + cdLabel(repairCdUntil); }
+  /* v5.3.5 Call Reinforcements: ready only when the boss escort
+     fleet is wiped AND the 45s cooldown has run out */
+  var rf = document.getElementById('abReinforce');
+  if (rf){
+    var cdLeft = Math.ceil(reinforcementsCdUntil - timeNow);
+    if (fleet.length>0){
+      rf.disabled = true;
+      rf.textContent = '✚ Reinforcements · fleet up';
+      rf.setAttribute('aria-label', 'Call Reinforcements — unavailable while your escort fleet is still alive');
+    } else if (cdLeft>0){
+      rf.disabled = true;
+      rf.textContent = '✚ Reinforcements · ' + cdLeft + 's';
+      rf.setAttribute('aria-label', 'Call Reinforcements — ready in ' + cdLeft + ' seconds');
+    } else {
+      rf.disabled = false;
+      rf.textContent = '✚ Call Reinforcements';
+      rf.setAttribute('aria-label', 'Call Reinforcements — respawn your ten-ship escort fleet');
+    }
+  }
 }
 /* tap-to-command: capture taps on the stage while a command is armed */
 stageEl.addEventListener('pointerdown', function(ev){
@@ -5069,7 +5298,9 @@ stageEl.addEventListener('pointerdown', function(ev){
      command is armed the current selection — incl. ALL FLEET — is kept */
   for (var i=0;i<fleet.length;i++){
     if (Math.hypot(fleet[i].x-px, fleet[i].y-py) < 42){
-      if (!commandArm && (fleetAllSelected || selectedFleet!==i)){ selectedFleet=i; fleetAllSelected=false; renderFleetBar(); }
+      /* boss fleet is ordered as one fleet — a steering tap on a ship
+         never splits the selection away from ALL FLEET */
+      if (!bossFleetMission() && !commandArm && (fleetAllSelected || selectedFleet!==i)){ selectedFleet=i; fleetAllSelected=false; renderFleetBar(); }
       break;
     }
   }
@@ -5136,6 +5367,9 @@ document.querySelectorAll('[data-arm]').forEach(function(b){
     if (fleetAbility(kind)) showPfcConfirm(selectionLabel() + ' → ' + (kind==='barrage'?'Barrage':kind==='shield'?'Shield Wall':'Repair'));
   });
 });
+/* v5.3.5 Call Reinforcements button (boss missions) */
+var abReinforce = document.getElementById('abReinforce');
+if (abReinforce) abReinforce.addEventListener('click', function(){ callReinforcements(); });
 
 /* ---------- Boot ---------- */
 applyVolume();
